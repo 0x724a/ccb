@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "ccbtweaks",
+  "name": "CCB Tweaks",
+  "version": "${version}",
+  "authors": ["A Mod Author"],
+  "contact": {
+    "sources": "",
+    "issues": ""
+  },
+  "description": "A Mod Description",
+  "icon": "assets/icon.png",
+  "license": "MIT",
+  "environment": "*",
+  "accessWideners": [
+    "1.21.1-ccbtweaks.accesswidener"
+  ],
+  "entrypoints": {
+    "main": [
+      "org.infpancakefactory.ccb.tweaks.fabric.FabricEntrypoint"
+    ],
+    "client": [
+      "org.infpancakefactory.ccb.tweaks.FabricClientEntrypoint"
+    ],
+    "fabric-datagen": [
+      "org.infpancakefactory.ccb.tweaks.datagen.FabricDataGeneratorEntrypoint"
+    ]
+  },
+  "mixins": [
+    "ccbtweaks.mixins.json"
+  ],
+  "depends": {
+    "fabric-api": "*"
+  }
+}

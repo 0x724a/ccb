@@ -1,0 +1,21 @@
+{
+  "package": "org.infpancakefactory.ccb.tweaks.mixin",
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "MixinBrandingControl_ClientServerBrand",
+    "MixinTripWireHookBlock_StringUnpatched",
+    "MixinZombieEntity_ZombieMaxHealth"
+  ],
+  "client": [
+    "MixinChunkBorderRenderer",
+    "MixinFogRenderer_NoFog",
+    "MixinFogRenderer_NoFog$NoBlindnessFog",
+    "MixinFogRenderer_NoFog$NoDarknessFog",
+    "MixinLightTexture_FullBright"
+  ]
+}
