@@ -19,7 +19,7 @@ jobs:
             github-token: ${{ secrets.GITHUB_TOKEN }}
       - run: chmod +x ./gradlew
       - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
-      - run: ./gradlew build publishMods
+      - run: ./gradlew :1.21.1+neoforge:publishMods
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -66,7 +66,7 @@ jobs:
           # Optional. Default is 'false'
           include-hidden-files: false
       - run: ./gradlew :stonecutterSwitchTo1.21.1+fabric
-      - run: ./gradlew build publishMods
+      - run: ./gradlew :1.21.1+fabric:publishMods
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
