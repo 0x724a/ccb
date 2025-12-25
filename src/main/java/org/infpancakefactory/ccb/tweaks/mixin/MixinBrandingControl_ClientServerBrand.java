@@ -2,12 +2,17 @@ package org.infpancakefactory.ccb.tweaks.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import net.neoforged.neoforge.common.ModConfigSpec;
+//? if neoforge {
+import net.minecraft.client.ClientBrandRetriever;
+import net.minecraft.server.MinecraftServer;
 import net.neoforged.neoforge.internal.BrandingControl;
+//? }
+import net.minecraft.client.ClientBrandRetriever;
+import net.minecraft.server.MinecraftServer;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.spongepowered.asm.mixin.Mixin;
-
+//? if neoforge {
 @Mixin(BrandingControl.class)
 public class MixinBrandingControl_ClientServerBrand {
     @WrapMethod(method = "getClientBranding")
@@ -21,7 +26,8 @@ public class MixinBrandingControl_ClientServerBrand {
         }
         return original.call();
     }
-
+    @Mixin(MinecraftServer.class)
+    public static class MCSMixin_ServerBrand {}
     @WrapMethod(method = "getServerBranding")
     private static String server(Operation<String> original){
         try {
@@ -34,3 +40,29 @@ public class MixinBrandingControl_ClientServerBrand {
         return original.call();
     }
 }
+//? } else fabric {
+/*@Mixin(ClientBrandRetriever.class)
+public class MixinBrandingControl_ClientServerBrand {
+    @WrapMethod(method = "getClientModName", require = 0)
+    private static String a(Operation<String> original){
+        try {
+            return ClientConfig.CLIENT_BRAND.get();
+        } catch (Throwable t) {
+            return "fabric";
+        }
+    }
+    @Mixin(MinecraftServer.class)
+    public static class MCSMixin_ServerBrand {
+        @WrapMethod(method = "getServerModName", require = 0)
+        private String a(Operation<String> original) {
+            try {
+                return Config.SERVER_BRAND.get();
+            } catch (Throwable t) {
+                return "fabric";
+            }
+        }
+    }
+}
+
+
+*///? }

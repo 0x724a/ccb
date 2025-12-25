@@ -8,14 +8,13 @@
   },
   "mixins": [
     "MixinBrandingControl_ClientServerBrand",
-    "MixinTripWireHookBlock_StringUnpatched",
     "MixinZombieEntity_ZombieMaxHealth"
   ],
   "client": [
-    "MixinChunkBorderRenderer",
     "MixinFogRenderer_NoFog",
     "MixinFogRenderer_NoFog$NoBlindnessFog",
     "MixinFogRenderer_NoFog$NoDarknessFog",
-    "MixinLightTexture_FullBright"
+    "MixinLightTexture_FullBright",
+    "MixinBrandingControl_ClientServerBrand$MCSMixin_ServerBrand"
   ]
 }

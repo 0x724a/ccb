@@ -1,0 +1,14 @@
+{
+  "package": "org.infpancakefactory.ccb.tweaks.mixin",
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "MixinChunkBorderRenderer",
+    "MixinTripWireHookBlock_StringUnpatched"
+  ],
+  "client": []
+}

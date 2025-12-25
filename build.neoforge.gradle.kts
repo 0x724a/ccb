@@ -186,6 +186,11 @@ publishMods {
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
     }
+    github {
+        repository = "0x724a/ccb"
+        accessToken = env.GITHUB_API_KEY.orNull()
+        commitish = "ccbtweaks/multi-dev"
+    }
 }
 
 fletchingTable {

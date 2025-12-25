@@ -16,8 +16,8 @@ public class NeoforgeEntrypoint {
     public NeoforgeEntrypoint(ModContainer container) {
         MainEntrypoint.init();
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        container.registerConfig(ModConfig.Type.COMMON, Config.CONFIG, "ccbtweaks-common.toml");
-        container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.CONFIG, "ccbtweaks-client.toml");
+        container.registerConfig(ModConfig.Type.COMMON, Config.CONFIG.CONFIG, "ccbtweaks-common.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, "ccbtweaks-client.toml");
     }
 
 }

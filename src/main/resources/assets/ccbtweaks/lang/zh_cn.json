@@ -13,5 +13,9 @@
   "tweaks.ccb.org.infpancakefactory.settings.vanilla_string_tripwire_hook_enabled": "错除病（原版绊线钩）",
   "tweaks.ccb.org.infpancakefactory.settings.vanilla_string_tripwire_hook_enabled.tooltip": "反线补丁，恢复剪线特性",
   "tweaks.ccb.org.infpancakefactory.settings.release_mouse_enabled": "常窗Break（释放鼠标）",
-  "tweaks.ccb.org.infpancakefactory.settings.release_mouse_enabled.tooltip": "点击按键以快捷释放鼠标"
+  "tweaks.ccb.org.infpancakefactory.settings.release_mouse_enabled.tooltip": "点击按键以快捷释放鼠标",
+  "tweaks.ccb.org.infpancakefactory.settings.client_brand": "Change Client Brand",
+  "tweaks.ccb.org.infpancakefactory.settings.server_brand": "Change Change Brand",
+  "tweaks.ccb.org.infpancakefactory.settings.client_brand.tooltip": "Brand Change",
+  "tweaks.ccb.org.infpancakefactory.settings.server_brand.tooltip": "Brand Change"
 }

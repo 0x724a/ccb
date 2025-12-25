@@ -1,7 +1,7 @@
+/*
 package org.infpancakefactory.ccb.tweaks.fabric.datagen;
 
 //? fabric {
-/*import dev.spagurder.modtemplate.MainEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
@@ -11,6 +11,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.world.item.Items;
+import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -42,4 +43,4 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     }
 
 }
-*///?}
+//?}*/

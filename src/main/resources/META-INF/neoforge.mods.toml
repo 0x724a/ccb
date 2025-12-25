@@ -15,7 +15,9 @@ description = '''${description}\nLicense under ${license_text}'''
 credits="${credits}"
 
 [[mixins]]
-config = "ccbtweaks.mixins.json"
+config = "base-ccbtweaks.mixins.json"
+[[mixins]]
+config = "neoforge-ccbtweaks.mixins.json"
 
 [[accessTransformers]]
 file = "${minecraft}-accesstransforer.cfg"

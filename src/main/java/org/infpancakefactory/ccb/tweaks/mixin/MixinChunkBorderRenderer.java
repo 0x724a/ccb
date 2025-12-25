@@ -1,3 +1,5 @@
+//? if neoforge {
+
 package org.infpancakefactory.ccb.tweaks.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -115,3 +117,4 @@ public class MixinChunkBorderRenderer {
         return original.call(instance, pose, x, y, z);
     }
 }
+//? }

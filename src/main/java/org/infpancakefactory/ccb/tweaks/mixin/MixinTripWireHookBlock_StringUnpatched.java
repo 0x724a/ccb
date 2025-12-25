@@ -9,7 +9,6 @@ import net.minecraftforge.fml.loading.progress.StartupNotificationManager;*/
 import net.minecraft.world.level.block.TripWireHookBlock;
 import net.neoforged.fml.loading.progress.ProgressMeter;
 import net.neoforged.fml.loading.progress.StartupNotificationManager;
-//?}
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,4 +23,6 @@ public class MixinTripWireHookBlock_StringUnpatched {
         }
     }
 }
+//?}
+
 

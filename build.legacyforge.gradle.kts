@@ -65,8 +65,9 @@ legacyForge {
 
 
 mixin {
-    add(sourceSets["main"], "modtemplate.refmap.json")
-    config ("modtemplate.mixins.json") // This can be done for multiple configs
+    add(sourceSets["main"], "ccbtweaks.refmap.json")
+    config ("base-ccbtweaks.mixins.json") // This can be done for multiple configs
+    config ("neoforge-ccbtweaks.mixins.json")
 }
 
 repositories {

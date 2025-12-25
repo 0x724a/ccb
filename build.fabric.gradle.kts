@@ -12,6 +12,16 @@ tasks.named<ProcessResources>("processResources") {
     val props = HashMap<String, String>().apply {
         this["version"] = prop("mod.version")
         this["minecraft"] = prop("deps.minecraft")
+        this["modid"] = prop("mod.id")
+        this["modname"] = prop("mod.name")
+        this["displayurl"] = prop("display.url")
+        this["authors"] = prop("display.authors")
+        this["description"] = prop("display.description_base") + "\nMod run as ${prop("deps.minecraft")}"
+        this["license"] = prop("display.license")
+        this["license_text"] = prop("display.license_text")
+        this["issues_track"] = prop("display.issues_track")
+        this["update_json_url"] = prop("display.update_json_url")
+        this["credits"] = prop("display.credits")
     }
 
     filesMatching(listOf("fabric.mod.json", "META-INF/neoforge.mods.toml", "META-INF/mods.toml")) {
@@ -42,6 +52,12 @@ repositories {
     maven(url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/") {
         name = "Fuzs Mod Resources"
     }
+    maven("https://cursemaven.com/") {
+        name = "Curse Maven"
+    }
+    maven("https://maven.terraformersmc.com/") {
+        name = "Terraformers"
+    }
 }
 
 dependencies {
@@ -53,6 +69,11 @@ dependencies {
             modApi("fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:${property("deps.forgeconfigapiport")}")
         }
     }
+
+    if (hasProperty("deps.configured"))
+        modRuntimeOnly("curse.maven:configured-457570:${property("deps.configured")}")
+    if (hasProperty("deps.modmenu"))
+        modImplementation("com.terraformersmc:modmenu:${property("deps.modmenu")}")
 
     minecraft("com.mojang:minecraft:${property("deps.minecraft")}")
     mappings(loom.layered {
@@ -129,5 +150,11 @@ publishMods {
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
+    }
+
+    github {
+        repository = "0x724a/ccb"
+        accessToken = env.GITHUB_API_KEY.orNull()
+        commitish = "ccbtweaks/multi-dev"
     }
 }

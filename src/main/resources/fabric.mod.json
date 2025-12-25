@@ -1,35 +1,41 @@
 {
   "schemaVersion": 1,
-  "id": "ccbtweaks",
-  "name": "CCB Tweaks",
+  "id": "${modid}",
+  "name": "${modname}",
   "version": "${version}",
-  "authors": ["A Mod Author"],
+  "authors": ["${authors}"],
   "contact": {
-    "sources": "",
-    "issues": ""
+    "sources": "${displayurl}",
+    "issues": "${issues_track}"
   },
-  "description": "A Mod Description",
-  "icon": "assets/icon.png",
-  "license": "MIT",
+  "description": "${description}",
+  "icon": "icon.png",
+  "license": "${license}",
   "environment": "*",
   "accessWideners": [
-    "1.21.1-ccbtweaks.accesswidener"
+    "${minecraft}-ccbtweaks.accesswidener"
   ],
   "entrypoints": {
     "main": [
       "org.infpancakefactory.ccb.tweaks.fabric.FabricEntrypoint"
     ],
     "client": [
-      "org.infpancakefactory.ccb.tweaks.FabricClientEntrypoint"
+      "org.infpancakefactory.ccb.tweaks.fabric.FabricClientEntrypoint"
     ],
     "fabric-datagen": [
       "org.infpancakefactory.ccb.tweaks.datagen.FabricDataGeneratorEntrypoint"
+    ],
+    "modmenu": [
+      "org.infpancakefactory.ccb.tweaks.fabric.ModMenuEntry"
     ]
   },
   "mixins": [
-    "ccbtweaks.mixins.json"
+    "base-ccbtweaks.mixins.json"
   ],
   "depends": {
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "forgeconfigapiport": "*",
+    "minecraft": ["~${minecraft}"],
+    "modmenu": "*"
   }
 }

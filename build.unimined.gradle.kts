@@ -3,6 +3,7 @@
 //
 //
 //plugins {
+//    id("xyz.wagyourtail.unimined") version "1.0.0-SNAPSHOT" apply true
 //    id ("dev.architectury.loom") version "1.3-SNAPSHOT"
 //    id ("maven-publish")
 //    id("dev.kikugie.postprocess.jsonlang")

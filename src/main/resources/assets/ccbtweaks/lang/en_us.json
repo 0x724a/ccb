@@ -13,5 +13,9 @@
   "tweaks.ccb.org.infpancakefactory.settings.vanilla_string_tripwire_hook_enabled": "Vanilla String Tripwire Hook",
   "tweaks.ccb.org.infpancakefactory.settings.vanilla_string_tripwire_hook_enabled.tooltip": "Unpatched String",
   "tweaks.ccb.org.infpancakefactory.settings.release_mouse_enabled": "Release Mouse",
-  "tweaks.ccb.org.infpancakefactory.settings.release_mouse_enabled.tooltip": "Press Button to Release Mouse"
+  "tweaks.ccb.org.infpancakefactory.settings.release_mouse_enabled.tooltip": "Press Button to Release Mouse",
+  "tweaks.ccb.org.infpancakefactory.settings.client_brand": "Change Client Brand",
+  "tweaks.ccb.org.infpancakefactory.settings.server_brand": "Change Change Brand",
+  "tweaks.ccb.org.infpancakefactory.settings.client_brand.tooltip": "Brand Change",
+  "tweaks.ccb.org.infpancakefactory.settings.server_brand.tooltip": "Brand Change"
 }
