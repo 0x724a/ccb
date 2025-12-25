@@ -32,6 +32,9 @@ tasks.named<ProcessResources>("processResources") {
 version = "${property("mod.version")}+${property("deps.minecraft")}-neoforge"
 base.archivesName = property("mod.id") as String
 
+/*System.setProperty("systemProp.socks.proxyHost", "127.0.0.1")
+System.setProperty("systemProp.socks.proxyPort", "10808")*/
+
 jsonlang {
     languageDirectories = listOf("assets/${property("mod.id")}/lang")
     prettyPrint = true
@@ -186,11 +189,11 @@ publishMods {
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
     }
-    github {
+    /*github {
         repository = "0x724a/ccb"
         accessToken = env.GITHUB_API_KEY.orNull()
         commitish = "ccbtweaks/multi-dev"
-    }
+    }*/
 }
 
 fletchingTable {

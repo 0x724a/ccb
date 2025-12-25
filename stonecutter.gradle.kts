@@ -6,7 +6,7 @@ plugins {
     id("net.neoforged.moddev") version "2.0.133" apply false
     id("net.neoforged.moddev.legacyforge") version "2.0.133" apply false
     id ("dev.kikugie.postprocess.jsonlang") version "2.1-beta.4" apply false
-    id("me.modmuss50.mod-publish-plugin") version "0.8.+" apply false
+    id("me.modmuss50.mod-publish-plugin") version "1.1.+" apply false
     //id("xyz.wagyourtail.unimined") version "1.0.0-SNAPSHOT" apply false
     id("org.spongepowered.mixin") version "0.7.38" apply false
     //id ("dev.architectury.loom") version "1.3-SNAPSHOT" apply false
