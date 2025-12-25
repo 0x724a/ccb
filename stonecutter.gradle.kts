@@ -1,5 +1,5 @@
 plugins {
-    id("dev.kikugie.stonecutter") version "+"/*"0.8-alpha.12"*/
+    id("dev.kikugie.stonecutter") version "0.8"/*"0.8-alpha.12"*/
     id("dev.kikugie.fletching-table") version "+" apply false
     id("co.uzzu.dotenv.gradle") version "+"/*"4.0.0"*/
     id("fabric-loom") version "1.14-SNAPSHOT" apply false
