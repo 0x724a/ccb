@@ -17,7 +17,7 @@ pluginManagement {
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "+"/*"0.9.0"*/
-    id("dev.kikugie.stonecutter") version "0.8"/*"0.8-alpha.12"*/
+    id("dev.kikugie.stonecutter") version "+"/*"0.8-alpha.12"*/
 }
 
 stonecutter {
@@ -25,17 +25,17 @@ stonecutter {
         fun match(version: String, vararg loaders: String) = loaders
             .forEach { version("$version+$it", version).buildscript = "build.$it.gradle.kts" }
 
-        match("1.18.2", "fabric")
-        match("1.20.1", "legacyforge")
+        //match("1.18.2", "fabric")
+        //match("1.20.1", "legacyforge")
         match("1.21.1", "fabric", "neoforge")
-        match("1.21.3", "neoforge")
-        match("1.21.4", "fabric", "neoforge")
-        match("1.21.5", "fabric")
-        match("1.21.10", "neoforge")
-        match("1.21.11", "fabric")
+        //match("1.21.3", "neoforge")
+        //match("1.21.4", "fabric", "neoforge")
+        //match("1.21.5", "fabric")
+        //match("1.21.10", "neoforge")
+        //match("1.21.11", "fabric")
         //match("1.21.11", "fabric")
 
 
-        vcsVersion = "1.21.1+fabric"
+        vcsVersion = "1.21.1+neoforge"
     }
 }

@@ -3,7 +3,6 @@ plugins {
     id ("dev.kikugie.postprocess.jsonlang")
     id("me.modmuss50.mod-publish-plugin")
     id("dev.kikugie.fletching-table")
-
 }
 
 tasks.named<ProcessResources>("processResources") {
@@ -197,7 +196,7 @@ publishMods {
 }
 
 fletchingTable {
-    accessConverter.register(sourceSets.main) {
+    accessConverter.register(sourceSets["main"]) {
         // Access widener file relative to `src/main/resources`
         if ("${property("deps.minecraft")}" == "1.21.1"){
             add(
