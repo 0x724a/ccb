@@ -1,6 +1,7 @@
+/*
 package org.infpancakefactory.ccb.tweaks.neoforge;
 
-//? neoforge {
+
 import org.infpancakefactory.ccb.tweaks.Platform;
 import net.neoforged.fml.ModList;
 
@@ -17,4 +18,4 @@ public class NeoforgePlatformImpl implements Platform {
     }
 
 }
-//?}
+*/
