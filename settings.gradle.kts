@@ -16,8 +16,8 @@ pluginManagement {
 }
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.9.0"
-    id("dev.kikugie.stonecutter") version "0.8-alpha.12"
+    id("org.gradle.toolchains.foojay-resolver-convention") version "+"/*"0.9.0"*/
+    id("dev.kikugie.stonecutter") version "+"/*"0.8-alpha.12"*/
 }
 
 stonecutter {
