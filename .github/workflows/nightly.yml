@@ -19,6 +19,7 @@ jobs:
             github-token: ${{ secrets.GITHUB_TOKEN }}
       - run: chmod +x ./gradlew
       - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
+      - run: ./gradlew :1.21.1+neoforge:jar
       - uses: actions/upload-artifact@v4
         with:
           # Name of the artifact to upload.
@@ -61,6 +62,7 @@ jobs:
           # Optional. Default is 'false'
           include-hidden-files: false
       - run: ./gradlew :stonecutterSwitchTo1.21.1+fabric
+      - run: ./gradlew :1.21.1+fabric:jar
       - uses: actions/upload-artifact@v4
         with:
           # Name of the artifact to upload.
