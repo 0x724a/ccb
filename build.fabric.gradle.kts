@@ -138,7 +138,9 @@ publishMods {
 
     modrinth {
         projectId = property("publish.modrinth") as String
-        accessToken = env.MODRINTH_API_KEY.orNull()
+        if (providers.environmentVariable("MODRINTH_API_KEY").isPresent)
+            accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+        else accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
@@ -146,7 +148,9 @@ publishMods {
 
     curseforge {
         projectId = property("publish.curseforge") as String
-        accessToken = env.CURSEFORGE_API_KEY.orNull()
+        if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
+            accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+        } else accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
