@@ -138,8 +138,8 @@ publishMods {
 
     modrinth {
         projectId = property("publish.modrinth") as String
-        if (providers.environmentVariable("MODRINTH_API_KEY").isPresent)
-            accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+        if (providers.environmentVariable("MODRINTH_TOKEN").isPresent)
+            accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         else accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
