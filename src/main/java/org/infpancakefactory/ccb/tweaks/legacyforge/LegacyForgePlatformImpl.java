@@ -1,11 +1,12 @@
+//? if legacyforge {
 /*
-package org.infpancakefactory.ccb.tweaks.neoforge;
+package org.infpancakefactory.ccb.tweaks.legacyforge;
 
 
+import net.minecraftforge.fml.ModList;
 import org.infpancakefactory.ccb.tweaks.Platform;
-import net.neoforged.fml.ModList;
 
-public class NeoforgePlatformImpl implements Platform {
+public class LegacyForgePlatformImpl implements Platform {
 
     @Override
     public boolean isModLoaded(String modid) {
@@ -14,8 +15,9 @@ public class NeoforgePlatformImpl implements Platform {
 
     @Override
     public String loader() {
-        return "neoforge";
+        return "forge";
     }
 
 }
 */
+//? }

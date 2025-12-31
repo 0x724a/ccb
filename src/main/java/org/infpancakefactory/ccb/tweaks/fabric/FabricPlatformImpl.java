@@ -1,7 +1,8 @@
-/*
-package org.infpancakefactory.ccb.tweaks.fabric;
+//? fabric {
+/*package org.infpancakefactory.ccb.tweaks.fabric;
 
 import net.fabricmc.loader.api.FabricLoader;
+import org.infpancakefactory.ccb.tweaks.Platform;
 
 public class FabricPlatformImpl implements Platform {
 
@@ -16,4 +17,4 @@ public class FabricPlatformImpl implements Platform {
     }
 
 }
-*/
+*///? }

@@ -1,0 +1,67 @@
+package org.infpancakefactory.ccb.tweaks.clientonly;
+
+//? if neoforge {
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.common.util.Lazy;
+//? } else if fabric {
+/*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
+*///? }
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+
+import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
+import org.lwjgl.glfw.GLFW;
+//? neoforge
+@EventBusSubscriber(value = Dist.CLIENT)
+public class PressButtonEvent {
+    //? neoforge {
+    public static final Lazy<KeyMapping> KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN = Lazy.of(() -> new KeyMapping("ccb.tweaks.releasemouse", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, KeyMapping.CATEGORY_INTERFACE));
+    //? } else fabric
+    //public static final KeyMapping KEYMAPPING_RELEASE_MOUSE = new KeyMapping("ccb.tweaks.releasemouse", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, KeyMapping.CATEGORY_INTERFACE);
+    //? if neoforge {
+    @SubscribeEvent // on the mod event bus only on the physical client
+    public static void registerBindings(RegisterKeyMappingsEvent event) {
+        event.register(KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN.get());
+    }
+    //? }
+    static boolean releaseStatus = false;
+    static boolean mouseDown = false;
+
+    //? if neoforge {
+    @SubscribeEvent
+    public static void releaseMouseEventRegistry (ClientTickEvent.Post event) {
+        releaseMouseLogic();
+    }
+    //? } else fabric {
+    /*public static void releaseMouseEventRegistry() {
+        KeyBindingRegistryImpl.addCategory("ccb.tweaks.releasemouse");
+        KeyBindingRegistryImpl.registerKeyBinding(KEYMAPPING_RELEASE_MOUSE);
+        ClientTickEvents.START_CLIENT_TICK.register(client -> {
+            releaseMouseLogic();
+        });
+    }
+    *///? }
+
+    public static void releaseMouseLogic() {
+        if (!ClientConfig.RELEASE_MOUSE_ENABLED.get()) return;
+        var mouse = Minecraft.getInstance().mouseHandler;
+        mouseDown = KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
+                //? neoforge
+                .get()
+                .isDown();
+        if (mouse.isMouseGrabbed() && mouseDown) {
+            mouse.releaseMouse();
+            releaseStatus = true;
+        } else if (releaseStatus && !mouseDown) {
+            mouse.grabMouse();
+            releaseStatus = false;
+        }
+    }
+}

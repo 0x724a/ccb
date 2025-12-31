@@ -12,6 +12,7 @@ tasks.named<ProcessResources>("processResources") {
     val props = HashMap<String, String>().apply {
         this["version"] = prop("mod.version")
         this["minecraft"] = prop("deps.minecraft")
+        this["modgroup"] = prop("mod.group")
         this["modid"] = prop("mod.id")
         this["modname"] = prop("mod.name")
         this["displayurl"] = prop("display.url")
@@ -45,6 +46,7 @@ jsonlang {
 }
 
 repositories {
+    mavenCentral()
     maven(url = "https://maven.parchmentmc.org") {
         name = "ParchmentMC"
     }

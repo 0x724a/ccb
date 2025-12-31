@@ -74,6 +74,7 @@ neoForge {
 }
 
 repositories {
+    mavenCentral()
     mavenLocal()
     maven(url = "https://maven.parchmentmc.org") {
         name = "ParchmentMC"

@@ -1,12 +1,13 @@
 plugins {
-    id("dev.kikugie.stonecutter") version "+"/*"0.8-alpha.12"*/
-    id("dev.kikugie.fletching-table") version "+" apply false
-    id("co.uzzu.dotenv.gradle") version "+"/*"4.0.0"*/
-    id("fabric-loom") version "1.14-SNAPSHOT" apply false
-    id("net.neoforged.moddev") version "+"/*"2.0.133"*/ apply false
-    id("net.neoforged.moddev.legacyforge") version "+"/*"2.0.133"*/ apply false
-    id ("dev.kikugie.postprocess.jsonlang") version "2.1-beta.4" apply false
-    id("me.modmuss50.mod-publish-plugin") version "+"/*"1.1.+"*/ apply false
+    id("dev.kikugie.stonecutter") version "+"//
+    id("dev.kikugie.fletching-table") version "+" apply false //
+    id("co.uzzu.dotenv.gradle") version "+" //
+    id("fabric-loom") version "1.14-SNAPSHOT" apply false //
+    id("net.neoforged.moddev") version "+" apply false //
+    id("net.neoforged.moddev.legacyforge") version "+" apply false //
+    id ("dev.kikugie.postprocess.jsonlang") version "2.1-beta.4" apply false //
+    id("me.modmuss50.mod-publish-plugin") version "+" apply false //
+    //id("io.freefair.lombok") version "9.1.0" apply false //
     //id("xyz.wagyourtail.unimined") version "1.0.0-SNAPSHOT" apply false
     //id("org.spongepowered.mixin") version "0.7.38" apply false
     //id ("dev.architectury.loom") version "1.3-SNAPSHOT" apply false

@@ -17,16 +17,16 @@
   ],
   "entrypoints": {
     "main": [
-      "org.infpancakefactory.ccb.tweaks.fabric.FabricEntrypoint"
+      "${modgroup}.fabric.FabricEntrypoint"
     ],
     "client": [
-      "org.infpancakefactory.ccb.tweaks.fabric.FabricClientEntrypoint"
+      "${modgroup}.fabric.FabricClientEntrypoint"
     ],
     "fabric-datagen": [
-      "org.infpancakefactory.ccb.tweaks.datagen.FabricDataGeneratorEntrypoint"
+      "${modgroup}.datagen.FabricDataGeneratorEntrypoint"
     ],
     "modmenu": [
-      "org.infpancakefactory.ccb.tweaks.fabric.ModMenuEntry"
+      "${modgroup}.fabric.ModMenuEntry"
     ]
   },
   "mixins": [

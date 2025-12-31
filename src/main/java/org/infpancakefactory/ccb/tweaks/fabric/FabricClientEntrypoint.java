@@ -8,9 +8,11 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.minecraft.client.Minecraft;
 import net.neoforged.fml.config.ModConfig;
 import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
-import org.infpancakefactory.ccb.tweaks.clientonly.ReleaseMouse;
+import org.infpancakefactory.ccb.tweaks.clientonly.PressButtonEvent;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
+import org.infpancakefactory.ccb.tweaks.squareful.helper.SquarefulHelperScreen;
+import org.infpancakefactory.ccb.tweaks.squareful.helper.SquarefulHelperScreenOpen;
 
 import static org.infpancakefactory.ccb.tweaks.MainEntrypoint.MOD_ID;
 
@@ -20,7 +22,8 @@ public class FabricClientEntrypoint implements ClientModInitializer {
         NeoForgeConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, MOD_ID + "-client.toml");
         NeoForgeConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, Config.CONFIG.CONFIG, MOD_ID + "-common.toml");
         MainEntrypoint.LOG.info("Initializing {} Client", MOD_ID);
-        ReleaseMouse.releaseMouseEventReg();
+        PressButtonEvent.releaseMouseEventRegistry();
+        SquarefulHelperScreenOpen.actionRegistry();
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
                 dispatcher.register(ClientCommandManager.literal("ccbtweaksclient")
                     .executes((context) -> {
