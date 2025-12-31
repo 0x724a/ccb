@@ -6,7 +6,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraftforge.fml.loading.progress.ProgressMeter;
 import net.minecraftforge.fml.loading.progress.StartupNotificationManager;*/
 //?} else neoforge {
-import net.minecraft.world.level.block.TripWireHookBlock;
+/*import net.minecraft.world.level.block.TripWireHookBlock;
 import net.neoforged.fml.loading.progress.ProgressMeter;
 import net.neoforged.fml.loading.progress.StartupNotificationManager;
 import org.infpancakefactory.ccb.tweaks.config.Config;
@@ -23,6 +23,6 @@ public class MixinTripWireHookBlock_StringUnpatched {
         }
     }
 }
-//?}
+*///?}
 
 
