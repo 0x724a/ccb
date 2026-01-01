@@ -132,7 +132,7 @@ public class SquarefulHelperScreen extends Screen {
                             feature.add(1500);
 
                         //? 1.20.1
-                        //feature.add(10012001);
+                        feature.add(10012001);
                         //? 1.19.2
                         //feature.add(10011902);
                         //? 1.18.2

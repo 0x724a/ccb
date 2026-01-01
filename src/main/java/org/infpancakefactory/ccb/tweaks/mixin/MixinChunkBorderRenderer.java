@@ -11,9 +11,9 @@ import net.minecraft.client.renderer.debug.ChunkBorderRenderer;
 /*import net.neoforged.fml.ModList;
 import net.neoforged.neoforgespi.language.IModInfo;
 *///? } legacyforge {
-/*import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.forgespi.language.IModInfo;
-*///? }
+//? }
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

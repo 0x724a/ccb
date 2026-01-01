@@ -1,5 +1,5 @@
 //? legacyforge {
-/*package org.infpancakefactory.ccb.tweaks.legacyforge;
+package org.infpancakefactory.ccb.tweaks.legacyforge;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -34,4 +34,4 @@ public class LegacyForgeEntrypoint {
         return new ConfigScreen(now);
     }
 }
-*///?}
+//?}

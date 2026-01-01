@@ -9,64 +9,64 @@ import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.util.Lazy;
 *///? } else if fabric {
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+/*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
-//? }
+*///? }
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 //? legacyforge {
-/*import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.common.util.Lazy;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-*///? }
+//? }
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.lwjgl.glfw.GLFW;
 //? neoforge
 //@EventBusSubscriber(value = Dist.CLIENT)
 //? legacyforge
-//@Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PressButtonEvent {
     //? neoforge || legacyforge {
-    /*public static final Lazy<KeyMapping> KEYMAPPING_RELEASE_MOUSE = Lazy.of(() -> new KeyMapping("ccb.tweaks.releasemouse", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, KeyMapping.CATEGORY_INTERFACE));
-    *///? } else fabric
-    public static final KeyMapping KEYMAPPING_RELEASE_MOUSE = new KeyMapping("ccb.tweaks.releasemouse", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, KeyMapping.CATEGORY_INTERFACE);
+    public static final Lazy<KeyMapping> KEYMAPPING_RELEASE_MOUSE = Lazy.of(() -> new KeyMapping("ccb.tweaks.releasemouse", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, KeyMapping.CATEGORY_INTERFACE));
+    //? } else fabric
+    //public static final KeyMapping KEYMAPPING_RELEASE_MOUSE = new KeyMapping("ccb.tweaks.releasemouse", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, KeyMapping.CATEGORY_INTERFACE);
     //? if neoforge || legacyforge {
-    /*@SubscribeEvent // on the mod event bus only on the physical client
+    @SubscribeEvent // on the mod event bus only on the physical client
     public static void registerBindings(RegisterKeyMappingsEvent event) {
         event.register(KEYMAPPING_RELEASE_MOUSE.get());
     }
-    *///? }
+    //? }
     static boolean releaseStatus = false;
     static boolean mouseDown = false;
 
     //? if neoforge || legacyforge {
-    /*@SubscribeEvent
+    @SubscribeEvent
     //? legacyforge
-    //public static void releaseMouseEventRegistry (TickEvent.ClientTickEvent event) {
+    public static void releaseMouseEventRegistry (TickEvent.ClientTickEvent event) {
     //? neoforge
     //public static void releaseMouseEventRegistry (ClientTickEvent.Post event) {
         releaseMouseLogic();
     }
-    *///? } else fabric {
-    public static void releaseMouseEventRegistry() {
+    //? } else fabric {
+    /*public static void releaseMouseEventRegistry() {
         KeyBindingRegistryImpl.addCategory("ccb.tweaks.releasemouse");
         KeyBindingRegistryImpl.registerKeyBinding(KEYMAPPING_RELEASE_MOUSE);
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             releaseMouseLogic();
         });
     }
-    //? }
+    *///? }
 
     public static void releaseMouseLogic() {
         if (!ClientConfig.RELEASE_MOUSE_ENABLED.get()) return;
         var mouse = Minecraft.getInstance().mouseHandler;
         mouseDown = KEYMAPPING_RELEASE_MOUSE
                 //? neoforge || legacyforge
-                //.get()
+                .get()
                 .isDown();
 
         if (mouse.isMouseGrabbed() && mouseDown) {

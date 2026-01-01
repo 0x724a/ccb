@@ -1,4 +1,9 @@
+Ver 1.0.0-beta.8
+Fixed LegacyForge Build
+
 Ver 1.0.0-beta.7
+Bump, Fix Publish Error
+Fix Changelog
 Bump, Fix Publish Error
 
 Ver 1.0.0-beta.6
