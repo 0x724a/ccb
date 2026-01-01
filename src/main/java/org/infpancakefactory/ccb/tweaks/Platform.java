@@ -1,18 +1,18 @@
 package org.infpancakefactory.ccb.tweaks;
 
 //? fabric
-//import org.infpancakefactory.ccb.tweaks.fabric.FabricPlatformImpl;
+import org.infpancakefactory.ccb.tweaks.fabric.FabricPlatformImpl;
 //? neoforge
-import org.infpancakefactory.ccb.tweaks.neoforge.NeoForgePlatformImpl;
+//import org.infpancakefactory.ccb.tweaks.neoforge.NeoForgePlatformImpl;
 //? legacyforge
 //import org.infpancakefactory.ccb.tweaks.legacyforge.LegacyForgePlatformImpl;
 
 public interface Platform {
     //? if fabric
-    //Platform INSTANCE = new FabricPlatformImpl();
+    Platform INSTANCE = new FabricPlatformImpl();
 
     //? if neoforge
-    Platform INSTANCE = new NeoForgePlatformImpl();
+    //Platform INSTANCE = new NeoForgePlatformImpl();
 
     //? if legacyforge
     //Platform INSTANCE = new LegacyForgePlatformImpl();

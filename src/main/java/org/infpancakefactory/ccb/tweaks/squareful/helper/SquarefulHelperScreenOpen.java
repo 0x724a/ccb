@@ -2,19 +2,19 @@ package org.infpancakefactory.ccb.tweaks.squareful.helper;
 
 import com.mojang.blaze3d.platform.InputConstants;
 //? fabric {
-/*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.fabricmc.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
-*///? }
+//? }
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 //? neoforge {
-import net.neoforged.api.distmarker.Dist;
+/*import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;import net.neoforged.neoforge.common.util.Lazy;
-//? } else legacyforge {
+*///? } else legacyforge {
 /*import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.ScreenEvent;
@@ -27,46 +27,46 @@ import net.minecraft.client.gui.screens.Screen;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.lwjgl.glfw.GLFW;
 //? neoforge
-@EventBusSubscriber(value = Dist.CLIENT)
+//@EventBusSubscriber(value = Dist.CLIENT)
 //? legacyforge
 //@Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class SquarefulHelperScreenOpen {
     //? neoforge || legacyforge {
-    public static final Lazy<KeyMapping> KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN = Lazy.of(() -> new KeyMapping("ccb.tweaks.screen.squarefulhelper.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F10, KeyMapping.CATEGORY_INTERFACE));
-    //? } else fabric
-    //public static final KeyMapping KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN = new KeyMapping("ccb.tweaks.screen.squarefulhelper.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F10, KeyMapping.CATEGORY_INTERFACE);
+    /*public static final Lazy<KeyMapping> KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN = Lazy.of(() -> new KeyMapping("ccb.tweaks.screen.squarefulhelper.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F10, KeyMapping.CATEGORY_INTERFACE));
+    *///? } else fabric
+    public static final KeyMapping KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN = new KeyMapping("ccb.tweaks.screen.squarefulhelper.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F10, KeyMapping.CATEGORY_INTERFACE);
 
     //? if neoforge || legacyforge {
-    @SubscribeEvent() // on the mod event bus only on the physical client
+    /*@SubscribeEvent() // on the mod event bus only on the physical client
     public static void registerBindings(RegisterKeyMappingsEvent event) {
         event.register(KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN.get());
     }
-    //? }
+    *///? }
 
     //? if neoforge || legacyforge {
-    @SubscribeEvent
+    /*@SubscribeEvent
     //? neoforge
-    public static void actionRegistry (ScreenEvent.KeyPressed.Post event) {
+    //public static void actionRegistry (ScreenEvent.KeyPressed.Post event) {
     //? legacyforge
     //public static void actionRegistry (ScreenEvent.KeyPressed event) {
         generalAction(event.getScreen().getMinecraft());
         var keyDown = KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
                             //? neoforge || legacyforge
-                            .get()
+                            //.get()
                             .matches(event.getKeyCode(), event.getScanCode());
                     if (keyDown) {
                         //? < 1.21.3
-                        //Minecraft.getInstance().tell(() -> {
+                        Minecraft.getInstance().tell(() -> {
                         //? >= 1.21.3
-                            Minecraft.getInstance().schedule(() -> {
+                            //Minecraft.getInstance().schedule(() -> {
                             Minecraft.getInstance().setScreen (
                                     new SquarefulHelperScreen(Minecraft.getInstance().screen)
                             );
                         });
                     }
     }
-    //? } else fabric {
-    /*public static void actionRegistry() {
+    *///? } else fabric {
+    public static void actionRegistry() {
         KeyBindingRegistryImpl.addCategory("ccb.tweaks.screen.squarefulhelper");
         KeyBindingRegistryImpl.registerKeyBinding(KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN);
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
@@ -80,7 +80,7 @@ public class SquarefulHelperScreenOpen {
                 public void afterKeyPress(Screen screen, int i, int i1, int i2) {
                     var keyDown = KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
                             //? neoforge || legacyforge
-                            .get()
+                            //.get()
                             .matches(i, i1);
                     if (keyDown) {
                         Minecraft.getInstance().tell(() -> {
@@ -93,18 +93,18 @@ public class SquarefulHelperScreenOpen {
             });
         }
     }
-    *///? }
+    //? }
     public static void generalAction(Minecraft client) {
         if (!ClientConfig.ALLOW_SQUAREFUL_HELPER_USES.get()) return;
         var keyDown = KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
                 //? neoforge || legacyforge
-                .get()
+                //.get()
                 .isDown();
         if (keyDown) {
             //? < 1.21.3
-            //Minecraft.getInstance().tell(() -> {
+            Minecraft.getInstance().tell(() -> {
             //? >= 1.21.3
-            Minecraft.getInstance().schedule(() -> {
+            //Minecraft.getInstance().schedule(() -> {
                 Minecraft.getInstance().setScreen (
                         new SquarefulHelperScreen(Minecraft.getInstance().screen)
                 );

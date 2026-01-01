@@ -1,7 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.fabric;
 
 //? fabric {
-/*import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -11,6 +11,7 @@ import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
 import org.infpancakefactory.ccb.tweaks.clientonly.PressButtonEvent;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
+import org.infpancakefactory.ccb.tweaks.config.ConfigScreen;
 import org.infpancakefactory.ccb.tweaks.squareful.helper.SquarefulHelperScreen;
 import org.infpancakefactory.ccb.tweaks.squareful.helper.SquarefulHelperScreenOpen;
 
@@ -27,7 +28,7 @@ public class FabricClientEntrypoint implements ClientModInitializer {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
                 dispatcher.register(ClientCommandManager.literal("ccbtweaksclient")
                     .executes((context) -> {
-                        /^context.getSource().sendFeedback(Component.literal("此命令是客户端执行的！"));^/
+                        /*context.getSource().sendFeedback(Component.literal("此命令是客户端执行的！"));*/
                         Minecraft client = context.getSource().getClient();
                         client.tell(() -> {
                             client.setScreen(new ConfigScreen(context.getSource().getClient().screen));
@@ -38,4 +39,4 @@ public class FabricClientEntrypoint implements ClientModInitializer {
         });
     }
 }
-*///?}
+//?}
