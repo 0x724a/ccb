@@ -148,7 +148,7 @@ publishMods {
     type = BETA
     displayName = "${property("mod.name")} ${property("mod.version")} for ${stonecutter.current.version} Fabric"
     version = "${property("mod.version")}+${property("deps.minecraft")}-fabric"
-    changelog = provider { rootProject.file("CHANGELOG.md").readText() }
+    //changelog = provider { rootProject.file("CHANGELOG.md").readText() }
     modLoaders.add("fabric")
 
     modrinth {
@@ -158,7 +158,7 @@ publishMods {
         else accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
-        requires("fabric-api", "forgeconfigapiport")
+        requires("fabric-api", "forge-config-api-port")
     }
 
     curseforge {
@@ -168,7 +168,7 @@ publishMods {
         } else accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
-        requires("fabric-api", "forgeconfigapiport")
+        requires("fabric-api", "forge-config-api-port")
     }
 
     /*github {
