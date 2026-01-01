@@ -148,7 +148,7 @@ publishMods {
     type = BETA
     displayName = "${property("mod.name")} ${property("mod.version")} for ${stonecutter.current.version} Fabric"
     version = "${property("mod.version")}+${property("deps.minecraft")}-fabric"
-    //changelog = provider { rootProject.file("CHANGELOG.md").readText() }
+    changelog = /*provider { rootProject.file("CHANGELOG.md").readText() }*/null
     modLoaders.add("fabric")
 
     modrinth {
