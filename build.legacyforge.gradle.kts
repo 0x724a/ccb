@@ -1,6 +1,3 @@
-import org.gradle.kotlin.dsl.accessTransformers
-import org.gradle.kotlin.dsl.from
-
 plugins {
     id("net.neoforged.moddev.legacyforge")
     id ("dev.kikugie.postprocess.jsonlang")
