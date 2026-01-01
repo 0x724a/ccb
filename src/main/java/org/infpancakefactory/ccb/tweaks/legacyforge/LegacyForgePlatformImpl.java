@@ -1,6 +1,6 @@
 //? if legacyforge {
-/*
-package org.infpancakefactory.ccb.tweaks.legacyforge;
+
+/*package org.infpancakefactory.ccb.tweaks.legacyforge;
 
 
 import net.minecraftforge.fml.ModList;
@@ -19,5 +19,5 @@ public class LegacyForgePlatformImpl implements Platform {
     }
 
 }
-*/
-//? }
+
+*///? }

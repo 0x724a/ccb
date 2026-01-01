@@ -1,8 +1,10 @@
 plugins {
     id("dev.kikugie.stonecutter") version "+"//
     id("dev.kikugie.fletching-table") version "+" apply false //
+    id("dev.kikugie.fletching-table.fabric") version "+" apply false //
+    id("dev.kikugie.fletching-table.neoforge") version "+" apply false //
     id("co.uzzu.dotenv.gradle") version "+" //
-    id("fabric-loom") version "1.14-SNAPSHOT" apply false //
+    id("fabric-loom") version "+" apply false //
     id("net.neoforged.moddev") version "+" apply false //
     id("net.neoforged.moddev.legacyforge") version "+" apply false //
     id ("dev.kikugie.postprocess.jsonlang") version "2.1-beta.4" apply false //
@@ -13,7 +15,7 @@ plugins {
     //id ("dev.architectury.loom") version "1.3-SNAPSHOT" apply false
 }
 
-stonecutter active "1.21.1+fabric"
+stonecutter active "1.21.3+neoforge"
 
 stonecutter parameters {
     constants.match(node.metadata.project.substringAfterLast('+'), "fabric", "neoforge", "legacyforge")

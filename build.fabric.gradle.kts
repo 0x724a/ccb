@@ -4,6 +4,7 @@ plugins {
     id("fabric-loom")
     id("dev.kikugie.postprocess.jsonlang")
     id("me.modmuss50.mod-publish-plugin")
+    id("dev.kikugie.fletching-table.fabric")
 }
 
 tasks.named<ProcessResources>("processResources") {
@@ -27,6 +28,18 @@ tasks.named<ProcessResources>("processResources") {
 
     filesMatching(listOf("fabric.mod.json", "META-INF/neoforge.mods.toml", "META-INF/mods.toml")) {
         expand(props)
+    }
+}
+
+fletchingTable {
+    accessConverter.register(sourceSets["main"]) {
+        // Access widener file relative to `src/main/resources`
+
+
+    }
+    j52j.register("main") {
+        extension("json", "assets/**/*.json5")
+        extension("mcmeta", "pack.json5")
     }
 }
 
@@ -145,7 +158,7 @@ publishMods {
         else accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
-        requires("fabric-api")
+        requires("fabric-api", "forgeconfigapiport")
     }
 
     curseforge {
@@ -155,7 +168,7 @@ publishMods {
         } else accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
-        requires("fabric-api")
+        requires("fabric-api", "forgeconfigapiport")
     }
 
     /*github {

@@ -2,7 +2,7 @@ plugins {
     id("net.neoforged.moddev")
     id ("dev.kikugie.postprocess.jsonlang")
     id("me.modmuss50.mod-publish-plugin")
-    id("dev.kikugie.fletching-table")
+    id("dev.kikugie.fletching-table.neoforge")
 }
 
 tasks.named<ProcessResources>("processResources") {
@@ -28,6 +28,22 @@ tasks.named<ProcessResources>("processResources") {
     }
 }
 
+fletchingTable {
+    accessConverter.register(sourceSets["main"]) {
+        // Access widener file relative to `src/main/resources`
+        if ("${property("deps.minecraft")}" == "1.21.1"){
+            add(
+                "${property("deps.minecraft")}-ccbtweaks.accesswidener",
+                "META-INF/${property("deps.minecraft")}-accesstransformer.cfg"
+            )
+        }
+    }
+    j52j.register("main") {
+        extension("json", "assets/**/*.json5")
+        extension("mcmeta", "pack.json5")
+    }
+}
+
 version = "${property("mod.version")}+${property("deps.minecraft")}-neoforge"
 base.archivesName = property("mod.id") as String
 
@@ -43,7 +59,7 @@ neoForge {
     version = property("deps.neoforge") as String
     validateAccessTransformers = true
 
-    if (property("deps.minecraft") == "1.21.1")
+    /*if (property("deps.minecraft") == "1.21.1")*/
         accessTransformers.from("../../src/main/resources/META-INF/${property("deps.minecraft")}-accesstransformer.cfg")
 
     if (hasProperty("deps.parchment")) parchment {
@@ -198,16 +214,4 @@ publishMods {
         accessToken = env.GITHUB_API_KEY.orNull()
         commitish = "ccbtweaks/multi-dev"
     }*/
-}
-
-fletchingTable {
-    accessConverter.register(sourceSets["main"]) {
-        // Access widener file relative to `src/main/resources`
-        if ("${property("deps.minecraft")}" == "1.21.1"){
-            add(
-                "${property("deps.minecraft")}-ccbtweaks.accesswidener",
-                "META-INF/${property("deps.minecraft")}-accesstransformer.cfg"
-            )
-        }
-    }
 }

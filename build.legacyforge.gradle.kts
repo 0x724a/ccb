@@ -1,7 +1,11 @@
+import org.gradle.kotlin.dsl.accessTransformers
+import org.gradle.kotlin.dsl.from
+
 plugins {
     id("net.neoforged.moddev.legacyforge")
     id ("dev.kikugie.postprocess.jsonlang")
     id("me.modmuss50.mod-publish-plugin")
+    id("dev.kikugie.fletching-table.neoforge")
 }
 
 tasks.named<ProcessResources>("processResources") {
@@ -10,10 +14,32 @@ tasks.named<ProcessResources>("processResources") {
     val props = HashMap<String, String>().apply {
         this["version"] = prop("mod.version")
         this["minecraft"] = prop("deps.minecraft")
+        this["modid"] = prop("mod.id")
+        this["modname"] = prop("mod.name")
+        this["displayurl"] = prop("display.url")
+        this["authors"] = prop("display.authors")
+        this["description"] = prop("display.description_base") + "\nMod run as ${prop("deps.minecraft")}"
+        this["license"] = prop("display.license")
+        this["license_text"] = prop("display.license_text")
+        this["issues_track"] = prop("display.issues_track")
+        this["update_json_url"] = prop("display.update_json_url")
+        this["credits"] = prop("display.credits")
     }
 
     filesMatching(listOf("fabric.mod.json", "META-INF/neoforge.mods.toml", "META-INF/mods.toml")) {
         expand(props)
+    }
+}
+
+fletchingTable {
+    accessConverter.register(sourceSets["main"]) {
+        // Access widener file relative to `src/main/resources`
+
+
+    }
+    j52j.register("main") {
+        extension("json", "assets/**/*.json5")
+        extension("mcmeta", "pack.json5")
     }
 }
 
@@ -33,6 +59,10 @@ legacyForge {
         val (mc, ver) = (property("deps.parchment") as String).split(':')
         mappingsVersion = ver
         minecraftVersion = mc
+    }
+
+    accessTransformers {
+        accessTransformers.from("../../src/main/resources/META-INF/${property("deps.minecraft")}-accesstransformer.cfg")
     }
 
     runs {
@@ -71,6 +101,7 @@ mixin {
 }
 
 repositories {
+    mavenCentral()
     maven(url = "https://maven.parchmentmc.org") {
         name = "ParchmentMC"
     }
@@ -82,6 +113,8 @@ repositories {
 
 dependencies {
     annotationProcessor ("org.spongepowered:mixin:0.8.5:processor")
+    implementation("io.github.llamalad7:mixinextras-neoforge:0.5.2")
+    jarJar("io.github.llamalad7:mixinextras-neoforge:0.5.2")
 }
 
 tasks {
@@ -124,22 +157,31 @@ publishMods {
     additionalFiles.from(tasks.named<org.gradle.jvm.tasks.Jar>("sourcesJar").map { it.archiveFile.get() })
 
     type = BETA
-    displayName = "${property("mod.name")} ${property("mod.version")} for ${stonecutter.current.version} LegacyForge"
-    version = "${property("mod.version")}+${property("deps.minecraft")}-legacyforge"
+    displayName = "${property("mod.name")} ${property("mod.version")} for ${stonecutter.current.version} Forge"
+    version = "${property("mod.version")}+${property("deps.minecraft")}-forge"
     changelog = provider { rootProject.file("CHANGELOG.md").readText() }
     modLoaders.add("forge")
 
     modrinth {
         projectId = property("publish.modrinth") as String
-        accessToken = env.MODRINTH_API_KEY.orNull()
+        if (providers.environmentVariable("MODRINTH_TOKEN").isPresent)
+            accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+        else accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
     }
 
     curseforge {
         projectId = property("publish.curseforge") as String
-        accessToken = env.CURSEFORGE_API_KEY.orNull()
+        if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
+            accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+        } else accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
     }
+    /*github {
+        repository = "0x724a/ccb"
+        accessToken = env.GITHUB_API_KEY.orNull()
+        commitish = "ccbtweaks/multi-dev"
+    }*/
 }

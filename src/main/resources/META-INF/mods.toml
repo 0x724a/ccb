@@ -1,29 +1,29 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="MIT"
-issueTrackerURL="https://kkgithub.com/minecraftforge/"
+license="${license}"
+issueTrackerURL="${issues_track}"
 
 [[mods]]
-modId="modtemplate"
-version="0.0"
-displayName="modName"
-#updateJSONURL="https://change.me.example.invalid/updates.json"
-displayURL="https://minecraftforge.net"
-logoFile="assets/examplemod/icon.png"
-credits="666"
-authors="me"
+modId="${modid}"
+version="${version}"
+displayName="${modname}"
+updateJSONURL="${update_json_url}"
+displayURL="${displayurl}"
+logoFile="icon.png"
+credits="${credits}"
+authors="${authors}"
 description='''
-tes
+${description}\nLicense under ${license_text}
 '''
 
-[[dependencies.modtemplate]]
+[[dependencies.${modid}]]
 modId="forge"
 mandatory=true
 versionRange="[47,)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.modtemplate]]
+[[dependencies.${modid}]]
 modId="minecraft"
 mandatory=true
 versionRange="[1.20,)"

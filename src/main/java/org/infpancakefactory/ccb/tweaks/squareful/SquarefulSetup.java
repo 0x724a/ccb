@@ -101,6 +101,9 @@ public class SquarefulSetup {
             if (i <= 10011802 && i >= 10000000)
                 Fs.dirCopy("/squareful/main_pack_files/older_version/1.18", mainPack_unzipDir);
 
+            if (i == 2100)
+                Fs.dirCopy("/squareful/main_pack_files/older_version/create050", mainPack_unzipDir);
+
             if (i == 1100) {
                 Fs.dirCopy(flowerArmor_unzipDir + "assets/", mainPack_unzipDir + "assets/");
             }

@@ -1,25 +1,30 @@
-//? if neoforge {
 
-/*package org.infpancakefactory.ccb.tweaks.mixin;
+
+package org.infpancakefactory.ccb.tweaks.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.debug.ChunkBorderRenderer;
+//? neoforge {
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforgespi.language.IModInfo;
+//? } legacyforge {
+/*import net.minecraftforge.fml.ModList;
+import net.minecraftforge.forgespi.language.IModInfo;
+*///? }
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Slice;
 
 import java.util.Objects;
-import java.util.Optional;
+import java.util.Optional;// IN IRIS 0.7, FIX CHUNK BORDER BUG
 
-// IN IRIS 0.7, FIX CHUNK BORDER BUG
 @Mixin(ChunkBorderRenderer.class)
 public class MixinChunkBorderRenderer {
+    //? if neoforge {
     private VertexConsumer fakeConsumer = new VertexConsumer() {
         @Override
         public VertexConsumer addVertex(float x, float y, float z) {
@@ -116,5 +121,5 @@ public class MixinChunkBorderRenderer {
         }
         return original.call(instance, pose, x, y, z);
     }
+    //? }
 }
-*///? }

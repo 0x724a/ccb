@@ -1,13 +1,37 @@
 //? legacyforge {
-/*package dev.spagurder.modtemplate.legacyforge;
+/*package org.infpancakefactory.ccb.tweaks.legacyforge;
 
-import dev.spagurder.modtemplate.MainEntrypoint;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.ConfigScreenHandler;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.loading.FMLLoader;
+import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
+import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
+import org.infpancakefactory.ccb.tweaks.config.Config;
+import org.infpancakefactory.ccb.tweaks.config.ConfigScreen;
 
 @Mod(MainEntrypoint.MOD_ID)
 public class LegacyForgeEntrypoint {
+
+    public static final ConfigScreenHandler.ConfigScreenFactory FACTORY =
+            new ConfigScreenHandler.ConfigScreenFactory(LegacyForgeEntrypoint::openScreen);
     public LegacyForgeEntrypoint() {
         MainEntrypoint.init();
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.CONFIG.CONFIG, "ccbtweaks-common.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, "ccbtweaks-client.toml");
+        if (FMLLoader.getDist() != Dist.DEDICATED_SERVER)
+            ModLoadingContext
+                .get()
+                .registerExtensionPoint(FACTORY.getClass(), () -> FACTORY);
+    }
+
+    public static Screen openScreen(Minecraft mc, Screen now) {
+        return new ConfigScreen(now);
     }
 }
 *///?}
