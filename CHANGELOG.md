@@ -1,4 +1,8 @@
-Ver 1.0.0-beta.9
-Added ModernUI Support for Squareful Helper. is Optional.
-Remove 1.21.3 Support, ModernUI New Version Not Support That Version.
-Support 1.21.4 Fabric / NeoForge
+Ver 1.0.0-beta.10  
+Fixed Fabric UI open bug, Fixed 1.21.4 crash.  
+1.21.3 Fog NullPointerException crash bug fixed in next version.  
+As next version, 1.21.3 support when continued.  
+Squareful Helper now uses NeoForge Config System.  
+Me Create New Config Manager System Not Work, Back it (not publish), is used ME 2 HOUR!!!  
+ConfigCreater.java is new config manager system, is not work.   
+Changed any dependency version.   

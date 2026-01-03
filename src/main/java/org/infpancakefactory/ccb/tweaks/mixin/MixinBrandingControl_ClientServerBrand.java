@@ -59,6 +59,9 @@ public class MixinBrandingControl_ClientServerBrand {
     @Mixin(MinecraftServer.class)
     public static class MCSMixin_ServerBrand {
         @WrapMethod(method = "getServerModName", require = 0)
+        //? < 1.21.4
+        //private Object a(Operation<String> original) {
+        //? >= 1.21.4
         private String a(Operation<String> original) {
             try {
                 return Config.SERVER_BRAND.get();

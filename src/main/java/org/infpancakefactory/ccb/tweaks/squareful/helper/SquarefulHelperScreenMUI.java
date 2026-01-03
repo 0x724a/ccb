@@ -45,6 +45,8 @@ public class SquarefulHelperScreenMUI extends Fragment {
             //icyllis.modernui.mc.forge.MuiForgeApi.openScreen(screen);
             //? neoforge
             //icyllis.modernui.mc.neoforge.MuiForgeApi.openScreen(screen);
+            //? fabric
+            icyllis.modernui.mc.fabric.MuiFabricApi.openScreen(screen);
         }
     }
 
@@ -157,7 +159,7 @@ public class SquarefulHelperScreenMUI extends Fragment {
                 ToggleButton btn2;
                 btn2 = new ToggleButton(requireContext());
 
-                btn2.setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
+                btn2.setText(b.getPath().get(b.getPath().size() - 1));
 
                 btn2.setChecked(b.get());
 

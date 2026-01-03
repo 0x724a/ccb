@@ -12,6 +12,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.lib.Fs;
+import org.infpancakefactory.ccb.tweaks.lib.config.ConfigCreater;
 import org.infpancakefactory.ccb.tweaks.squareful.SquarefulSetup;
 
 import java.util.ArrayList;
@@ -66,11 +67,11 @@ public class SquarefulHelperScreen extends Screen {
                 .build();
         for (int j = 0, configListSize = SquarefulHelperConfig.CONFIG.booleanConfigList.size(); j < configListSize; j++) {
             //? legacyforge
-            //ForgeConfigSpec.BooleanValue b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
+            //ForgeConfigSpec.ConfigValue<Boolean> b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
             //? !legacyforge
             ModConfigSpec.BooleanValue b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
             var btnPos = buttonPosGet();
-            var btn = Button.builder(Component.literal(b.getPath().get(b.getPath().size() - 1) + ": " + b.get()), button -> {
+            Button btn = Button.builder(Component.literal(b.getPath().get(b.getPath().size() - 1)), button -> {
                         if (!b.get()) {
                             b.set(true);
                             button.setMessage(Component.literal(b.getPath().get(b.getPath().size() - 1) + ": " + b.get()));

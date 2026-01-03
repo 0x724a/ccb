@@ -81,30 +81,30 @@ public class SquarefulHelperScreenOpen {
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             if (client != null) {
                 generalAction(client);
+                if (client.screen != null) {
+                    if (!ClientConfig.ALLOW_SQUAREFUL_HELPER_USES.get()) return;
+                    ScreenKeyboardEvents.afterKeyPress(client.screen).register((screen, i, i1, i2) -> {
+                        var keyDown = KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
+                                .matches(i, i1);
+                        if (keyDown && !(Minecraft.getInstance().screen instanceof SquarefulHelperScreen)) {
+                            if (Platform.INSTANCE.isModLoaded("modernui")) {
+                                SquarefulHelperScreenMUI.open();
+                            } else {
+                                //? <1.21.2
+                                //Minecraft.getInstance().tell(() -> {
+                                //? >=1.21.2
+                                Minecraft.getInstance().schedule(() -> {
+                                    Minecraft.getInstance().setScreen(
+                                            new SquarefulHelperScreen(Minecraft.getInstance().screen)
+                                    );
+                                });
+                            }
+                        }
+                    });
+                }
             }
         });
-        if (Minecraft.getInstance().screen != null) {
-            ScreenKeyboardEvents.afterKeyPress(Minecraft.getInstance().screen).register(new ScreenKeyboardEvents.AfterKeyPress() {
-                @Override
-                public void afterKeyPress(Screen screen, int i, int i1, int i2) {
-                    var keyDown = KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
-                            .matches(i, i1);
-                    if (keyDown && !(Minecraft.getInstance().screen instanceof SquarefulHelperScreen)) {
-                        if (Platform.INSTANCE.isModLoaded("modernui")){
-                            SquarefulHelperScreenMUI.open();
-                        } else {//? <1.21.2
-                            //Minecraft.getInstance().tell(() -> {
-                            //? >=1.21.2
-                            Minecraft.getInstance().schedule(() -> {
-                                Minecraft.getInstance().setScreen(
-                                        new SquarefulHelperScreen(Minecraft.getInstance().screen)
-                                );
-                            });
-                        }
-                    }
-                }
-            });
-        }
+
     }
     //? }
     public static void generalAction(Minecraft client) {

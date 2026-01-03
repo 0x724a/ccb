@@ -32,7 +32,7 @@ public class MixinFogRenderer_NoFog {
             original.call(p_234173_, p_234174_, p_365467_, p_234175_, p_234176_, p_234177_);
         }
         //? >= 1.21.2
-        return null;
+        return FogParameters.NO_FOG;
     }
     @Mixin(FogRenderer.DarknessFogFunction.class)
     public static class NoDarknessFog {
