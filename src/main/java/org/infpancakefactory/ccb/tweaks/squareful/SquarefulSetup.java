@@ -1,22 +1,28 @@
 package org.infpancakefactory.ccb.tweaks.squareful;
 
+import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.lib.Download;
 import org.infpancakefactory.ccb.tweaks.lib.Fs;
 import org.infpancakefactory.ccb.tweaks.lib.Zip;
 
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class SquarefulSetup {
     public static String dir = "/squareful/";
 
-    public static String mainPack_DownloadLink = "https://cdn.modrinth.com/data/rq4lDGdf/versions/SgkCv96E/Squareful%E6%96%B9%E7%BA%B9v26.0.1.zip";
+    public static String mainPack_DownloadLink = "https://cdn.modrinth.com/data/rq4lDGdf/versions/5nlxLyb8/Squareful%E6%96%B9%E7%BA%B9v26.0.2.zip";
     public static String mainPack_zipFileName = "main_pack.zip";
     public static String mainPack_unzipDir = "/squareful/main_pack_files/";
+
+    public static String mainPack0205_downloadLink = "https://mediafilez.forgecdn.net/files/4035/279/XeKrSquarePattern%20%E6%96%B9%E7%BA%B9%20main%20pack%20v2.5.zip";
+    public static String mainPack0205_zipFileName = "mainPack0205.zip";
+    public static String mainPack0205_unzipDir = "/squareful/mainPack0205_files/";
 
     public static String flowerArmor_DownloadLink = "https://mediafilez.forgecdn.net/files/3811/554/XKSP%20%E6%8A%AB%E8%8A%B1%E6%88%B4%E5%8F%B6%20flower%20armor.zip";
     public static String flowerArmor_zipFileName = "flowerArmor.zip";
@@ -38,6 +44,15 @@ public class SquarefulSetup {
     public static String altPainting_zipFileName = "altPainting.zip";
     public static String altPainting_unzipDir = "/squareful/altPainting_files/";
 
+    public static int nameof0_3dModelLess = 3000;
+    public static int nameof1_glassNoHorizontalLine = 8000;
+    public static int nameof2_flowerArmor = 1100;
+    public static int nameof3_tinyItemFrame = 1200;
+    public static int nameof4_lightColor = 1300;
+    public static int nameof5_hollowShulker = 1400;
+    public static int nameof6_altPainting = 1500;
+    public static int nameof7_mainPack020501_oldPolished = 1020501;
+
     public static boolean downloadPath() {
         try {
             Files.delete(new File(mainPack_unzipDir).toPath());
@@ -46,9 +61,13 @@ public class SquarefulSetup {
             Files.delete(new File(lightColor_unzipDir).toPath());
             Files.delete(new File(hollowShulker_unzipDir).toPath());
             Files.delete(new File(altPainting_unzipDir).toPath());
+            Files.delete(new File(mainPack0205_unzipDir).toPath());
         } catch (IOException ignored) {} finally {
             if (Download.downloadToPath(dir, mainPack_zipFileName, mainPack_DownloadLink))
                 Zip.unzip(dir + mainPack_zipFileName, mainPack_unzipDir);
+
+            if (Download.downloadToPath(dir, mainPack0205_zipFileName, mainPack0205_downloadLink))
+                Zip.unzip(dir + mainPack0205_zipFileName, mainPack0205_unzipDir);
 
             if (Download.downloadToPath(dir, flowerArmor_zipFileName, flowerArmor_DownloadLink))
                 Zip.unzip(dir + flowerArmor_zipFileName, flowerArmor_unzipDir);
@@ -68,12 +87,56 @@ public class SquarefulSetup {
 
         return true;
     }
+    static void twoPackFileCopyAndReplace(String baseDir1, String addDir, String baseDir2) {
+        Fs.copyAndReplaceFile(baseDir1 + addDir, baseDir2 + addDir);
+    }
+
+    public static class ConfigValue {
+        public String name;
+        public Boolean setting;
+        public ConfigValue(String name, Boolean setting, int i) {
+            this.name = name;
+            this.setting = setting;
+        }
+    }
+
+
+    public static boolean setupCheck() {
+        ArrayList<Integer> feature = new ArrayList<>();
+        //? 1.20.1
+        //feature.add(10012001);
+        //? 1.19.2
+        //feature.add(10011902);
+        //? 1.18.2
+        //feature.add(10011802);
+
+        if (SquarefulHelperConfig.N0_MODEL_3D_LESS.get())
+            feature.add(SquarefulSetup.nameof0_3dModelLess);
+        if (SquarefulHelperConfig.N1_GLASS_NO_HORIZONTAL_LINE.get())
+            feature.add(SquarefulSetup.nameof1_glassNoHorizontalLine);
+        if (SquarefulHelperConfig.N2_FLOWER_ARMOR.get())
+            feature.add(SquarefulSetup.nameof2_flowerArmor);
+        if (SquarefulHelperConfig.N3_TINY_ITEM_FRAME.get())
+            feature.add(SquarefulSetup.nameof3_tinyItemFrame);
+        if (SquarefulHelperConfig.N4_LIGHT_COLOR.get())
+            feature.add(SquarefulSetup.nameof4_lightColor);
+        if (SquarefulHelperConfig.N5_HOLLOW_SHULKER.get())
+            feature.add(SquarefulSetup.nameof5_hollowShulker);
+        if (SquarefulHelperConfig.N6_ALT_PAINTING.get())
+            feature.add(SquarefulSetup.nameof6_altPainting);
+        if (SquarefulHelperConfig.N7_MAIN_PACK_020501_OLD_POLISHED.get())
+            feature.add(SquarefulSetup.nameof7_mainPack020501_oldPolished);
+
+
+        return SquarefulSetup.setup(feature);
+    }
+
     public static boolean setup(ArrayList<Integer> a) {
         for (int i : a) {
-            if (i == 3000) {
+            if (i == nameof0_3dModelLess) {
                 Fs.dirCopy("/squareful/main_pack_files/customization/fewer_3d_models", mainPack_unzipDir);
             }
-            if (i == 8000) {
+            if (i == nameof1_glassNoHorizontalLine) {
                 Fs.dirCopy("/squareful/main_pack_files/customization/galss_no_horizont", mainPack_unzipDir);
             }
 
@@ -89,8 +152,17 @@ public class SquarefulSetup {
             if (i <= 10012002 && i >= 10000000)
                 Fs.dirCopy("/squareful/main_pack_files/older_version/1.20.2_3_4", mainPack_unzipDir);
 
-            if (i <= 10012001 && i >= 10000000)
+            if (i <= 10012001 && i >= 10000000) {
                 Fs.dirCopy("/squareful/main_pack_files/older_version/1.20.1", mainPack_unzipDir);
+                File file = new File(mainPack_unzipDir + "pack.mcmeta"); // 替换为你的文件路径
+                try {
+                    List<String> lines = Files.readAllLines(Paths.get(System.getProperty("user.dir") + file));
+                    lines.set(2, "    \"pack_format\": 15,"); // 修改第3行（索引从0开始）
+                    Files.write(Paths.get(System.getProperty("user.dir") + file), lines);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
 
             if (i <= 10011903 && i >= 10000000)
                 Fs.dirCopy("/squareful/main_pack_files/older_version/1.19.3", mainPack_unzipDir);
@@ -104,20 +176,171 @@ public class SquarefulSetup {
             if (i == 2100)
                 Fs.dirCopy("/squareful/main_pack_files/older_version/create050", mainPack_unzipDir);
 
-            if (i == 1100) {
+            if (i == nameof2_flowerArmor) {
                 Fs.dirCopy(flowerArmor_unzipDir + "assets/", mainPack_unzipDir + "assets/");
             }
-            if (i == 1200) {
+            if (i == nameof3_tinyItemFrame) {
                 Fs.dirCopy(tinyItemFrame_unzipDir + "assets/", mainPack_unzipDir + "assets/");
             }
-            if (i == 1300) {
+            if (i == nameof4_lightColor) {
                 Fs.dirCopy(lightColor_unzipDir + "assets/", mainPack_unzipDir + "assets/");
             }
-            if (i == 1400) {
+            if (i == nameof5_hollowShulker) {
                 Fs.dirCopy(hollowShulker_unzipDir + "assets/", mainPack_unzipDir + "assets/");
             }
-            if (i == 1500) {
+            if (i == nameof6_altPainting) {
                 Fs.dirCopy(altPainting_unzipDir + "assets/", mainPack_unzipDir + "assets/");
+            }
+
+            if (i == nameof7_mainPack020501_oldPolished) {
+                // model andesite
+                var double_polished_andesite_slab = "assets/minecraft/models/block/double_polished_andesite_slab.json";
+                var polished_andesite_slab = "assets/minecraft/models/block/double_polished_andesite_slab.json";
+
+                var polished_andesite_model = "assets/minecraft/models/block/polished_andesite.json";
+                var polished_andesite_slab_model = "assets/minecraft/models/block/polished_andesite_slab.json";
+                var polished_andesite_slab_top_model = "assets/minecraft/models/block/polished_andesite_slab_top.json";
+
+                var polished_andesite_stairs_model = "assets/minecraft/models/block/polished_andesite_stairs.json";
+                var polished_andesite_stairs_inner_model = "assets/minecraft/models/block/polished_andesite_stairs_inner.json";
+                var polished_andesite_stairs_outer_model = "assets/minecraft/models/block/polished_andesite_stairs_outer.json";
+
+                var polished_andesite_model2 = "assets/minecraft/models/block/polished_andesite2.json";
+                var polished_andesite_model3 = "assets/minecraft/models/block/polished_andesite3.json";
+                var polished_andesite_model4 = "assets/minecraft/models/block/polished_andesite4.json";
+
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, double_polished_andesite_slab, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_slab, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_slab_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_slab_top_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_stairs_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_stairs_inner_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_stairs_outer_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_model2, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_model3, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_model4, mainPack_unzipDir);
+
+                // model diorite
+
+                var double_polished_diorite_slab = "assets/minecraft/models/block/double_polished_diorite_slab.json";
+                var polished_diorite_slab = "assets/minecraft/models/block/double_polished_diorite_slab.json";
+
+                var polished_diorite_model = "assets/minecraft/models/block/polished_diorite.json";
+                var polished_diorite_slab_model = "assets/minecraft/models/block/polished_diorite_slab.json";
+                var polished_diorite_slab_top_model = "assets/minecraft/models/block/polished_diorite_slab_top.json";
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, double_polished_diorite_slab, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_slab, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, double_polished_diorite_slab, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_slab_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_slab_top_model, mainPack_unzipDir);
+
+                var polished_diorite_stairs_model = "assets/minecraft/models/block/polished_diorite_stairs.json";
+                var polished_diorite_stairs_inner_model = "assets/minecraft/models/block/polished_diorite_stairs_inner.json";
+                var polished_diorite_stairs_outer_model = "assets/minecraft/models/block/polished_diorite_stairs_outer.json";
+
+                var polished_diorite_model2 = "assets/minecraft/models/block/polished_diorite2.json";
+                var polished_diorite_model3 = "assets/minecraft/models/block/polished_diorite3.json";
+                var polished_diorite_model4 = "assets/minecraft/models/block/polished_diorite4.json";
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_stairs_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_stairs_inner_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_stairs_outer_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_model2, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_model3, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_model4, mainPack_unzipDir);
+
+                // model granite
+
+
+                var double_polished_granite_slab = "assets/minecraft/models/block/double_polished_granite_slab.json";
+                var polished_granite_slab = "assets/minecraft/models/block/double_polished_granite_slab.json";
+
+                var polished_granite_model = "assets/minecraft/models/block/polished_granite.json";
+                var polished_granite_slab_model = "assets/minecraft/models/block/polished_granite_slab.json";
+                var polished_granite_slab_top_model = "assets/minecraft/models/block/polished_granite_slab_top.json";
+
+                var polished_granite_stairs_model = "assets/minecraft/models/block/polished_granite_stairs.json";
+                var polished_granite_stairs_inner_model = "assets/minecraft/models/block/polished_granite_stairs_inner.json";
+                var polished_granite_stairs_outer_model = "assets/minecraft/models/block/polished_granite_stairs_outer.json";
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, double_polished_granite_slab, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_slab, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_slab_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_slab_top_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_stairs_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_stairs_inner_model, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_stairs_outer_model, mainPack_unzipDir);
+
+                var polished_granite_model2 = "assets/minecraft/models/block/polished_granite2.json";
+                var polished_granite_model3 = "assets/minecraft/models/block/polished_granite3.json";
+                var polished_granite_model4 = "assets/minecraft/models/block/polished_granite4.json";
+
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_model2, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_model3, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_model4, mainPack_unzipDir);
+
+                // polished andesite
+                // png
+                var polished_andesite_png = "assets/minecraft/textures/block/polished_andesite.png";
+                var polished_andesite_png1 = "assets/minecraft/textures/block/polished_andesite1.png";
+                var polished_andesite_png2 = "assets/minecraft/textures/block/polished_andesite2.png";
+                var polished_andesite_png3 = "assets/minecraft/textures/block/polished_andesite3.png";
+                var polished_andesite_png4 = "assets/minecraft/textures/block/polished_andesite4.png";
+                var polished_andesite_png_end = "assets/minecraft/textures/block/polished_andesite_end.png";
+                var polished_andesite_png_side = "assets/minecraft/textures/block/polished_andesite_side.png";
+                var polished_andesite_png_side3 = "assets/minecraft/textures/block/polished_andesite_side3.png";
+                var polished_andesite_png_top = "assets/minecraft/textures/block/polished_andesite_top.png";
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png1, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png2, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png3, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png4, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png_end, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png_side, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png_side3, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png_top, mainPack_unzipDir);
+
+                // polished diorite
+                // png
+                var polished_diorite_png = "assets/minecraft/textures/block/polished_diorite.png";
+                var polished_diorite_png1 = "assets/minecraft/textures/block/polished_diorite1.png";
+                var polished_diorite_png2 = "assets/minecraft/textures/block/polished_diorite2.png";
+                var polished_diorite_png3 = "assets/minecraft/textures/block/polished_diorite3.png";
+                var polished_diorite_png4 = "assets/minecraft/textures/block/polished_diorite4.png";
+                var polished_diorite_png_end = "assets/minecraft/textures/block/polished_diorite_end.png";
+                var polished_diorite_png_side = "assets/minecraft/textures/block/polished_diorite_side.png";
+                var polished_diorite_png_side3 = "assets/minecraft/textures/block/polished_diorite_side3.png";
+                var polished_diorite_png_top = "assets/minecraft/textures/block/polished_diorite_top.png";
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png1, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png2, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png3, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png4, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png_end, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png_side, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png_side3, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png_top, mainPack_unzipDir);
+
+                var polished_granite_png = "assets/minecraft/textures/block/polished_granite.png";
+                var polished_granite_png1 = "assets/minecraft/textures/block/polished_granite1.png";
+                var polished_granite_png2 = "assets/minecraft/textures/block/polished_granite2.png";
+                var polished_granite_png3 = "assets/minecraft/textures/block/polished_granite3.png";
+                var polished_granite_png4 = "assets/minecraft/textures/block/polished_granite4.png";
+                var polished_granite_png_end = "assets/minecraft/textures/block/polished_granite_end.png";
+                var polished_granite_png_side = "assets/minecraft/textures/block/polished_granite_side.png";
+                var polished_granite_png_side3 = "assets/minecraft/textures/block/polished_granite_side3.png";
+                var polished_granite_png_top = "assets/minecraft/textures/block/polished_granite_top.png";
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png1, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png2, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png3, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png4, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png_end, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png_side, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png_side3, mainPack_unzipDir);
+                twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png_top, mainPack_unzipDir);
+
             }
         }
 

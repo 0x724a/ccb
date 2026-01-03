@@ -1,39 +1,39 @@
 package org.infpancakefactory.ccb.tweaks.config;
 
 //? neoforge || fabric
-//import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 //? legacyforge
-import net.minecraftforge.common.ForgeConfigSpec;
+//import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class AutoSettingConfig {
     //? if neoforge || fabric {
-    /*public List<ModConfigSpec.ConfigValue<?>> configList = new CopyOnWriteArrayList<>();
+    public List<ModConfigSpec.ConfigValue<?>> configNameDefaultList = new CopyOnWriteArrayList<>();
     public List<ModConfigSpec.BooleanValue> booleanConfigList = new CopyOnWriteArrayList<>();
 
     public final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public ModConfigSpec.ConfigValue<String> createConfigValue(final String translation, final String path, final String defineValue) {
         var c = BUILDER.translation(translation).define(path, "neoforge");
-        configList.add(c);
+        configNameDefaultList.add(c);
         return c;
     }
     public ModConfigSpec.ConfigValue<String> createConfigValueWithCCBTranslation(final String path, final String defineValue) {
         var c= BUILDER.translation("tweaks.ccb.org.infpancakefactory.settings."+ path).define(path, defineValue);
-        configList.add(c);
+        configNameDefaultList.add(c);
         return c;
     }
     public ModConfigSpec.BooleanValue createConfigBooleanValue(final String translation, final String path, final boolean defineValue) {
         var c= BUILDER.translation(translation).define(path, defineValue);
-        configList.add(c);
+        configNameDefaultList.add(c);
         booleanConfigList.add(c);
         return c;
     }
     public ModConfigSpec.BooleanValue createConfigBooleanValueWithCCBTranslaton(final String path, final boolean defineValue) {
         var c= BUILDER.translation("tweaks.ccb.org.infpancakefactory.settings."+ path).comment(path).define(path, defineValue);
-        configList.add(c);
+        configNameDefaultList.add(c);
         booleanConfigList.add(c);
         return c;
     }
@@ -44,8 +44,8 @@ public class AutoSettingConfig {
         CONFIG = BUILDER.build();
         return true;
     }
-    *///? } else if legacyforge {
-    public List<ForgeConfigSpec.ConfigValue<?>> configList = new CopyOnWriteArrayList<>();
+    //? } else if legacyforge {
+    /*public List<ForgeConfigSpec.ConfigValue<?>> configList = new CopyOnWriteArrayList<>();
     public List<ForgeConfigSpec.BooleanValue> booleanConfigList = new CopyOnWriteArrayList<>();
 
     public final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
@@ -79,5 +79,5 @@ public class AutoSettingConfig {
         CONFIG = BUILDER.build();
         return true;
     }
-    //? }
+    *///? }
 }

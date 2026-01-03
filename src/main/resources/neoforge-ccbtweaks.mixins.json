@@ -10,5 +10,7 @@
     "MixinChunkBorderRenderer",
     "MixinTripWireHookBlock_StringUnpatched"
   ],
-  "client": []
+  "client": [
+    "MixinBlockElement_AnyRotation"
+  ]
 }

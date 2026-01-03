@@ -47,7 +47,7 @@ version = "${property("mod.version")}+${property("deps.minecraft")}-fabric"
 base.archivesName = property("mod.id") as String
 
 loom {
-    if ("${property("deps.minecraft")}" == "1.21.1"){
+    if (sc.eval(stonecutter.current.version, ">=1.21")){
         accessWidenerPath =
             rootProject.file("src/main/resources/${property("deps.minecraft")}-${property("mod.id")}.accesswidener")
     }
@@ -73,6 +73,9 @@ repositories {
     maven("https://maven.terraformersmc.com/") {
         name = "Terraformers"
     }
+    maven(url = "https://maven.izzel.io/releases/") {
+        name = "IzzelAliz Maven"
+    }
 }
 
 dependencies {
@@ -83,6 +86,18 @@ dependencies {
             modApi("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${property("deps.forgeconfigapiport")}")
             modApi("fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:${property("deps.forgeconfigapiport")}")
         }
+
+    }
+
+    if (hasProperty("deps.modernui") && "${property("deps.minecraft")}" != "1.18.2"){
+        // If you are on Fabric, uncomment this and find a compatible FCAPI version.
+        // modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${fcapi_version}"
+        implementation("icyllis.modernui:ModernUI-Core:${property("deps.modernui")}")
+        // Modern UI core extensions
+        // Markdown (<=3.11.1) / Markflow (>=3.12.0) is required, others are optional
+        implementation("icyllis.modernui:ModernUI-Markflow:${property("deps.modernui")}")
+        // Choose one of Fabric or NeoForge
+        modImplementation("icyllis.modernui:ModernUI-Fabric:${property("deps.minecraft")}-${property("deps.modernuimc")}")
     }
 
     if (hasProperty("deps.configured"))

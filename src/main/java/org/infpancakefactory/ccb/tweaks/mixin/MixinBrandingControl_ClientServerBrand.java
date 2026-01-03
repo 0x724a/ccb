@@ -7,18 +7,18 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.server.MinecraftServer;
 import net.neoforged.neoforge.internal.BrandingControl;
 *///? } legacyforge {
-import net.minecraft.client.ClientBrandRetriever;
+/*import net.minecraft.client.ClientBrandRetriever;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.internal.BrandingControl;
 
-//? }
+*///? }
 import net.minecraft.client.ClientBrandRetriever;
 import net.minecraft.server.MinecraftServer;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.spongepowered.asm.mixin.Mixin;
 //? if neoforge || legacyforge {
-@Mixin(BrandingControl.class)
+/*@Mixin(BrandingControl.class)
 public class MixinBrandingControl_ClientServerBrand {
     @WrapMethod(method = "getClientBranding")
     private static String client(Operation<String> original){
@@ -45,8 +45,8 @@ public class MixinBrandingControl_ClientServerBrand {
         return original.call();
     }
 }
-//? } else fabric {
-/*@Mixin(ClientBrandRetriever.class)
+*///? } else fabric {
+@Mixin(ClientBrandRetriever.class)
 public class MixinBrandingControl_ClientServerBrand {
     @WrapMethod(method = "getClientModName", require = 0)
     private static String a(Operation<String> original){
@@ -70,4 +70,4 @@ public class MixinBrandingControl_ClientServerBrand {
 }
 
 
-*///? }
+//? }

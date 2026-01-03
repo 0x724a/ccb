@@ -29,6 +29,19 @@ public class Fs {
         }
     }
 
+    public static boolean copyAndReplaceFile(String src, String dst) {
+        try {
+            copy(
+                    new File(System.getProperty("user.dir") + src),
+                    new File(System.getProperty("user.dir") + dst)
+            );
+            return true;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     private static void copy(File src, File dst) throws IOException {
         dst.getParentFile().mkdirs();
 

@@ -5,12 +5,18 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+//? legacyforge
+//import net.minecraftforge.common.ForgeConfigSpec;
+//? !legacyforge
+import net.neoforged.neoforge.common.ModConfigSpec;
 import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
+import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.lib.Fs;
 import org.infpancakefactory.ccb.tweaks.squareful.SquarefulSetup;
 
 import java.util.ArrayList;
 import java.util.List;
+
 
 public class SquarefulHelperScreen extends Screen {
     Screen lastScreen;
@@ -21,10 +27,8 @@ public class SquarefulHelperScreen extends Screen {
         super(Component.literal("CCB Mod Squareful Helper"));
         lastScreen = last;
     }
+    Button exit, startButton, downloadPack;
 
-    boolean squareful_3dModelLess_start;
-
-    Button exit, squareful_3dModelLess, startButton, downloadPack;
 
     public static class ButtonPos {
         public int xPos, yPos, width, height;
@@ -43,20 +47,13 @@ public class SquarefulHelperScreen extends Screen {
         return new ButtonPos(xPos, yPos, width, height);
     }
 
-    public static class ConfigValue {
-        public String name;
-        public Boolean setting;
-        public ConfigValue(String name, Boolean setting) {
-            this.name = name;
-            this.setting = setting;
-        }
-    }
-
-    public static ArrayList<ConfigValue> configList = new ArrayList<>();
-
     @Override
     public void init() {
-        configList.clear();
+        if (this.lastScreen instanceof SquarefulHelperScreen) {
+            this.onClose();
+            this.removed();
+        }
+
         if (!buttons.isEmpty()) {
             buttons.clear();
         }
@@ -66,33 +63,24 @@ public class SquarefulHelperScreen extends Screen {
                     this.removed();
                 })
                 .bounds(20, height - 40, width / 3, 20)
-                .tooltip(Tooltip.create(Component.literal("exit")))
                 .build();
-        configList.addAll(List.of(
-                new ConfigValue("3dModelLess", true),
-                new ConfigValue("glassNoHorizontalLine", true),
-                new ConfigValue("flowerArmor", true),
-                new ConfigValue("tinyItemFrame", true),
-                new ConfigValue("lightColor", true),
-                new ConfigValue("hollowShulker", true),
-                new ConfigValue("altPainting", true)
-        ));
-        for (int j = 0, configListSize = configList.size(); j < configListSize; j++) {
-            ConfigValue b = configList.get(j);
+        for (int j = 0, configListSize = SquarefulHelperConfig.CONFIG.booleanConfigList.size(); j < configListSize; j++) {
+            //? legacyforge
+            //ForgeConfigSpec.BooleanValue b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
+            //? !legacyforge
+            ModConfigSpec.BooleanValue b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
             var btnPos = buttonPosGet();
-            var btn = Button.builder(Component.literal(b.name + ": " + b.setting), button -> {
-                        if (!b.setting) {
-                            b.setting = true;
-                            button.setMessage(Component.literal(b.name + ": "  + b.setting));
+            var btn = Button.builder(Component.literal(b.getPath().get(b.getPath().size() - 1) + ": " + b.get()), button -> {
+                        if (!b.get()) {
+                            b.set(true);
+                            button.setMessage(Component.literal(b.getPath().get(b.getPath().size() - 1) + ": " + b.get()));
                         } else {
-                            b.setting = false;
-                            button.setMessage(Component.literal(b.name + ": "  + b.setting));
+                            b.set(false);
+                            button.setMessage(Component.literal(b.getPath().get(b.getPath().size() - 1) + ": " + b.get()));
                         }
                     })
                     .bounds(btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height)
-                    .tooltip(Tooltip.create(Component.literal(b.name)))
                     .build();
-            configList.set(j, b);
             buttons.add(btn);
         }
         var btnPos = buttonPosGet();
@@ -114,31 +102,7 @@ public class SquarefulHelperScreen extends Screen {
                     ) {
                         button.setMessage(Component.literal("startProgress: Action..."));
 
-                        ArrayList<Integer> feature = new ArrayList<>();
-
-                        if (configList.get(0).setting)
-                            feature.add(3000);
-                        if (configList.get(1).setting)
-                            feature.add(8000);
-                        if (configList.get(2).setting)
-                            feature.add(1100);
-                        if (configList.get(3).setting)
-                            feature.add(1200);
-                        if (configList.get(4).setting)
-                            feature.add(1300);
-                        if (configList.get(5).setting)
-                            feature.add(1400);
-                        if (configList.get(6).setting)
-                            feature.add(1500);
-
-                        //? 1.20.1
-                        feature.add(10012001);
-                        //? 1.19.2
-                        //feature.add(10011902);
-                        //? 1.18.2
-                        //feature.add(10011802);
-
-                        SquarefulSetup.setup(feature);
+                        SquarefulSetup.setupCheck();
 
                         button.setMessage(Component.literal("startProgress: done"));
                     } else {
@@ -159,7 +123,6 @@ public class SquarefulHelperScreen extends Screen {
                     }
                 })
                 .bounds(btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height)
-                .tooltip(Tooltip.create(Component.literal("startProgress")))
                 .build();
         buttons.add(startButton);
         btnPos = buttonPosGet();
@@ -167,7 +130,6 @@ public class SquarefulHelperScreen extends Screen {
                     SquarefulSetup.downloadPath();
                 })
                 .bounds(btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height)
-                .tooltip(Tooltip.create(Component.literal("downloadPack")))
                 .build();
         buttons.add(downloadPack);
 

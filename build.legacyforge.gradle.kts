@@ -106,12 +106,57 @@ repositories {
     maven(url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/") {
         name = "Fuzs Mod Resources"
     }
+    maven(url = "https://maven.izzel.io/releases/") {
+        name = "IzzelAliz Maven"
+    }
 }
 
 dependencies {
     annotationProcessor ("org.spongepowered:mixin:0.8.5:processor")
     implementation("io.github.llamalad7:mixinextras-neoforge:0.5.2")
     jarJar("io.github.llamalad7:mixinextras-neoforge:0.5.2")
+
+    if (hasProperty("deps.modernui")){
+        modImplementation("icyllis.modernui:ModernUI-Forge:${property("deps.minecraft")}-${property("deps.modernuimc")}")
+        compileOnly("icyllis.modernui:ModernUI-Core:${property("deps.modernui")}") {
+            exclude(group = "org.slf4j", module = "slf4j-api")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
+            exclude(group = "com.google.code.findbugs", module = "jsr305")
+            exclude(group = "org.jetbrains", module = "annotations")
+            exclude(group = "com.ibm.icu", module = "icu4j")
+            exclude(group = "it.unimi.dsi", module = "fastutil")
+        }
+        "additionalRuntimeClasspath"(api("icyllis.modernui:ModernUI-Core:${property("deps.modernui")}") {
+            exclude(group = "org.slf4j", module = "slf4j-api")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
+            exclude(group = "com.google.code.findbugs", module = "jsr305")
+            exclude(group = "org.jetbrains", module = "annotations")
+            exclude(group = "com.ibm.icu", module = "icu4j")
+            exclude(group = "it.unimi.dsi", module = "fastutil")
+        })
+        // Modern UI core extensions
+        // Markdown (<=3.11.1) / Markflow (>=3.12.0) is required, others are optional
+        compileOnly("icyllis.modernui:ModernUI-Markflow:${property("deps.modernui")}") {
+            exclude(group = "org.slf4j", module = "slf4j-api")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
+            exclude(group = "com.google.code.findbugs", module = "jsr305")
+            exclude(group = "org.jetbrains", module = "annotations")
+            exclude(group = "com.ibm.icu", module = "icu4j")
+            exclude(group = "it.unimi.dsi", module = "fastutil")
+        }
+        "additionalRuntimeClasspath"(api("icyllis.modernui:ModernUI-Markflow:${property("deps.modernui")}") {
+            exclude(group = "org.slf4j", module = "slf4j-api")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
+            exclude(group = "com.google.code.findbugs", module = "jsr305")
+            exclude(group = "org.jetbrains", module = "annotations")
+            exclude(group = "com.ibm.icu", module = "icu4j")
+            exclude(group = "it.unimi.dsi", module = "fastutil")
+        })
+    }
 }
 
 tasks {
