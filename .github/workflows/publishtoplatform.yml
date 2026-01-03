@@ -79,7 +79,6 @@ jobs:
           overwrite: false
           # Optional. Default is 'false'
           include-hidden-files: false
-          include-hidden-files: false
       - run: ./gradlew :stonecutterSwitchTo1.20.1+legacyforge
       - run: ./gradlew :1.20.1+legacyforge:publishMods
         env:
