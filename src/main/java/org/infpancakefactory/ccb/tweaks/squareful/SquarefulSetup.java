@@ -104,7 +104,7 @@ public class SquarefulSetup {
     public static boolean setupCheck() {
         ArrayList<Integer> feature = new ArrayList<>();
         //? 1.20.1
-        feature.add(10012001);
+        //feature.add(10012001);
         //? 1.19.2
         //feature.add(10011902);
         //? 1.18.2
