@@ -16,7 +16,7 @@ import java.util.Random;
 public class SquarefulSetup {
     public static String dir = "/squareful/";
 
-    public static String mainPack_DownloadLink = "https://cdn.modrinth.com/data/rq4lDGdf/versions/5nlxLyb8/Squareful%E6%96%B9%E7%BA%B9v26.0.2.zip";
+    public static String mainPack_DownloadLink = "https://cdn.modrinth.com/data/rq4lDGdf/versions/x6Ai4SdM/Squareful%E6%96%B9%E7%BA%B9v26.0.4.zip";
     public static String mainPack_zipFileName = "main_pack.zip";
     public static String mainPack_unzipDir = "/squareful/main_pack_files/";
 

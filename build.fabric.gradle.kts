@@ -35,7 +35,6 @@ fletchingTable {
     accessConverter.register(sourceSets["main"]) {
         // Access widener file relative to `src/main/resources`
 
-
     }
     j52j.register("main") {
         extension("json", "assets/**/*.json5")
@@ -80,16 +79,16 @@ repositories {
 
 dependencies {
     if (hasProperty("deps.forgeconfigapiport")){
-        if ("${property("deps.minecraft")}".equals("1.18.2"))
+        if (sc.eval(sc.current.version, "1.18.2")) {
             modApi("net.minecraftforge:forgeconfigapiport-fabric:${property("deps.forgeconfigapiport")}")
-        else {
+        } else {
             modApi("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${property("deps.forgeconfigapiport")}")
             modApi("fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:${property("deps.forgeconfigapiport")}")
         }
 
     }
 
-    if (hasProperty("deps.modernui") && "${property("deps.minecraft")}" != "1.18.2"){
+    if (hasProperty("deps.modernui") && sc.eval(sc.current.version, ">=1.20")){
         // If you are on Fabric, uncomment this and find a compatible FCAPI version.
         // modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${fcapi_version}"
         implementation("icyllis.modernui:ModernUI-Core:${property("deps.modernui")}")

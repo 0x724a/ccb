@@ -143,9 +143,12 @@ public class SquarefulHelperScreen extends Screen {
     }
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+
         for (Button button : buttons) {
             button.render(guiGraphics, mouseX, mouseY, partialTick);
         }
+
         exit.render(guiGraphics, mouseX, mouseY, partialTick);
     }
 

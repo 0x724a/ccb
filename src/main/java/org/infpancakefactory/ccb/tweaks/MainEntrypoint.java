@@ -1,12 +1,16 @@
 package org.infpancakefactory.ccb.tweaks;
 
 //? fabric {
-import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
+
+/*//? <1.21.5
+//import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
+//? >=1.12.5
+import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 import net.neoforged.fml.config.ModConfig;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
-//? }
+*///? }
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,10 +24,10 @@ public class MainEntrypoint {
     }
     public static void clientInit() {
         //? fabric {
-        NeoForgeConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, MOD_ID + "-client.toml");
-        NeoForgeConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.CLIENT, SquarefulHelperConfig.CONFIG.CONFIG, MOD_ID + "_squarefulhelper-client.toml");
-        NeoForgeConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, Config.CONFIG.CONFIG, MOD_ID + "-common.toml");
-        //? }
+        /*ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, MOD_ID + "-client.toml");
+        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.CLIENT, SquarefulHelperConfig.CONFIG.CONFIG, MOD_ID + "_squarefulhelper-client.toml");
+        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, Config.CONFIG.CONFIG, MOD_ID + "-common.toml");
+        *///? }
     }
 
 }

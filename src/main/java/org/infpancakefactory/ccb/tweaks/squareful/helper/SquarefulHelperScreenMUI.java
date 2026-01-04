@@ -1,12 +1,12 @@
 package org.infpancakefactory.ccb.tweaks.squareful.helper;
 
-import icyllis.arc3d.core.Color;
+//? !1.21.5 {
+/*import icyllis.arc3d.core.Color;
 import icyllis.modernui.ModernUI;
 import icyllis.modernui.audio.AudioManager;
 import icyllis.modernui.fragment.Fragment;
 import icyllis.modernui.graphics.Canvas;
 import icyllis.modernui.graphics.Paint;
-import icyllis.modernui.graphics.Rect;
 import icyllis.modernui.graphics.RectF;
 import icyllis.modernui.graphics.drawable.Drawable;
 import icyllis.modernui.mc.MuiScreen;
@@ -19,6 +19,7 @@ import net.minecraft.client.gui.screens.Screen;
 import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.lib.Fs;
+import org.infpancakefactory.ccb.tweaks.lib.modernui.CCBTweaksToggleButton;
 import org.infpancakefactory.ccb.tweaks.squareful.SquarefulSetup;
 import org.jetbrains.annotations.NotNull;
 
@@ -156,8 +157,28 @@ public class SquarefulHelperScreenMUI extends Fragment {
             for (int j = 0, configListSize = SquarefulHelperConfig.CONFIG.booleanConfigList.size(); j < configListSize; j++) {
                 var b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
 
+                //? !1.21.3 {
                 ToggleButton btn2;
                 btn2 = new ToggleButton(requireContext());
+                //? } else {
+                /^CCBTweaksToggleButton btn2;
+                btn2 = new CCBTweaksToggleButton(requireContext());
+                btn2.setBackground(new Drawable() {
+                    @Override
+                    public void draw(@NotNull Canvas canvas) {
+                        Paint paint = Paint.obtain();
+                        if (btn2.isChecked()){
+                            paint.setColor(Color.LTGRAY);
+                            btn2.setTextColor(Color.BLACK);
+                            canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
+                        } else {
+                            paint.setColor(Color.DKGRAY);
+                            btn2.setTextColor(Color.WHITE);
+                            canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
+                        }
+                    }
+                });
+                ^///? }
 
                 btn2.setText(b.getPath().get(b.getPath().size() - 1));
 
@@ -167,11 +188,17 @@ public class SquarefulHelperScreenMUI extends Fragment {
                     if (checked) {
                         b.set(true);
                         b.save();
+                        //? !1.21.3
                         ((ToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
+                        //? 1.21.3
+                        //((CCBTweaksToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
                     } else {
                         b.set(false);
                         b.save();
+                        //? !1.21.3
                         ((ToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
+                        //? 1.21.3
+                        //((CCBTweaksToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
                     }
                 });
                 view.addView(btn2);
@@ -181,3 +208,4 @@ public class SquarefulHelperScreenMUI extends Fragment {
         return view;
     }
 }
+*///? }

@@ -32,12 +32,11 @@ stonecutter {
         //match("1.18.2", "fabric")
         match("1.20.1", "legacyforge")
         match("1.21.1", "fabric", "neoforge")
-        //match("1.21.3", "neoforge")
+        match("1.21.3", "neoforge")
         match("1.21.4", "fabric", "neoforge")
-        //match("1.21.5", "fabric")
-        //match("1.21.10", "neoforge")
-        //match("1.21.11", "fabric")
-        //match("1.21.11", "fabric")
+        match("1.21.5", "fabric", "neoforge")
+        //match("1.21.11", "fabric", "neoforge")
+        //match("1.26.1", "fabric", "neoforge")
 
 
         vcsVersion = "1.21.1+neoforge"

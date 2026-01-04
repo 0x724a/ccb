@@ -31,8 +31,6 @@ tasks.named<ProcessResources>("processResources") {
 fletchingTable {
     accessConverter.register(sourceSets["main"]) {
         // Access widener file relative to `src/main/resources`
-
-
     }
     j52j.register("main") {
         extension("json", "assets/**/*.json5")

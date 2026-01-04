@@ -8,9 +8,9 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.debug.ChunkBorderRenderer;
 //? neoforge {
-/*import net.neoforged.fml.ModList;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforgespi.language.IModInfo;
-*///? } legacyforge {
+//? } legacyforge {
 /*import net.minecraftforge.fml.ModList;
 import net.minecraftforge.forgespi.language.IModInfo;
 *///? }
@@ -25,7 +25,7 @@ import java.util.Optional;// IN IRIS 0.7, FIX CHUNK BORDER BUG
 @Mixin(ChunkBorderRenderer.class)
 public class MixinChunkBorderRenderer {
     //? if neoforge {
-    /*private VertexConsumer fakeConsumer = new VertexConsumer() {
+    private VertexConsumer fakeConsumer = new VertexConsumer() {
         @Override
         public VertexConsumer addVertex(float x, float y, float z) {
             return this;
@@ -121,5 +121,5 @@ public class MixinChunkBorderRenderer {
         }
         return original.call(instance, pose, x, y, z);
     }
-    *///? }
+    //? }
 }

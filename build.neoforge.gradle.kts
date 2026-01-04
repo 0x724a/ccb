@@ -31,7 +31,7 @@ tasks.named<ProcessResources>("processResources") {
 fletchingTable {
     accessConverter.register(sourceSets["main"]) {
         // Access widener file relative to `src/main/resources`
-        if ("${property("deps.minecraft")}" == "1.21.1"){
+        if (sc.eval(sc.current.version, ">= 1.20.1")){
             add(
                 "${property("deps.minecraft")}-ccbtweaks.accesswidener",
                 "META-INF/${property("deps.minecraft")}-accesstransformer.cfg"
@@ -126,7 +126,7 @@ dependencies {
         })
         // Modern UI core extensions
         // Markdown (<=3.11.1) / Markflow (>=3.12.0) is required, others are optional
-        if ("${property("deps.minecraft")}" != "1.21.3"){
+        if (sc.eval(sc.current.version, "!=1.21.3")) {
             compileOnly("icyllis.modernui:ModernUI-Markflow:${property("deps.modernui")}") {
                 exclude(group = "org.slf4j", module = "slf4j-api")
                 exclude(group = "org.apache.logging.log4j", module = "log4j-core")
@@ -210,7 +210,11 @@ publishMods {
     type = BETA
     displayName = "${property("mod.name")} ${property("mod.version")} for ${stonecutter.current.version} Neoforge"
     version = "${property("mod.version")}+${property("deps.minecraft")}-neoforge"
-    changelog = provider { rootProject.file("CHANGELOG.md").readText() }
+    if (sc.eval(sc.current.version, "1.21.1")) {
+        changelog = provider { rootProject.file("CHANGELOG.md").readText() }
+    } else changelog = ""
+
+
     modLoaders.add("neoforge")
 
     modrinth {
