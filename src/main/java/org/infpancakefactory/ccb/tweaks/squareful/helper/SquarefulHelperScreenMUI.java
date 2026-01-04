@@ -1,7 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.squareful.helper;
 
 //? !1.21.5 {
-/*import icyllis.arc3d.core.Color;
+import icyllis.arc3d.core.Color;
 import icyllis.modernui.ModernUI;
 import icyllis.modernui.audio.AudioManager;
 import icyllis.modernui.fragment.Fragment;
@@ -77,9 +77,9 @@ public class SquarefulHelperScreenMUI extends Fragment {
 
             exitButton.setOnClickListener((v) -> {
                 //? < 1.21.2
-                //Minecraft.getInstance().tell(
+                Minecraft.getInstance().tell(
                 //? >= 1.21.2
-                Minecraft.getInstance().schedule(
+                //Minecraft.getInstance().schedule(
                         () -> Minecraft.getInstance().setScreen(null)
                 );
             });
@@ -161,7 +161,7 @@ public class SquarefulHelperScreenMUI extends Fragment {
                 ToggleButton btn2;
                 btn2 = new ToggleButton(requireContext());
                 //? } else {
-                /^CCBTweaksToggleButton btn2;
+                /*CCBTweaksToggleButton btn2;
                 btn2 = new CCBTweaksToggleButton(requireContext());
                 btn2.setBackground(new Drawable() {
                     @Override
@@ -178,7 +178,7 @@ public class SquarefulHelperScreenMUI extends Fragment {
                         }
                     }
                 });
-                ^///? }
+                *///? }
 
                 btn2.setText(b.getPath().get(b.getPath().size() - 1));
 
@@ -208,4 +208,4 @@ public class SquarefulHelperScreenMUI extends Fragment {
         return view;
     }
 }
-*///? }
+//? }

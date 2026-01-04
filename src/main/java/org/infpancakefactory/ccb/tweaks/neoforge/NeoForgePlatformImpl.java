@@ -1,5 +1,5 @@
 //? if neoforge {
-package org.infpancakefactory.ccb.tweaks.neoforge;
+/*package org.infpancakefactory.ccb.tweaks.neoforge;
 
 
 import org.infpancakefactory.ccb.tweaks.Platform;
@@ -18,4 +18,4 @@ public class NeoForgePlatformImpl implements Platform {
     }
 
 }
-//? }
+*///? }

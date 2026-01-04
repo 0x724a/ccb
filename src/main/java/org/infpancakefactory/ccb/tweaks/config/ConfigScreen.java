@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 //? neoforge
-import net.neoforged.fml.loading.FMLPaths;
+//import net.neoforged.fml.loading.FMLPaths;
 //? neoforge || fabric {
 import net.neoforged.neoforge.common.ModConfigSpec;
 //? }
@@ -58,7 +58,7 @@ public class ConfigScreen extends Screen {
                 .bounds(20, height - 40, width / 3, 20)
                 .build();
         //? neoforge || legacyforge {
-        var openConfig = Button.builder(Component.literal("openConfigFile"), button -> {
+        /*var openConfig = Button.builder(Component.literal("openConfigFile"), button -> {
                     Util.getPlatform().openFile(
                             FMLPaths.CONFIGDIR.get().resolve(MainEntrypoint.MOD_ID + "-client.toml").toFile());
                 })
@@ -67,7 +67,7 @@ public class ConfigScreen extends Screen {
 
         buttons.add(openConfig);
         addRenderableWidget(openConfig);
-        //? }
+        *///? }
         buttons.add(exit);
 
         for (var config : ClientConfig.CONFIG.booleanConfigList) {

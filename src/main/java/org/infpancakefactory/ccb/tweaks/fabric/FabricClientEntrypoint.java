@@ -1,7 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.fabric;
 
 //? fabric {
-/*import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.client.Minecraft;
@@ -27,12 +27,12 @@ public class FabricClientEntrypoint implements ClientModInitializer {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
                 dispatcher.register(ClientCommandManager.literal("ccbtweaksclient")
                     .executes((context) -> {
-                        /^context.getSource().sendFeedback(Component.literal("此命令是客户端执行的！"));^/
+                        /*context.getSource().sendFeedback(Component.literal("此命令是客户端执行的！"));*/
                         Minecraft client = context.getSource().getClient();
                         //? <1.21.2
-                        //client.tell(() -> {
+                        client.tell(() -> {
                         //? >=1.21.2
-                        client.schedule(() -> {
+                        //client.schedule(() -> {
                             client.setScreen(new ConfigScreen(context.getSource().getClient().screen));
                         });
                         return 1;
@@ -41,4 +41,4 @@ public class FabricClientEntrypoint implements ClientModInitializer {
         });
     }
 }
-*///?}
+//?}
