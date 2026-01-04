@@ -9,12 +9,12 @@ import net.minecraft.network.chat.Component;
 //? neoforge
 //import net.neoforged.fml.loading.FMLPaths;
 //? neoforge || fabric {
-import net.neoforged.neoforge.common.ModConfigSpec;
-//? }
-//? legacyforge {
-/*import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.loading.FMLPaths;
+/*import net.neoforged.neoforge.common.ModConfigSpec;
 *///? }
+//? legacyforge {
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.fml.loading.FMLPaths;
+//? }
 import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
 
 import java.util.ArrayList;
@@ -32,9 +32,9 @@ public class ConfigScreen extends Screen {
     /*int renderIndex = 0;
     int renderMax = 10;*/
     //? neoforge || fabric
-    public void createButton(String name, ModConfigSpec.BooleanValue value) {
+    //public void createButton(String name, ModConfigSpec.BooleanValue value) {
     //? legacyforge
-    //public void createButton(String name, ForgeConfigSpec.BooleanValue value) {
+    public void createButton(String name, ForgeConfigSpec.BooleanValue value) {
         var xPos = buttons.size() % 2 == 0 ? width / 2 - width / 3 - 20 : width / 2 + 20;
         var yPos = 25 + (buttons.size() / 2) * 25;
         Button btn = Button.builder(Component.literal(name + ": " + value.get()), button -> {
@@ -58,7 +58,7 @@ public class ConfigScreen extends Screen {
                 .bounds(20, height - 40, width / 3, 20)
                 .build();
         //? neoforge || legacyforge {
-        /*var openConfig = Button.builder(Component.literal("openConfigFile"), button -> {
+        var openConfig = Button.builder(Component.literal("openConfigFile"), button -> {
                     Util.getPlatform().openFile(
                             FMLPaths.CONFIGDIR.get().resolve(MainEntrypoint.MOD_ID + "-client.toml").toFile());
                 })
@@ -67,7 +67,7 @@ public class ConfigScreen extends Screen {
 
         buttons.add(openConfig);
         addRenderableWidget(openConfig);
-        *///? }
+        //? }
         buttons.add(exit);
 
         for (var config : ClientConfig.CONFIG.booleanConfigList) {
@@ -88,7 +88,10 @@ public class ConfigScreen extends Screen {
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
 
-        this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+        //? >=1.20.5
+        //this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+        //? <1.20.5
+        this.renderBackground(guiGraphics);
 
         for (Button button : buttons) {
             button.render(guiGraphics, mouseX, mouseY, partialTick);

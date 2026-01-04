@@ -1,9 +1,9 @@
 package org.infpancakefactory.ccb.tweaks.lib.config;
 
 //? !legacyforge
-import net.neoforged.neoforge.common.ModConfigSpec;
+//import net.neoforged.neoforge.common.ModConfigSpec;
 //? legacyforge
-//import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -14,13 +14,13 @@ public class ConfigCreater {
     public List<ConfigValue<String>> configNameStringList = new CopyOnWriteArrayList<>();
 
     //? !legacyforge {
-    public final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    /*public final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public <T> ConfigValue<T> configListAdd(final ConfigValue<T> t) {
-    //? } legacyforge {
-    /*public final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
+    *///? } legacyforge {
+    public final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public <T> ConfigValue<T> configListAdd(final ConfigValue<T> t) {
-    *///? }
+    //? }
         configNameDefaultList.add(t);
         if (t.get() instanceof Boolean) {
             configNameBooeanList.add((ConfigValue<Boolean>) t);
@@ -33,9 +33,9 @@ public class ConfigCreater {
     }
 
     //? !legacyforge
-    public ModConfigSpec CONFIG;
+    //public ModConfigSpec CONFIG;
     //? legacyforge
-    //public ForgeConfigSpec CONFIG;
+    public ForgeConfigSpec CONFIG;
 
     public boolean end() {
         CONFIG = BUILDER.build();
@@ -45,12 +45,12 @@ public class ConfigCreater {
     public static class ConfigValue<T> {
 
         //? !legacyforge
-        ModConfigSpec.ConfigValue<T> value;
+        //ModConfigSpec.ConfigValue<T> value;
         //? legacyforge
-        //ForgeConfigSpec.ConfigValue<T> value;
+        ForgeConfigSpec.ConfigValue<T> value;
         //? !legacyforge {
         
-        public ConfigValue(ModConfigSpec.ConfigValue<T> value) {
+        /*public ConfigValue(ModConfigSpec.ConfigValue<T> value) {
             this.value = value;
         }
 
@@ -63,8 +63,8 @@ public class ConfigCreater {
         }
 
         
-        //? } legacyforge {
-        /*public ConfigValue(ForgeConfigSpec.ConfigValue<T> value) {
+        *///? } legacyforge {
+        public ConfigValue(ForgeConfigSpec.ConfigValue<T> value) {
             this.value = value;
         }
 
@@ -76,7 +76,7 @@ public class ConfigCreater {
             return value.next();
         }
 
-        *///? }
+        //? }
 
 
         public void setValue(T value) {

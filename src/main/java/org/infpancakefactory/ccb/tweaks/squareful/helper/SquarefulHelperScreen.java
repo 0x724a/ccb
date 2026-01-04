@@ -6,9 +6,9 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 //? legacyforge
-//import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 //? !legacyforge
-import net.neoforged.neoforge.common.ModConfigSpec;
+//import net.neoforged.neoforge.common.ModConfigSpec;
 import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.lib.Fs;
@@ -67,9 +67,9 @@ public class SquarefulHelperScreen extends Screen {
                 .build();
         for (int j = 0, configListSize = SquarefulHelperConfig.CONFIG.booleanConfigList.size(); j < configListSize; j++) {
             //? legacyforge
-            //ForgeConfigSpec.ConfigValue<Boolean> b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
+            ForgeConfigSpec.ConfigValue<Boolean> b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
             //? !legacyforge
-            ModConfigSpec.BooleanValue b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
+            //ModConfigSpec.BooleanValue b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
             var btnPos = buttonPosGet();
             Button btn = Button.builder(Component.literal(b.getPath().get(b.getPath().size() - 1)), button -> {
                         if (!b.get()) {
@@ -143,7 +143,10 @@ public class SquarefulHelperScreen extends Screen {
     }
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+        //? >=1.20.5
+        //this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+        //? <1.20.5
+        this.renderBackground(guiGraphics);
 
         for (Button button : buttons) {
             button.render(guiGraphics, mouseX, mouseY, partialTick);

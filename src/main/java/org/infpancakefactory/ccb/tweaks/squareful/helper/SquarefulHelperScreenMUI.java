@@ -43,11 +43,11 @@ public class SquarefulHelperScreenMUI extends Fragment {
         if (!(Minecraft.getInstance().screen instanceof MuiScreen muiScreen)) {
             screen.last = Minecraft.getInstance().screen;
             //? legacyforge
-            //icyllis.modernui.mc.forge.MuiForgeApi.openScreen(screen);
+            icyllis.modernui.mc.forge.MuiForgeApi.openScreen(screen);
             //? neoforge
             //icyllis.modernui.mc.neoforge.MuiForgeApi.openScreen(screen);
             //? fabric
-            icyllis.modernui.mc.fabric.MuiFabricApi.openScreen(screen);
+            //icyllis.modernui.mc.fabric.MuiFabricApi.openScreen(screen);
         }
     }
 
