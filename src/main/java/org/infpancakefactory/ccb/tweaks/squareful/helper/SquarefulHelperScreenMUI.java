@@ -100,11 +100,13 @@ public class SquarefulHelperScreenMUI extends Fragment {
                 if (
                         Fs.isFileExists(
                                 "/squareful/main_pack.zip"
-                        ) && Fs.isFileExists(
-                                "/squareful/flowerArmor.zip"
-                        ) && Fs.isFileExists(
-                                "/squareful/tinyItemFrame.zip"
-                        ) && Fs.isFileExists(
+                        )
+//                        && Fs.isFileExists(
+//                                "/squareful/flowerArmor.zip"
+//                        ) && Fs.isFileExists(
+//                                "/squareful/tinyItemFrame.zip"
+//                        )
+                        && Fs.isFileExists(
                                 "/squareful/lightColor.zip"
                         ) && Fs.isFileExists(
                                 "/squareful/hollowShulker.zip"
@@ -119,19 +121,19 @@ public class SquarefulHelperScreenMUI extends Fragment {
                     ((Button) v).setText("startProgress: done");
                 } else {
                     ((Button) v).setText("startProgress: packNotFound");
-                    MainEntrypoint.LOG.error("" + Fs.isFileExists(
-                            "/squareful/main_pack.zip"
-                    ) + Fs.isFileExists(
-                            "/squareful/flowerArmor.zip"
-                    ) + Fs.isFileExists(
-                            "/squareful/tinyItemFrame.zip"
-                    ) + Fs.isFileExists(
-                            "/squareful/lightColor.zip"
-                    ) + Fs.isFileExists(
-                            "/squareful/hollowShulker.zip"
-                    ) + Fs.isFileExists(
-                            "/squareful/altPainting.zip"
-                    ));
+//                    MainEntrypoint.LOG.error("" + Fs.isFileExists(
+//                            "/squareful/main_pack.zip"
+//                    ) + Fs.isFileExists(
+//                            "/squareful/flowerArmor.zip"
+//                    ) + Fs.isFileExists(
+//                            "/squareful/tinyItemFrame.zip"
+//                    ) + Fs.isFileExists(
+//                            "/squareful/lightColor.zip"
+//                    ) + Fs.isFileExists(
+//                            "/squareful/hollowShulker.zip"
+//                    ) + Fs.isFileExists(
+//                            "/squareful/altPainting.zip"
+//                    ));
                 }
             });
             var download = new Button(getContext());

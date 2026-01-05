@@ -45,7 +45,7 @@ public class SquarefulSetup {
     public static String altPainting_unzipDir = "/squareful/altPainting_files/";
 
     public static int nameof0_3dModelLess = 3000;
-    public static int nameof1_glassNoHorizontalLine = 8000;
+    public static int nameof1_glassHorizontalCullFace = 8000;
     public static int nameof2_flowerArmor = 1100;
     public static int nameof3_tinyItemFrame = 1200;
     public static int nameof4_lightColor = 1300;
@@ -55,25 +55,25 @@ public class SquarefulSetup {
 
     public static boolean downloadPath() {
         try {
-            Files.delete(new File(mainPack_unzipDir).toPath());
-            Files.delete(new File(flowerArmor_unzipDir).toPath());
-            Files.delete(new File(tinyItemFrame_unzipDir).toPath());
-            Files.delete(new File(lightColor_unzipDir).toPath());
-            Files.delete(new File(hollowShulker_unzipDir).toPath());
-            Files.delete(new File(altPainting_unzipDir).toPath());
-            Files.delete(new File(mainPack0205_unzipDir).toPath());
-        } catch (IOException ignored) {} finally {
+            Fs.removeFiles(mainPack_unzipDir);
+            Fs.removeFiles(flowerArmor_unzipDir);
+            Fs.removeFiles(tinyItemFrame_unzipDir);
+            Fs.removeFiles(lightColor_unzipDir);
+            Fs.removeFiles(hollowShulker_unzipDir);
+            Fs.removeFiles(altPainting_unzipDir);
+            Fs.removeFiles(mainPack0205_unzipDir);
+        } finally {
             if (Download.downloadToPath(dir, mainPack_zipFileName, mainPack_DownloadLink))
                 Zip.unzip(dir + mainPack_zipFileName, mainPack_unzipDir);
 
             if (Download.downloadToPath(dir, mainPack0205_zipFileName, mainPack0205_downloadLink))
                 Zip.unzip(dir + mainPack0205_zipFileName, mainPack0205_unzipDir);
 
-            if (Download.downloadToPath(dir, flowerArmor_zipFileName, flowerArmor_DownloadLink))
+            /*if (Download.downloadToPath(dir, flowerArmor_zipFileName, flowerArmor_DownloadLink))
                 Zip.unzip(dir + flowerArmor_zipFileName, flowerArmor_unzipDir);
 
             if (Download.downloadToPath(dir, tinyItemFrame_zipFileName, tinyItemFrame_DownloadLink))
-                Zip.unzip(dir + tinyItemFrame_zipFileName, tinyItemFrame_unzipDir);
+                Zip.unzip(dir + tinyItemFrame_zipFileName, tinyItemFrame_unzipDir);*/
 
             if (Download.downloadToPath(dir, lightColor_zipFileName, lightColor_DownloadLink))
                 Zip.unzip(dir + lightColor_zipFileName, lightColor_unzipDir);
@@ -113,7 +113,7 @@ public class SquarefulSetup {
         if (SquarefulHelperConfig.N0_MODEL_3D_LESS.get())
             feature.add(SquarefulSetup.nameof0_3dModelLess);
         if (SquarefulHelperConfig.N1_GLASS_NO_HORIZONTAL_LINE.get())
-            feature.add(SquarefulSetup.nameof1_glassNoHorizontalLine);
+            feature.add(SquarefulSetup.nameof1_glassHorizontalCullFace);
         if (SquarefulHelperConfig.N2_FLOWER_ARMOR.get())
             feature.add(SquarefulSetup.nameof2_flowerArmor);
         if (SquarefulHelperConfig.N3_TINY_ITEM_FRAME.get())
@@ -136,8 +136,15 @@ public class SquarefulSetup {
             if (i == nameof0_3dModelLess) {
                 Fs.dirCopy("/squareful/main_pack_files/customization/fewer_3d_models", mainPack_unzipDir);
             }
-            if (i == nameof1_glassNoHorizontalLine) {
-                Fs.dirCopy("/squareful/main_pack_files/customization/galss_no_horizont", mainPack_unzipDir);
+            if (i == nameof1_glassHorizontalCullFace) {
+                Fs.dirCopy("/squareful/main_pack_files/customization/glass_horizontal_cullface", mainPack_unzipDir);
+            }
+
+            if (i == nameof2_flowerArmor) {
+                Fs.dirCopy("/squareful/main_pack_files/customization/flower_armor", mainPack_unzipDir);
+            }
+            if (i == nameof3_tinyItemFrame) {
+                Fs.dirCopy("/squareful/main_pack_files/customization/tiny_item_framme", mainPack_unzipDir);
             }
 
             if (i <= 10012048 && i >= 10000000)
@@ -176,12 +183,6 @@ public class SquarefulSetup {
             if (i == 2100)
                 Fs.dirCopy("/squareful/main_pack_files/older_version/create050", mainPack_unzipDir);
 
-            if (i == nameof2_flowerArmor) {
-                Fs.dirCopy(flowerArmor_unzipDir + "assets/", mainPack_unzipDir + "assets/");
-            }
-            if (i == nameof3_tinyItemFrame) {
-                Fs.dirCopy(tinyItemFrame_unzipDir + "assets/", mainPack_unzipDir + "assets/");
-            }
             if (i == nameof4_lightColor) {
                 Fs.dirCopy(lightColor_unzipDir + "assets/", mainPack_unzipDir + "assets/");
             }
