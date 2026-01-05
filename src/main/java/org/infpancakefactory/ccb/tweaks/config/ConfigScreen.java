@@ -35,8 +35,9 @@ public class ConfigScreen extends Screen {
     public void createButton(String name, ModConfigSpec.BooleanValue value) {
     //? legacyforge
     //public void createButton(String name, ForgeConfigSpec.BooleanValue value) {
-        var xPos = buttons.size() % 2 == 0 ? width / 2 - width / 3 - 20 : width / 2 + 20;
-        var yPos = 25 + (buttons.size() / 2) * 25;
+        var size = buttons.size() - 1;
+        var xPos = size % 2 == 0 ? width / 2 - width / 3 - 20 : width / 2 + 20;
+        var yPos = 25 + (size / 2) * 25;
         Button btn = Button.builder(Component.literal(name + ": " + value.get()), button -> {
                     value.set(!value.get());
                     value.save();
@@ -79,11 +80,6 @@ public class ConfigScreen extends Screen {
         for (Button button : buttons) {
             addRenderableWidget(button);
         }
-
-        /*Config.CONFIG.getValues().valueMap();
-        Config.CONFIG.getSpec().valueMap();
-        ClientConfig.CONFIG.getValues().valueMap();
-        ClientConfig.CONFIG.getSpec().valueMap();*/
     }
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {

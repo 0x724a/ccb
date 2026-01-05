@@ -1,6 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.lib;
 
 import java.io.*;
+import java.nio.file.Files;
 
 public class Fs {
     public static boolean replaceDir(String from, String to) {
@@ -38,6 +39,15 @@ public class Fs {
             return true;
         } catch (IOException e) {
             e.printStackTrace();
+            return false;
+        }
+    }
+
+    public static boolean removeFiles(String src) {
+        try {
+            Files.delete(new File(System.getProperty("user.dir") + src).toPath());
+            return true;
+        } catch (Throwable ignored) {
             return false;
         }
     }

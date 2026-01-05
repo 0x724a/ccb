@@ -89,11 +89,13 @@ public class SquarefulHelperScreen extends Screen {
                     if (
                             Fs.isFileExists(
                                     "/squareful/main_pack.zip"
-                            ) && Fs.isFileExists(
-                                    "/squareful/flowerArmor.zip"
-                            ) && Fs.isFileExists(
-                                    "/squareful/tinyItemFrame.zip"
-                            ) && Fs.isFileExists(
+                            )
+//                                    && Fs.isFileExists(
+//                                    "/squareful/flowerArmor.zip"
+//                            ) && Fs.isFileExists(
+//                                    "/squareful/tinyItemFrame.zip"
+//                            )
+                                    && Fs.isFileExists(
                                     "/squareful/lightColor.zip"
                             ) && Fs.isFileExists(
                                     "/squareful/hollowShulker.zip"
@@ -108,19 +110,19 @@ public class SquarefulHelperScreen extends Screen {
                         button.setMessage(Component.literal("startProgress: done"));
                     } else {
                         button.setMessage(Component.literal("startProgress: packNotFound"));
-                        MainEntrypoint.LOG.error("" + Fs.isFileExists(
-                                "/squareful/main_pack.zip"
-                        ) + Fs.isFileExists(
-                                "/squareful/flowerArmor.zip"
-                        ) + Fs.isFileExists(
-                                "/squareful/tinyItemFrame.zip"
-                        ) + Fs.isFileExists(
-                                "/squareful/lightColor.zip"
-                        ) + Fs.isFileExists(
-                                "/squareful/hollowShulker.zip"
-                        ) + Fs.isFileExists(
-                                "/squareful/altPainting.zip"
-                        ));
+//                        MainEntrypoint.LOG.error("" + Fs.isFileExists(
+//                                "/squareful/main_pack.zip"
+//                        ) + Fs.isFileExists(
+//                                "/squareful/flowerArmor.zip"
+//                        ) + Fs.isFileExists(
+//                                "/squareful/tinyItemFrame.zip"
+//                        ) + Fs.isFileExists(
+//                                "/squareful/lightColor.zip"
+//                        ) + Fs.isFileExists(
+//                                "/squareful/hollowShulker.zip"
+//                        ) + Fs.isFileExists(
+//                                "/squareful/altPainting.zip"
+//                        ));
                     }
                 })
                 .bounds(btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height)
