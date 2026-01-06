@@ -162,7 +162,7 @@ java {
     targetCompatibility = javaCompat
 }
 
-publishing {
+if (providers.environmentVariable("MAVEN_USERNAME").isPresent) publishing {
     publications {
         create<MavenPublication>("maven") {
             val current = LocalDateTime.now()
@@ -177,12 +177,28 @@ publishing {
         maven {
             url = uri("https://s.jerrya.top/repos/snapshots/")
             credentials {
-                if (providers.environmentVariable("MAVEN_USERNAME").isPresent) {
-                    username = providers.environmentVariable("MAVEN_USERNAME").get()
-                } else username = env.MAVEN_USERNAME.orNull()
-                if (providers.environmentVariable("MAVEN_PWD").isPresent) {
-                    password = providers.environmentVariable("MAVEN_PWD").get()
-                } else password = env.MAVEN_PWD.orNull()
+                username = providers.environmentVariable("MAVEN_USERNAME").get()
+                password = providers.environmentVariable("MAVEN_PWD").get()
+            }
+        }
+    }
+} else publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            val current = LocalDateTime.now()
+            /*val formatter = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")
+            val date = current.format(formatter)*/
+            groupId = "org.infpancakefactory.ccb.tweaks"
+            artifactId = base.archivesName.get()
+            version = property("mod.version") as String + "+" + current.year + "." + current.month.value + "." + current.dayOfMonth + "+" + current.hour + "." + current.minute + "." + current.second + "+" + current.nano
+        }
+    }
+    repositories {
+        maven {
+            url = uri("https://s.jerrya.top/repos/snapshots/")
+            credentials {
+                username = env.MAVEN_USERNAME.orNull()
+                password = env.MAVEN_PWD.orNull()
             }
         }
     }
