@@ -197,7 +197,7 @@ java {
     sourceCompatibility = javaCompat
     targetCompatibility = javaCompat
 }
-
+println(providers.environmentVariable("MAVEN_USERNAME").isPresent);
 if (providers.environmentVariable("MAVEN_USERNAME").isPresent) publishing {
     publications {
         create<MavenPublication>("maven") {
