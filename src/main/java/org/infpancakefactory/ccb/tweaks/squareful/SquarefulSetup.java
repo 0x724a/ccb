@@ -54,52 +54,26 @@ public class SquarefulSetup {
     public static int nameof7_mainPack020501_oldPolished = 1020501;
 
     public static boolean downloadPath() {
-        try {
-            Fs.removeFiles(mainPack_unzipDir);
-            Fs.removeFiles(flowerArmor_unzipDir);
-            Fs.removeFiles(tinyItemFrame_unzipDir);
-            Fs.removeFiles(lightColor_unzipDir);
-            Fs.removeFiles(hollowShulker_unzipDir);
-            Fs.removeFiles(altPainting_unzipDir);
-            Fs.removeFiles(mainPack0205_unzipDir);
-        } finally {
-            if (Download.downloadToPath(dir, mainPack_zipFileName, mainPack_DownloadLink))
-                Zip.unzip(dir + mainPack_zipFileName, mainPack_unzipDir);
 
-            if (Download.downloadToPath(dir, mainPack0205_zipFileName, mainPack0205_downloadLink))
-                Zip.unzip(dir + mainPack0205_zipFileName, mainPack0205_unzipDir);
+        Fs.removeFiles(mainPack_unzipDir);
+        Fs.removeFiles(flowerArmor_unzipDir);
+        Fs.removeFiles(tinyItemFrame_unzipDir);
+        Fs.removeFiles(lightColor_unzipDir);
+        Fs.removeFiles(hollowShulker_unzipDir);
+        Fs.removeFiles(altPainting_unzipDir);
+        Fs.removeFiles(mainPack0205_unzipDir);
 
-            /*if (Download.downloadToPath(dir, flowerArmor_zipFileName, flowerArmor_DownloadLink))
-                Zip.unzip(dir + flowerArmor_zipFileName, flowerArmor_unzipDir);
-
-            if (Download.downloadToPath(dir, tinyItemFrame_zipFileName, tinyItemFrame_DownloadLink))
-                Zip.unzip(dir + tinyItemFrame_zipFileName, tinyItemFrame_unzipDir);*/
-
-            if (Download.downloadToPath(dir, lightColor_zipFileName, lightColor_DownloadLink))
-                Zip.unzip(dir + lightColor_zipFileName, lightColor_unzipDir);
-
-            if (Download.downloadToPath(dir, hollowShulker_zipFileName, hollowShulker_DownloadLink))
-                Zip.unzip(dir + hollowShulker_zipFileName, hollowShulker_unzipDir);
-
-            if (Download.downloadToPath(dir, altPainting_zipFileName, altPainting_DownloadLink))
-                Zip.unzip(dir + altPainting_zipFileName, altPainting_unzipDir);
-        }
+        Download.downloadToPath(dir, mainPack_zipFileName, mainPack_DownloadLink);
+        Download.downloadToPath(dir, mainPack0205_zipFileName, mainPack0205_downloadLink);
+        Download.downloadToPath(dir, lightColor_zipFileName, lightColor_DownloadLink);
+        Download.downloadToPath(dir, hollowShulker_zipFileName, hollowShulker_DownloadLink);
+        Download.downloadToPath(dir, altPainting_zipFileName, altPainting_DownloadLink);
 
         return true;
     }
     static void twoPackFileCopyAndReplace(String baseDir1, String addDir, String baseDir2) {
         Fs.copyAndReplaceFile(baseDir1 + addDir, baseDir2 + addDir);
     }
-
-    public static class ConfigValue {
-        public String name;
-        public Boolean setting;
-        public ConfigValue(String name, Boolean setting, int i) {
-            this.name = name;
-            this.setting = setting;
-        }
-    }
-
 
     public static boolean setupCheck() {
         ArrayList<Integer> feature = new ArrayList<>();
@@ -109,7 +83,7 @@ public class SquarefulSetup {
         //feature.add(10011902);
         //? 1.18.2
         //feature.add(10011802);
-
+        Zip.unzip(dir + mainPack_zipFileName, mainPack_unzipDir);
         if (SquarefulHelperConfig.N0_MODEL_3D_LESS.get())
             feature.add(SquarefulSetup.nameof0_3dModelLess);
         if (SquarefulHelperConfig.N1_GLASS_NO_HORIZONTAL_LINE.get())
@@ -118,15 +92,23 @@ public class SquarefulSetup {
             feature.add(SquarefulSetup.nameof2_flowerArmor);
         if (SquarefulHelperConfig.N3_TINY_ITEM_FRAME.get())
             feature.add(SquarefulSetup.nameof3_tinyItemFrame);
-        if (SquarefulHelperConfig.N4_LIGHT_COLOR.get())
+        if (SquarefulHelperConfig.N4_LIGHT_COLOR.get()) {
             feature.add(SquarefulSetup.nameof4_lightColor);
-        if (SquarefulHelperConfig.N5_HOLLOW_SHULKER.get())
+            Zip.unzip(dir + lightColor_zipFileName, lightColor_unzipDir);
+        }
+        if (SquarefulHelperConfig.N5_HOLLOW_SHULKER.get()) {
             feature.add(SquarefulSetup.nameof5_hollowShulker);
-        if (SquarefulHelperConfig.N6_ALT_PAINTING.get())
+            Zip.unzip(dir + hollowShulker_zipFileName, hollowShulker_unzipDir);
+        }
+        if (SquarefulHelperConfig.N6_ALT_PAINTING.get()) {
             feature.add(SquarefulSetup.nameof6_altPainting);
-        if (SquarefulHelperConfig.N7_MAIN_PACK_020501_OLD_POLISHED.get())
+            Zip.unzip(dir + altPainting_zipFileName, altPainting_unzipDir);
+        }
+        if (SquarefulHelperConfig.N7_MAIN_PACK_020501_OLD_POLISHED.get()) {
             feature.add(SquarefulSetup.nameof7_mainPack020501_oldPolished);
 
+        }
+        Zip.unzip(dir + mainPack0205_zipFileName, mainPack0205_unzipDir);
 
         return SquarefulSetup.setup(feature);
     }
@@ -185,12 +167,15 @@ public class SquarefulSetup {
 
             if (i == nameof4_lightColor) {
                 Fs.dirCopy(lightColor_unzipDir + "assets/", mainPack_unzipDir + "assets/");
+                Fs.removeFiles(lightColor_unzipDir);
             }
             if (i == nameof5_hollowShulker) {
                 Fs.dirCopy(hollowShulker_unzipDir + "assets/", mainPack_unzipDir + "assets/");
+                Fs.removeFiles(hollowShulker_unzipDir);
             }
             if (i == nameof6_altPainting) {
                 Fs.dirCopy(altPainting_unzipDir + "assets/", mainPack_unzipDir + "assets/");
+                Fs.removeFiles(altPainting_unzipDir);
             }
 
             if (i == nameof7_mainPack020501_oldPolished) {
@@ -345,6 +330,9 @@ public class SquarefulSetup {
             }
         }
 
+        Fs.removeFiles(mainPack_unzipDir);
+        Fs.removeFiles(mainPack0205_unzipDir);
+
         Zip.zipped(
                 "/squareful/main_pack_files",
                 "/resourcepacks/DO_NOT_DISTRIBUTE_SQUAREFUL_HELPER_GENERATOR_FILE"
@@ -357,6 +345,23 @@ public class SquarefulSetup {
                         + ".zip"
         );
 
+        return true;
+    }
+
+    public static boolean resourceClean() {
+        Fs.removeFiles(mainPack_zipFileName);
+        Fs.removeFiles(mainPack0205_zipFileName);
+        Fs.removeFiles(lightColor_zipFileName);
+        Fs.removeFiles(hollowShulker_zipFileName);
+        Fs.removeFiles(altPainting_zipFileName);
+
+        Fs.removeFiles(mainPack_unzipDir);
+        Fs.removeFiles(mainPack0205_unzipDir);
+        Fs.removeFiles(tinyItemFrame_unzipDir);
+        Fs.removeFiles(altPainting_unzipDir);
+        Fs.removeFiles(hollowShulker_unzipDir);
+        Fs.removeFiles(lightColor_unzipDir);
+        Fs.removeFiles(flowerArmor_unzipDir);
         return true;
     }
 }

@@ -71,7 +71,7 @@ public class SquarefulHelperScreen extends Screen {
             //? !legacyforge
             ModConfigSpec.BooleanValue b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
             var btnPos = buttonPosGet();
-            Button btn = Button.builder(Component.literal(b.getPath().get(b.getPath().size() - 1)), button -> {
+            Button btn = Button.builder(Component.literal(b.getPath().get(b.getPath().size() - 1) + ": " + b.get()), button -> {
                         if (!b.get()) {
                             b.set(true);
                             button.setMessage(Component.literal(b.getPath().get(b.getPath().size() - 1) + ": " + b.get()));

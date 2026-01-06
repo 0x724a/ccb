@@ -15,7 +15,7 @@ public class MixinBlockElement_AnyRotation {
     //? < 1.21.11 {
     @WrapMethod(method = "getAngle")
     public float getAngle(JsonObject json, Operation<Float> original) {
-        if (ClientConfig.UNLOCK_MODEL_ROTATION.get() || ClientConfig.ALLOW_SQUAREFUL_HELPER_USES.get()) {
+        if (ClientConfig.UNLOCK_MODEL_ROTATION.get()) {
             return GsonHelper.getAsFloat(json, "angle");
         } else return original.call(json);
     }

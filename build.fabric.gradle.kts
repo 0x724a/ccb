@@ -1,10 +1,15 @@
 @file:Suppress("UnstableApiUsage")
 
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+
 plugins {
     id("fabric-loom")
     id("dev.kikugie.postprocess.jsonlang")
     id("me.modmuss50.mod-publish-plugin")
     id("dev.kikugie.fletching-table.fabric")
+    id("maven-publish")
 }
 
 tasks.named<ProcessResources>("processResources") {
@@ -75,9 +80,18 @@ repositories {
     maven(url = "https://maven.izzel.io/releases/") {
         name = "IzzelAliz Maven"
     }
+    maven { url = uri("https://maven.bawnorton.com/releases") }
+
+    // Mirror
+    maven { url = uri("https://maven.enjarai.dev/mirrors") }
 }
 
 dependencies {
+    annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${property("deps.mixinsquared")}")
+        ?.let { implementation(it) }
+        ?.let { include(it) }
+    implementation("com.moulberry:mixinconstraints:1.0.9")?.let { include(it) }
+
     if (hasProperty("deps.forgeconfigapiport")){
         if (sc.eval(sc.current.version, "1.18.2")) {
             modApi("net.minecraftforge:forgeconfigapiport-fabric:${property("deps.forgeconfigapiport")}")
@@ -148,6 +162,28 @@ java {
     targetCompatibility = javaCompat
 }
 
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            val current = LocalDateTime.now()
+            /*val formatter = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")
+            val date = current.format(formatter)*/
+            groupId = "org.infpancakefactory.ccb.tweaks"
+            artifactId = base.archivesName.get()
+            version = property("mod.version") as String + "+" + current.year + "." + current.month.value + "." + current.dayOfMonth + "+" + current.hour + "." + current.minute + "." + current.second + "+" + current.nano
+        }
+    }
+    repositories {
+        maven {
+            url = uri("https://s.jerrya.top/repos/snapshots/")
+            credentials {
+                username = env.MAVEN_USERNAME.orNull()
+                password = env.MAVEN_PWD.orNull()
+            }
+        }
+    }
+}
+
 val additionalVersionsStr = findProperty("publish.additionalVersions") as String?
 val additionalVersions: List<String> = additionalVersionsStr
     ?.split(",")
@@ -173,6 +209,7 @@ publishMods {
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api", "forge-config-api-port")
+        if (sc.eval(sc.current.version, "!=1.21.5")) optional("modern-ui")
     }
 
     curseforge {
@@ -183,6 +220,7 @@ publishMods {
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api", "forge-config-api-port")
+        if (sc.eval(sc.current.version, "!=1.21.5")) optional("modern-ui")
     }
 
     /*github {

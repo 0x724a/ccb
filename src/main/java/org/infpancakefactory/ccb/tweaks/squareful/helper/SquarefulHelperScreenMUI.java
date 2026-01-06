@@ -1,7 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.squareful.helper;
 
 //? !1.21.5 {
-/*import icyllis.arc3d.core.Color;
+import icyllis.arc3d.core.Color;
 import icyllis.modernui.ModernUI;
 import icyllis.modernui.audio.AudioManager;
 import icyllis.modernui.fragment.Fragment;
@@ -16,7 +16,6 @@ import icyllis.modernui.view.*;
 import icyllis.modernui.widget.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.lib.Fs;
 import org.infpancakefactory.ccb.tweaks.lib.modernui.CCBTweaksToggleButton;
@@ -45,9 +44,9 @@ public class SquarefulHelperScreenMUI extends Fragment {
             //? legacyforge
             //icyllis.modernui.mc.forge.MuiForgeApi.openScreen(screen);
             //? neoforge
-            //icyllis.modernui.mc.neoforge.MuiForgeApi.openScreen(screen);
+            icyllis.modernui.mc.neoforge.MuiForgeApi.openScreen(screen);
             //? fabric
-            icyllis.modernui.mc.fabric.MuiFabricApi.openScreen(screen);
+            //icyllis.modernui.mc.fabric.MuiFabricApi.openScreen(screen);
         }
     }
 
@@ -55,72 +54,77 @@ public class SquarefulHelperScreenMUI extends Fragment {
 
     @Override
     public View onCreateView(@NotNull LayoutInflater inflater, ViewGroup container, DataSet savedInstanceState) {
-        var view = new LinearLayout(requireContext());
+        var view = new/* icyllis.modernui.widget.AbsoluteLayout(requireContext());*/LinearLayout(requireContext());
         view.setOrientation(LinearLayout.VERTICAL);
         view.setGravity(Gravity.CENTER);
         view.dp(100);
 
         {
-            var exitButton = new Button(getContext());
-            exitButton.setText("exit");
-            exitButton.setTextColor(Color.WHITE);
-            exitButton.setTextStyle(TextPaint.BOLD);
-            exitButton.setBackground(new Drawable() {
-                @Override
-                public void draw(@NotNull Canvas canvas) {
-                    Paint paint = new Paint();
-                    paint.setColor(Color.GRAY);
+            Button exitButton;
+            {
+                exitButton = new Button(getContext());
+                exitButton.setText("exit");
+                exitButton.setTextColor(Color.WHITE);
+                exitButton.setTextStyle(TextPaint.BOLD);
+                exitButton.setBackground(new Drawable() {
+                    @Override
+                    public void draw(@NotNull Canvas canvas) {
+                        Paint paint = new Paint();
+                        paint.setColor(Color.GRAY);
+                        canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
+                    }
+                });
 
-                    canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
-                }
-            });
+                exitButton.setOnClickListener((v) -> {
+                    //? < 1.21.2
+                    Minecraft.getInstance().tell(
+                    //? >= 1.21.2
+                    //Minecraft.getInstance().schedule(
+                            () -> Minecraft.getInstance().setScreen(null)
+                    );
+                });
+            }
 
-            exitButton.setOnClickListener((v) -> {
-                //? < 1.21.2
-                //Minecraft.getInstance().tell(
-                //? >= 1.21.2
-                Minecraft.getInstance().schedule(
-                        () -> Minecraft.getInstance().setScreen(null)
-                );
-            });
-            var start = new Button(getContext());
-            start.setText("start");
-            start.setTextColor(Color.WHITE);
-            start.setTextStyle(TextPaint.BOLD);
-            start.setBackground(new Drawable() {
-                @Override
-                public void draw(@NotNull Canvas canvas) {
-                    Paint paint = new Paint();
-                    paint.setColor(Color.GRAY);
+            Button start;
+            {
+                start = new Button(getContext());
+                start.setText("start");
+                start.setTextColor(Color.WHITE);
+                start.setTextStyle(TextPaint.BOLD);
+                start.setBackground(new Drawable() {
+                    @Override
+                    public void draw(@NotNull Canvas canvas) {
+                        Paint paint = new Paint();
+                        paint.setColor(Color.GRAY);
 
-                    canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
-                }
-            });
-            start.setOnClickListener((v) -> {
-                if (
-                        Fs.isFileExists(
-                                "/squareful/main_pack.zip"
-                        )
+                        canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
+                    }
+                });
+                start.setOnClickListener((v) -> {
+                    if (
+                            Fs.isFileExists(
+                                    "/squareful/main_pack.zip"
+                            )
 //                        && Fs.isFileExists(
 //                                "/squareful/flowerArmor.zip"
 //                        ) && Fs.isFileExists(
 //                                "/squareful/tinyItemFrame.zip"
 //                        )
-                        && Fs.isFileExists(
-                                "/squareful/lightColor.zip"
-                        ) && Fs.isFileExists(
-                                "/squareful/hollowShulker.zip"
-                        ) && Fs.isFileExists(
-                                "/squareful/altPainting.zip"
-                        )
-                ) {
-                    ((Button) v).setText("startProgress: Action...");
+                                    && Fs.isFileExists(
+                                    "/squareful/lightColor.zip"
+                            ) && Fs.isFileExists(
+                                    "/squareful/hollowShulker.zip"
+                            ) && Fs.isFileExists(
+                                    "/squareful/altPainting.zip"
+                            )
+                    ) {
+                        ((Button) v).setText("startProgress: Action...");
 
-                    SquarefulSetup.setupCheck();
+                        SquarefulSetup.setupCheck();
 
-                    ((Button) v).setText("startProgress: done");
-                } else {
-                    ((Button) v).setText("startProgress: packNotFound");
+                        ((Button) v).setText("startProgress: done");
+                    } else {
+                        ((Button) v).setText("startProgress: packNotFound");
 //                    MainEntrypoint.LOG.error("" + Fs.isFileExists(
 //                            "/squareful/main_pack.zip"
 //                    ) + Fs.isFileExists(
@@ -134,28 +138,52 @@ public class SquarefulHelperScreenMUI extends Fragment {
 //                    ) + Fs.isFileExists(
 //                            "/squareful/altPainting.zip"
 //                    ));
-                }
-            });
-            var download = new Button(getContext());
-            download.setText("download");
-            download.setTextColor(Color.WHITE);
-            download.setTextStyle(TextPaint.BOLD);
-            download.setOnClickListener((v) -> {
-                SquarefulSetup.downloadPath();
-            });
-            download.setBackground(new Drawable() {
-                @Override
-                public void draw(@NotNull Canvas canvas) {
-                    Paint paint = new Paint();
-                    paint.setColor(Color.GRAY);
+                    }
+                });
+            }
+            Button download;
+            {
+                download = new Button(getContext());
+                download.setText("download");
+                download.setTextColor(Color.WHITE);
+                download.setTextStyle(TextPaint.BOLD);
+                download.setOnClickListener((v) -> {
+                    SquarefulSetup.downloadPath();
+                });
+                download.setBackground(new Drawable() {
+                    @Override
+                    public void draw(@NotNull Canvas canvas) {
+                        Paint paint = new Paint();
+                        paint.setColor(Color.GRAY);
 
-                    canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
-                }
-            });
+                        canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
+                    }
+                });
+            }
+            Button resourceClear;
+            {
+                resourceClear = new Button(getContext());
+                resourceClear.setText("resourceClear");
+                resourceClear.setTextColor(Color.WHITE);
+                resourceClear.setTextStyle(TextPaint.BOLD);
+                resourceClear.setOnClickListener((v) -> {
+                    SquarefulSetup.resourceClean();
+                });
+                resourceClear.setBackground(new Drawable() {
+                    @Override
+                    public void draw(@NotNull Canvas canvas) {
+                        Paint paint = new Paint();
+                        paint.setColor(Color.GRAY);
 
-            view.addView(exitButton);
-            view.addView(start);
-            view.addView(download);
+                        canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
+                    }
+                });
+            }
+
+            view.addView(exitButton, 0);//addView(exitButton);
+            view.addView(start, 1);
+            view.addView(download, 2);
+            view.addView(resourceClear, 3);
             for (int j = 0, configListSize = SquarefulHelperConfig.CONFIG.booleanConfigList.size(); j < configListSize; j++) {
                 var b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
 
@@ -163,51 +191,40 @@ public class SquarefulHelperScreenMUI extends Fragment {
                 ToggleButton btn2;
                 btn2 = new ToggleButton(requireContext());
                 //? } else {
-                /^CCBTweaksToggleButton btn2;
+                /*CCBTweaksToggleButton btn2;
                 btn2 = new CCBTweaksToggleButton(requireContext());
                 btn2.setBackground(new Drawable() {
                     @Override
                     public void draw(@NotNull Canvas canvas) {
                         Paint paint = Paint.obtain();
-                        if (btn2.isChecked()){
+                        paint.setColor(Color.DKGRAY);
+                        btn2.setTextColor(Color.WHITE);
+                        if (btn2.isChecked()) {
                             paint.setColor(Color.LTGRAY);
                             btn2.setTextColor(Color.BLACK);
-                            canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
-                        } else {
-                            paint.setColor(Color.DKGRAY);
-                            btn2.setTextColor(Color.WHITE);
-                            canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
                         }
+                        canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
                     }
                 });
-                ^///? }
+                *///? }
 
-                btn2.setText(b.getPath().get(b.getPath().size() - 1));
+                btn2.setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
 
                 btn2.setChecked(b.get());
 
                 btn2.setOnCheckedChangeListener((button, checked) -> {
-                    if (checked) {
-                        b.set(true);
-                        b.save();
-                        //? !1.21.3
-                        ((ToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
-                        //? 1.21.3
-                        //((CCBTweaksToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
-                    } else {
-                        b.set(false);
-                        b.save();
-                        //? !1.21.3
-                        ((ToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
-                        //? 1.21.3
-                        //((CCBTweaksToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
-                    }
+                    //? !1.21.3
+                    ((ToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
+                    //? 1.21.3
+                    //b.set(checked);
+                    b.save();
+                    ((CCBTweaksToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
                 });
-                view.addView(btn2);
+                view.addView(btn2, j + 4);//addView(btn2);
             }
         }
 
         return view;
     }
 }
-*///? }
+//? }

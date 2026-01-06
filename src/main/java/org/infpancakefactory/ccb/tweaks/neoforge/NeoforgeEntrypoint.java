@@ -1,7 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.neoforge;
 
 //? neoforge {
-/*import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -23,4 +23,4 @@ public class NeoforgeEntrypoint {
     }
 
 }
-*///?}
+//?}

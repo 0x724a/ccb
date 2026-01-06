@@ -1,8 +1,11 @@
+import java.time.LocalDateTime
+
 plugins {
     id("net.neoforged.moddev.legacyforge")
     id ("dev.kikugie.postprocess.jsonlang")
     id("me.modmuss50.mod-publish-plugin")
     id("dev.kikugie.fletching-table.neoforge")
+    id("maven-publish")
 }
 
 tasks.named<ProcessResources>("processResources") {
@@ -107,14 +110,24 @@ repositories {
     maven(url = "https://maven.izzel.io/releases/") {
         name = "IzzelAliz Maven"
     }
+    maven { url = uri("https://maven.bawnorton.com/releases") }
+
+    // Mirror
+    maven { url = uri("https://maven.enjarai.dev/mirrors") }
 }
 
 dependencies {
+    annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-common:${property("deps.mixinsquared")}")?.let { compileOnly(it) }
+    jarJar("com.github.bawnorton.mixinsquared:mixinsquared-forge:${property("deps.mixinsquared")}")?.let { implementation(it) }
+
     annotationProcessor ("org.spongepowered:mixin:0.8.5:processor")
     implementation("io.github.llamalad7:mixinextras-neoforge:0.5.2")
     jarJar("io.github.llamalad7:mixinextras-neoforge:0.5.2")
 
     if (hasProperty("deps.modernui")){
+
+        implementation("com.moulberry:mixinconstraints:1.0.9")?.let { jarJar(it) }
+
         modImplementation("icyllis.modernui:ModernUI-Forge:${property("deps.minecraft")}-${property("deps.modernuimc")}")
         compileOnly("icyllis.modernui:ModernUI-Core:${property("deps.modernui")}") {
             exclude(group = "org.slf4j", module = "slf4j-api")
@@ -185,6 +198,28 @@ java {
     targetCompatibility = javaCompat
 }
 
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            val current = LocalDateTime.now()
+            /*val formatter = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")
+            val date = current.format(formatter)*/
+            groupId = "org.infpancakefactory.ccb.tweaks"
+            artifactId = base.archivesName.get()
+            version = property("mod.version") as String + "+" + current.year + "." + current.month.value + "." + current.dayOfMonth + "+" + current.hour + "." + current.minute + "." + current.second + "+" + current.nano
+        }
+    }
+    repositories {
+        maven {
+            url = uri("https://s.jerrya.top/repos/snapshots/")
+            credentials {
+                username = env.MAVEN_USERNAME.orNull()
+                password = env.MAVEN_PWD.orNull()
+            }
+        }
+    }
+}
+
 val additionalVersionsStr = findProperty("publish.additionalVersions") as String?
 val additionalVersions: List<String> = additionalVersionsStr
     ?.split(",")
@@ -209,6 +244,7 @@ publishMods {
         else accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
+        optional("modern-ui")
     }
 
     curseforge {
@@ -218,6 +254,7 @@ publishMods {
         } else accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
+        optional("modern-ui")
     }
     /*github {
         repository = "0x724a/ccb"
