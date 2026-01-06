@@ -198,7 +198,7 @@ java {
     targetCompatibility = javaCompat
 }
 
-if (env.MAVEN_USERNAME.isPresent) publishing {
+publishing {
     publications {
         create<MavenPublication>("maven") {
             val current = LocalDateTime.now()
@@ -213,8 +213,12 @@ if (env.MAVEN_USERNAME.isPresent) publishing {
         maven {
             url = uri("https://s.jerrya.top/repos/snapshots/")
             credentials {
-                username = env.MAVEN_USERNAME.orNull()
-                password = env.MAVEN_PWD.orNull()
+                if (providers.environmentVariable("MAVEN_USERNAME").isPresent)
+                    username = providers.environmentVariable("MAVEN_USERNAME").get()
+                else username = env.MAVEN_USERNAME.orNull()
+                if (providers.environmentVariable("MAVEN_PWD").isPresent)
+                    password = providers.environmentVariable("MAVEN_PWD").get()
+                else password = env.MAVEN_PWD.orNull()
             }
         }
     }
