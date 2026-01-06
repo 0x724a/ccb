@@ -4,8 +4,14 @@ on: [workflow_dispatch, pull_request, pull_request_review, push, release] # Manu
 permissions:
   contents: write
 
+
+
+
 jobs:
   build:
+    env:
+      MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
+      MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
     runs-on: ubuntu-22.04
     container:
       image: mcr.microsoft.com/openjdk/jdk:21-ubuntu

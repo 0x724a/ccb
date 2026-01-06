@@ -213,12 +213,12 @@ publishing {
         maven {
             url = uri("https://s.jerrya.top/repos/snapshots/")
             credentials {
-                if (providers.environmentVariable("MAVEN_USERNAME").isPresent)
+                if (providers.environmentVariable("MAVEN_USERNAME").isPresent) {
                     username = providers.environmentVariable("MAVEN_USERNAME").get()
-                else username = env.MAVEN_USERNAME.orNull()
-                if (providers.environmentVariable("MAVEN_PWD").isPresent)
+                } else username = env.MAVEN_USERNAME.orNull()
+                if (providers.environmentVariable("MAVEN_PWD").isPresent) {
                     password = providers.environmentVariable("MAVEN_PWD").get()
-                else password = env.MAVEN_PWD.orNull()
+                } else password = env.MAVEN_PWD.orNull()
             }
         }
     }
