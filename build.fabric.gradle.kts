@@ -162,7 +162,7 @@ java {
     targetCompatibility = javaCompat
 }
 
-publishing {
+if (env.MAVEN_USERNAME.isPresent) publishing {
     publications {
         create<MavenPublication>("maven") {
             val current = LocalDateTime.now()
