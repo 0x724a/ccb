@@ -4,11 +4,15 @@ on: [workflow_dispatch] # Manual trigger
 permissions:
   contents: write
 
+env:
+  MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
+  MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
+  CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+
 jobs:
   build:
-    env:
-      MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
-      MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
     runs-on: ubuntu-22.04
     container:
       image: mcr.microsoft.com/openjdk/jdk:21-ubuntu
@@ -23,14 +27,7 @@ jobs:
       - run: chmod +x ./gradlew
       - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
       - run: ./gradlew :1.21.1+neoforge:publish
-        env:
-          MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
-          MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
       - run: ./gradlew :1.21.1+neoforge:publishMods
-        env:
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
       - uses: actions/upload-artifact@v4
         with:
           # Name of the artifact to upload.
@@ -57,14 +54,7 @@ jobs:
           include-hidden-files: false
       - run: ./gradlew :stonecutterSwitchTo1.21.1+fabric
       - run: ./gradlew :1.21.1+fabric:publish
-        env:
-          MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
-          MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
       - run: ./gradlew :1.21.1+fabric:publishMods
-        env:
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
 
       - uses: actions/upload-artifact@v4
         with:
@@ -92,15 +82,7 @@ jobs:
           include-hidden-files: false
       - run: ./gradlew :stonecutterSwitchTo1.20.1+legacyforge
       - run: ./gradlew :1.20.1+legacyforge:publish
-        env:
-          MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
-          MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
       - run: ./gradlew :1.20.1+legacyforge:publishMods
-        env:
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-
       - uses: actions/upload-artifact@v4
         with:
           # Name of the artifact to upload.
@@ -127,14 +109,7 @@ jobs:
           include-hidden-files: false
       - run: ./gradlew :stonecutterSwitchTo1.21.3+neoforge
       - run: ./gradlew :1.21.3+neoforge:publish
-        env:
-          MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
-          MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
       - run: ./gradlew :1.21.3+neoforge:publishMods
-        env:
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
 
       - uses: actions/upload-artifact@v4
         with:
@@ -162,14 +137,7 @@ jobs:
           include-hidden-files: false
       - run: ./gradlew :stonecutterSwitchTo1.21.4+neoforge
       - run: ./gradlew :1.21.4+neoforge:publish
-        env:
-          MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
-          MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
       - run: ./gradlew :1.21.4+neoforge:publishMods
-        env:
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
 
       - uses: actions/upload-artifact@v4
         with:
@@ -192,14 +160,7 @@ jobs:
           include-hidden-files: false
       - run: ./gradlew :stonecutterSwitchTo1.21.4+fabric
       - run: ./gradlew :1.21.4+fabric:publish
-        env:
-          MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
-          MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
       - run: ./gradlew :1.21.4+fabric:publishMods
-        env:
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
 
       - uses: actions/upload-artifact@v4
         with:
@@ -222,14 +183,7 @@ jobs:
           include-hidden-files: false
       - run: ./gradlew :stonecutterSwitchTo1.21.5+fabric
       - run: ./gradlew :1.21.5+fabric:publish
-        env:
-          MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
-          MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
       - run: ./gradlew :1.21.5+fabric:publishMods
-        env:
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
 
       - uses: actions/upload-artifact@v4
         with:
@@ -252,14 +206,7 @@ jobs:
           include-hidden-files: false
       - run: ./gradlew :stonecutterSwitchTo1.21.5+neoforge
       - run: ./gradlew :1.21.5+neoforge:publish
-        env:
-          MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
-          MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
       - run: ./gradlew :1.21.5+neoforge:publishMods
-        env:
-          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
 
       - uses: actions/upload-artifact@v4
         with:
