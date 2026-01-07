@@ -27,8 +27,8 @@ jobs:
             github-token: ${{ secrets.GITHUB_TOKEN }}
             cache: 'gradle'
             cache-dependency-path: | # optional
-              sub-project/*.gradle*
-              sub-project/**/gradle-wrapper.properties
+              /*.gradle*
+              /**/gradle-wrapper.properties
       - run: chmod +x ./gradlew
       - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
       - run: ./gradlew :1.21.1+neoforge:publish
