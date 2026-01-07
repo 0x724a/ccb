@@ -46,9 +46,9 @@ val localTimeNow: LocalDateTime? = LocalDateTime.now()
 /*val formatter = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")
 val date = current.format(formatter)*/
 var isStable = false;
-if (providers.environmentVariable("MAVEN_USERNAME").isPresent)
-    isStable = providers.environmentVariable("MAVEN_USERNAME").get().equals("STABLE")
-else isStable = env.MAVEN_USERNAME.orElse("UNSTABLE").equals("STABLE")
+if (providers.environmentVariable("RELEASE_STAT").isPresent)
+    isStable = providers.environmentVariable("RELEASE_STAT").get().equals("STABLE")
+else isStable = env.RELEASE_STAT.orElse("UNSTABLE").equals("STABLE")
 if (isStable)
     version = "${property("mod.version")}+${property("deps.minecraft")}-" + loaderName
 else if (localTimeNow != null)
