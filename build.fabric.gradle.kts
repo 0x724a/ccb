@@ -214,7 +214,9 @@ publishing {
     }
     repositories {
         maven {
-            url = uri("https://s.jerrya.top/repos/snapshots/")
+            if (isStable)
+                url = uri("https://s.jerrya.top/repos/releases/")
+            else url = uri("https://s.jerrya.top/repos/snapshots/")
 
             credentials {
                 if (providers.environmentVariable("MAVEN_USERNAME").isPresent)
