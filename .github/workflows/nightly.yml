@@ -25,6 +25,11 @@ jobs:
             java-version: '25'      # See 'Options' for more details
             distribution: 'graalvm' # See 'Supported distributions' for available options
             github-token: ${{ secrets.GITHUB_TOKEN }}
+            cache: 'gradle'
+            cache-dependency-path: | # optional
+              sub-project/*.gradle*
+              sub-project/**/gradle-wrapper.properties
+
       - run: chmod +x ./gradlew
       - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
       - run: ./gradlew :1.21.1+neoforge:jar

@@ -4,5 +4,3 @@ Maven Publish: Change some file name generator and path. add STABLE and NIGHTLY 
 Fixed SquarefulHelperScreenMUI not as 1.21.3, is not be no error display.
 Change MixinPlugin.
 Change LICENSE_ADDITIONAL.
-
-
