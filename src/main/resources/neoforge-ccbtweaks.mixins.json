@@ -3,7 +3,7 @@
   "required": true,
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_8",
-  "plugin": "com.moulberry.mixinconstraints.ConstraintsMixinPlugin",
+  "plugin": "org.infpancakefactory.ccb.tweaks.mixin.ModMixinPlugin",
   "injectors": {
     "defaultRequire": 1
   },
@@ -11,7 +11,5 @@
     "MixinChunkBorderRenderer",
     "MixinTripWireHookBlock_StringUnpatched"
   ],
-  "client": [
-    "MixinBlockElement_AnyRotation"
-  ]
+  "client": []
 }

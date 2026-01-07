@@ -1,5 +1,6 @@
 @file:Suppress("UnstableApiUsage")
 
+import org.gradle.internal.impldep.com.google.api.client.util.Data.mapOf
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -47,7 +48,21 @@ fletchingTable {
     }
 }
 
-version = "${property("mod.version")}+${property("deps.minecraft")}-fabric"
+var loaderName = "fabric"
+
+val localTimeNow: LocalDateTime? = LocalDateTime.now()
+/*val formatter = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")
+val date = current.format(formatter)*/
+var isStable = false;
+if (providers.environmentVariable("MAVEN_USERNAME").isPresent)
+    isStable = providers.environmentVariable("MAVEN_USERNAME").get().equals("STABLE")
+else isStable = env.MAVEN_USERNAME.orElse("UNSTABLE").equals("STABLE")
+if (isStable)
+    version = "${property("mod.version")}+${property("deps.minecraft")}-" + loaderName
+else if (localTimeNow != null)
+    version = "${property("mod.version")}+${property("deps.minecraft")}-" + loaderName + "+" + localTimeNow.year + "." + localTimeNow.month.value + "." + localTimeNow.dayOfMonth + "+" + localTimeNow.hour + "." + localTimeNow.minute + "." + localTimeNow.second + "+" + localTimeNow.nano
+else version = "${property("mod.version")}+${property("deps.minecraft")}-" + loaderName + "+UNSTABLE"
+base.archivesName = property("mod.id") as String
 base.archivesName = property("mod.id") as String
 
 loom {
@@ -84,13 +99,18 @@ repositories {
 
     // Mirror
     maven { url = uri("https://maven.enjarai.dev/mirrors") }
+
+    maven { url = uri("https://jitpack.io") }
+
+    maven { url = uri("https://maven.fallenbreath.me/releases") }
 }
 
 dependencies {
     annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${property("deps.mixinsquared")}")
         ?.let { implementation(it) }
         ?.let { include(it) }
-    implementation("com.moulberry:mixinconstraints:1.0.9")?.let { include(it) }
+    modImplementation ("me.fallenbreath:conditional-mixin-fabric:0.6.4")
+    include ("me.fallenbreath:conditional-mixin-fabric:0.6.4")
 
     if (hasProperty("deps.forgeconfigapiport")){
         if (sc.eval(sc.current.version, "1.18.2")) {
@@ -160,45 +180,49 @@ java {
     }
     sourceCompatibility = javaCompat
     targetCompatibility = javaCompat
+
+    manifest {
+        attributes(
+            if (providers.environmentVariable("RELEASE_STAT").isPresent)
+                Pair("ReleaseStat", providers.environmentVariable("RELEASE_STAT").get())
+            else
+                Pair("ReleaseStat" , env.RELEASE_STAT.orElse(""))
+        )
+    }
 }
 println(providers.environmentVariable("MAVEN_USERNAME").isPresent);
-if (providers.environmentVariable("MAVEN_USERNAME").isPresent) publishing {
+publishing {
     publications {
         create<MavenPublication>("maven") {
-            val current = LocalDateTime.now()
-            /*val formatter = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")
-            val date = current.format(formatter)*/
             groupId = "org.infpancakefactory.ccb.tweaks"
-            artifactId = base.archivesName.get()
-            version = property("mod.version") as String + "+" + current.year + "." + current.month.value + "." + current.dayOfMonth + "+" + current.hour + "." + current.minute + "." + current.second + "+" + current.nano
-        }
-    }
-    repositories {
-        maven {
-            url = uri("https://s.jerrya.top/repos/snapshots/")
-            credentials {
-                username = providers.environmentVariable("MAVEN_USERNAME").get()
-                password = providers.environmentVariable("MAVEN_PWD").get()
+            artifactId = base.archivesName.get() + "-" + loaderName + "-MC" + property("deps.minecraft")
+            var releaseStat: String = if (providers.environmentVariable("RELEASE_STAT").isPresent)
+                providers.environmentVariable("RELEASE_STAT").get()
+            else
+                env.RELEASE_STAT.orElse("")
+            if (releaseStat.equals("STABLE"))
+                version =
+                    project.version as String?
+            else if (localTimeNow != null) {
+                version =
+                    property("mod.version") as String + "+" + property("deps.minecraft") as String + "-" + loaderName + "+" + localTimeNow.year + "." + localTimeNow.month.value + "." + localTimeNow.dayOfMonth + "+" + localTimeNow.hour + "." + localTimeNow.minute + "." + localTimeNow.second + "+" + localTimeNow.nano
             }
-        }
-    }
-} else publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            val current = LocalDateTime.now()
-            /*val formatter = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")
-            val date = current.format(formatter)*/
-            groupId = "org.infpancakefactory.ccb.tweaks"
-            artifactId = base.archivesName.get()
-            version = property("mod.version") as String + "+" + current.year + "." + current.month.value + "." + current.dayOfMonth + "+" + current.hour + "." + current.minute + "." + current.second + "+" + current.nano
+            else version =
+                project.version as String? + "UNSTABLE"
+
         }
     }
     repositories {
         maven {
             url = uri("https://s.jerrya.top/repos/snapshots/")
+
             credentials {
-                username = env.MAVEN_USERNAME.orNull()
-                password = env.MAVEN_PWD.orNull()
+                if (providers.environmentVariable("MAVEN_USERNAME").isPresent)
+                    username = providers.environmentVariable("MAVEN_USERNAME").get()
+                else username = env.MAVEN_USERNAME.orNull()
+                if (providers.environmentVariable("MAVEN_PWD").isPresent)
+                    password = providers.environmentVariable("MAVEN_PWD").get()
+                else password = env.MAVEN_PWD.orNull()
             }
         }
     }

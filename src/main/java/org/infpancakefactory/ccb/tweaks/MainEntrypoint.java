@@ -19,8 +19,10 @@ public class MainEntrypoint {
     public static final String MOD_ID = "ccbtweaks";
     public static final Logger LOG = LoggerFactory.getLogger(MOD_ID);
 
+    public static String MOD_MANIFEST_RELEASE_STAT = "NIGHTLY";
+
     public static void init() {
-        LOG.info("Initializing {} on Loader", MOD_ID);//, Platform.INSTANCE.loader());
+        LOG.info("Initializing {} on {} Platform", MOD_ID, Platform.INSTANCE.loader());
     }
     public static void clientInit() {
         //? fabric && <1.21.5 {

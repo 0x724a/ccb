@@ -3,7 +3,7 @@
   "required": true,
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_8",
-  "plugin": "com.moulberry.mixinconstraints.ConstraintsMixinPlugin",
+  "plugin": "org.infpancakefactory.ccb.tweaks.mixin.ModMixinPlugin",
   "injectors": {
     "defaultRequire": 1
   },
@@ -16,6 +16,7 @@
     "MixinFogRenderer_NoFog$NoBlindnessFog",
     "MixinFogRenderer_NoFog$NoDarknessFog",
     "MixinLightTexture_FullBright",
-    "MixinBrandingControl_ClientServerBrand$MCSMixin_ServerBrand"
+    "MixinBrandingControl_ClientServerBrand$MCSMixin_ServerBrand",
+    "MixinBlockElement_AnyRotation"
   ]
 }

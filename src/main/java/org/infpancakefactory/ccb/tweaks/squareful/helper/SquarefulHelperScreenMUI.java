@@ -213,12 +213,12 @@ public class SquarefulHelperScreenMUI extends Fragment {
                 btn2.setChecked(b.get());
 
                 btn2.setOnCheckedChangeListener((button, checked) -> {
+                    b.set(checked);
+                    b.save();
                     //? !1.21.3
                     ((ToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
                     //? 1.21.3
-                    //b.set(checked);
-                    b.save();
-                    ((CCBTweaksToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
+                    //((CCBTweaksToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
                 });
                 view.addView(btn2, j + 4);//addView(btn2);
             }
