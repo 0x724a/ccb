@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.neoforge;
+package org.infpancakefactory.ccb.tweaks.platform.neoforge;
 
 //? neoforge {
 import net.neoforged.fml.ModContainer;

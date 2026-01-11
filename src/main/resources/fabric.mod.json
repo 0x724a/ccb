@@ -17,16 +17,16 @@
   ],
   "entrypoints": {
     "main": [
-      "${modgroup}.fabric.FabricEntrypoint"
+      "${modgroup}.platform.fabric.FabricEntrypoint"
     ],
     "client": [
-      "${modgroup}.fabric.FabricClientEntrypoint"
+      "${modgroup}.platform.fabric.FabricClientEntrypoint"
     ],
     "fabric-datagen": [
-      "${modgroup}.datagen.FabricDataGeneratorEntrypoint"
+      "${modgroup}.platform.datagen.FabricDataGeneratorEntrypoint"
     ],
     "modmenu": [
-      "${modgroup}.fabric.ModMenuEntry"
+      "${modgroup}.platform.fabric.ModMenuEntry"
     ]
   },
   "mixins": [

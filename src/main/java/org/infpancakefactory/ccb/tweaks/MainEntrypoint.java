@@ -11,6 +11,7 @@ import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 *///? }
+import org.infpancakefactory.ccb.tweaks.api.Platform;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

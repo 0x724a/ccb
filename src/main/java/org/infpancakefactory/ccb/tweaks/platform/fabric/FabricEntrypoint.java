@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.fabric;
+package org.infpancakefactory.ccb.tweaks.platform.fabric;
 
 //? fabric {
 /*import net.fabricmc.api.ModInitializer;

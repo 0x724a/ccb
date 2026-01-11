@@ -65,11 +65,25 @@ else version = "${property("mod.version")}+${property("deps.minecraft")}-" + loa
 base.archivesName = property("mod.id") as String
 base.archivesName = property("mod.id") as String
 
+println("Is Release Stat: " + providers.environmentVariable("RELEASE_STAT"));
+println("Is Stable: $isStable")
+
 loom {
     if (sc.eval(stonecutter.current.version, ">=1.21")){
         accessWidenerPath =
             rootProject.file("src/main/resources/${property("deps.minecraft")}-${property("mod.id")}.accesswidener")
     }
+    runs {
+        
+    }
+    /*runs {
+        clientLogin {
+            client()
+            ideConfigGenerated = true
+            programArgs.addAll("--launch_target", "net.fabricmc.loader.impl.launch.knot.KnotClient")
+            mainClass.set("net.covers1624.devlogin.DevLogin")
+        }
+    }*/
 }
 
 jsonlang {
@@ -103,9 +117,12 @@ repositories {
     maven { url = uri("https://jitpack.io") }
 
     maven { url = uri("https://maven.fallenbreath.me/releases") }
+    maven("https://maven.covers1624.net/")
 }
 
 dependencies {
+    localRuntime("net.covers1624:DevLogin:0.1.0.5")
+
     annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${property("deps.mixinsquared")}")
         ?.let { implementation(it) }
         ?.let { include(it) }
@@ -190,7 +207,7 @@ java {
         )
     }
 }
-println(providers.environmentVariable("MAVEN_USERNAME").isPresent);
+
 publishing {
     publications {
         create<MavenPublication>("maven") {

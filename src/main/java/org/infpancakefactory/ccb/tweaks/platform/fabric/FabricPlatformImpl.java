@@ -2,7 +2,7 @@
 /*package org.infpancakefactory.ccb.tweaks.fabric;
 
 import net.fabricmc.loader.api.FabricLoader;
-import org.infpancakefactory.ccb.tweaks.Platform;
+import org.infpancakefactory.ccb.tweaks.api.Platform;
 
 public class FabricPlatformImpl implements Platform {
 

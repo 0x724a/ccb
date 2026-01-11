@@ -63,6 +63,9 @@ else version = "${property("mod.version")}+${property("deps.minecraft")}-" + loa
 base.archivesName = property("mod.id") as String
 base.archivesName = property("mod.id") as String
 
+println("Is Release Stat: " + providers.environmentVariable("RELEASE_STAT"));
+println("Is Stable: $isStable")
+
 /*System.setProperty("systemProp.socks.proxyHost", "127.0.0.1")
 System.setProperty("systemProp.socks.proxyPort", "10808")*/
 
@@ -242,7 +245,7 @@ java {
         )
     }
 }
-println(providers.environmentVariable("MAVEN_USERNAME").isPresent);
+
 publishing {
     publications {
         create<MavenPublication>("maven") {

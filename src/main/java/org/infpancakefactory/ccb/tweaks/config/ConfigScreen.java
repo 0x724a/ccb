@@ -3,7 +3,6 @@ package org.infpancakefactory.ccb.tweaks.config;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 //? neoforge
@@ -16,7 +15,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import net.minecraftforge.fml.loading.FMLPaths;
 *///? }
 import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
-import org.infpancakefactory.ccb.tweaks.squareful.SquarefulSetup;
+import org.infpancakefactory.ccb.tweaks.feature.squareful.SquarefulSetup;
 
 import java.util.ArrayList;
 

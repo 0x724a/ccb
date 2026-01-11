@@ -1,9 +1,9 @@
-package org.infpancakefactory.ccb.tweaks.squareful;
+package org.infpancakefactory.ccb.tweaks.feature.squareful;
 
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
-import org.infpancakefactory.ccb.tweaks.lib.Download;
-import org.infpancakefactory.ccb.tweaks.lib.Fs;
-import org.infpancakefactory.ccb.tweaks.lib.Zip;
+import org.infpancakefactory.ccb.tweaks.api.Download;
+import org.infpancakefactory.ccb.tweaks.api.Fs;
+import org.infpancakefactory.ccb.tweaks.api.Zip;
 
 import java.io.*;
 import java.nio.file.Files;

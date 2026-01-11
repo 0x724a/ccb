@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.squareful.helper;
+package org.infpancakefactory.ccb.tweaks.feature.squareful.helper;
 
 //? !1.21.5 {
 import icyllis.arc3d.core.Color;
@@ -17,9 +17,8 @@ import icyllis.modernui.widget.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
-import org.infpancakefactory.ccb.tweaks.lib.Fs;
-import org.infpancakefactory.ccb.tweaks.lib.modernui.CCBTweaksToggleButton;
-import org.infpancakefactory.ccb.tweaks.squareful.SquarefulSetup;
+import org.infpancakefactory.ccb.tweaks.api.Fs;
+import org.infpancakefactory.ccb.tweaks.feature.squareful.SquarefulSetup;
 import org.jetbrains.annotations.NotNull;
 
 public class SquarefulHelperScreenMUI extends Fragment {

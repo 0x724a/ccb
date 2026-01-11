@@ -4,10 +4,6 @@ package org.infpancakefactory.ccb.tweaks.config;
 //import net.minecraftforge.common.ForgeConfigSpec;
 //? !legacyforge
 import net.neoforged.neoforge.common.ModConfigSpec;
-import org.infpancakefactory.ccb.tweaks.Platform;
-import org.infpancakefactory.ccb.tweaks.squareful.SquarefulSetup;
-
-import java.util.List;
 
 public class SquarefulHelperConfig {
     public static AutoSettingConfig CONFIG = new AutoSettingConfig();

@@ -4,7 +4,7 @@
 
 
 import net.minecraftforge.fml.ModList;
-import org.infpancakefactory.ccb.tweaks.Platform;
+import org.infpancakefactory.ccb.tweaks.api.Platform;
 
 public class LegacyForgePlatformImpl implements Platform {
 

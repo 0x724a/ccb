@@ -1,22 +1,18 @@
-package org.infpancakefactory.ccb.tweaks.squareful.helper;
+package org.infpancakefactory.ccb.tweaks.feature.squareful.helper;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 //? legacyforge
 //import net.minecraftforge.common.ForgeConfigSpec;
 //? !legacyforge
 import net.neoforged.neoforge.common.ModConfigSpec;
-import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
-import org.infpancakefactory.ccb.tweaks.lib.Fs;
-import org.infpancakefactory.ccb.tweaks.lib.config.ConfigCreater;
-import org.infpancakefactory.ccb.tweaks.squareful.SquarefulSetup;
+import org.infpancakefactory.ccb.tweaks.api.Fs;
+import org.infpancakefactory.ccb.tweaks.feature.squareful.SquarefulSetup;
 
 import java.util.ArrayList;
-import java.util.List;
 
 
 public class SquarefulHelperScreen extends Screen {

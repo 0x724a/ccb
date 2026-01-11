@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.lib.config;
+package org.infpancakefactory.ccb.tweaks.api.config;
 
 //? !legacyforge
 import net.neoforged.neoforge.common.ModConfigSpec;

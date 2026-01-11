@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.squareful.helper;
+package org.infpancakefactory.ccb.tweaks.feature.squareful.helper;
 
 import com.mojang.blaze3d.platform.InputConstants;
 //? fabric {
@@ -13,7 +13,6 @@ import net.minecraft.client.Minecraft;
 //? neoforge {
 import net.neoforged.api.distmarker.Dist;
 //? !1.21.5
-import icyllis.modernui.mc.neoforge.ModernUIForge;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -29,8 +28,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 *///? }
-import net.minecraft.client.gui.screens.Screen;
-import org.infpancakefactory.ccb.tweaks.Platform;
+import org.infpancakefactory.ccb.tweaks.api.Platform;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.lwjgl.glfw.GLFW;
 //? neoforge

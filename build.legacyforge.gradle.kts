@@ -56,6 +56,9 @@ else if (localTimeNow != null)
 else version = "${property("mod.version")}+${property("deps.minecraft")}-" + loaderName + "+UNSTABLE"
 base.archivesName = property("mod.id") as String
 
+println("Is Release Stat: " + providers.environmentVariable("RELEASE_STAT"));
+println("Is Stable: $isStable")
+
 jsonlang {
     languageDirectories = listOf("assets/${property("mod.id")}/lang")
     prettyPrint = true
@@ -79,6 +82,7 @@ legacyForge {
         register("client") {
             gameDirectory = file("run/")
             client()
+            devLogin = true
             systemProperty("forge.enabledGameTestNamespaces", "${property("mod.id")}")
         }
         register("server") {
@@ -235,7 +239,7 @@ java {
         )
     }
 }
-println(providers.environmentVariable("MAVEN_USERNAME").isPresent);
+
 publishing {
     publications {
         create<MavenPublication>("maven") {

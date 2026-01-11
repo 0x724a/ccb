@@ -1,9 +1,9 @@
-package org.infpancakefactory.ccb.tweaks;
+package org.infpancakefactory.ccb.tweaks.api;
 
 //? fabric
 //import org.infpancakefactory.ccb.tweaks.fabric.FabricPlatformImpl;
 //? neoforge
-import org.infpancakefactory.ccb.tweaks.neoforge.NeoForgePlatformImpl;
+import org.infpancakefactory.ccb.tweaks.platform.neoforge.NeoForgePlatformImpl;
 //? legacyforge
 //import org.infpancakefactory.ccb.tweaks.legacyforge.LegacyForgePlatformImpl;
 
@@ -19,4 +19,6 @@ public interface Platform {
 
     boolean isModLoaded(String modid);
     String loader();
+
+    boolean isClientSide();
 }

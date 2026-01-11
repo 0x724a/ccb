@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.lib.modernui;
+package org.infpancakefactory.ccb.tweaks.api.modernui;
 
 // This file is copy and modified from ModernUI, Please Read License!!!!!!!
 /*

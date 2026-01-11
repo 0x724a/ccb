@@ -1,8 +1,9 @@
 //? if neoforge {
-package org.infpancakefactory.ccb.tweaks.neoforge;
+package org.infpancakefactory.ccb.tweaks.platform.neoforge;
 
 
-import org.infpancakefactory.ccb.tweaks.Platform;
+import net.neoforged.fml.loading.FMLEnvironment;
+import org.infpancakefactory.ccb.tweaks.api.Platform;
 import net.neoforged.fml.ModList;
 
 public class NeoForgePlatformImpl implements Platform {
@@ -15,6 +16,11 @@ public class NeoForgePlatformImpl implements Platform {
     @Override
     public String loader() {
         return "neoforge";
+    }
+
+    @Override
+    public boolean isClientSide() {
+        return FMLEnvironment.dist.isClient();
     }
 
 }
