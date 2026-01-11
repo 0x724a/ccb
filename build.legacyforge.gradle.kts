@@ -56,7 +56,7 @@ else if (localTimeNow != null)
 else version = "${property("mod.version")}+${property("deps.minecraft")}-" + loaderName + "+UNSTABLE"
 base.archivesName = property("mod.id") as String
 
-println("Is Release Stat: " + providers.environmentVariable("RELEASE_STAT"));
+println("Is Release Stat: " + providers.environmentVariable("RELEASE_STAT").getOrElse("UNSTABLE"));
 println("Is Stable: $isStable")
 
 jsonlang {

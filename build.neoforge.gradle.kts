@@ -63,7 +63,7 @@ else version = "${property("mod.version")}+${property("deps.minecraft")}-" + loa
 base.archivesName = property("mod.id") as String
 base.archivesName = property("mod.id") as String
 
-println("Is Release Stat: " + providers.environmentVariable("RELEASE_STAT"));
+println("Is Release Stat: " + providers.environmentVariable("RELEASE_STAT").getOrElse("UNSTABLE"));
 println("Is Stable: $isStable")
 
 /*System.setProperty("systemProp.socks.proxyHost", "127.0.0.1")
