@@ -20,7 +20,7 @@ config = "base-ccbtweaks.mixins.json"
 config = "neoforge-ccbtweaks.mixins.json"
 
 [[accessTransformers]]
-file = "${minecraft}-accesstransforer.cfg"
+file = "META-INF/${minecraft}-accesstransforer.cfg"
 
 [[dependencies.${modid}]]
 modId = "neoforge"
