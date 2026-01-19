@@ -12,7 +12,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 //? neoforge {
 import net.neoforged.api.distmarker.Dist;
-//? !1.21.5
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -42,7 +41,7 @@ public class SquarefulHelperScreenOpen {
     //public static final KeyMapping KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN = new KeyMapping("ccb.tweaks.screen.squarefulhelper.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F10, KeyMapping.CATEGORY_INTERFACE);
 
     //? if neoforge || legacyforge {
-    @SubscribeEvent() // on the mod event bus only on the physical client
+    @SubscribeEvent()
     public static void registerBindings(RegisterKeyMappingsEvent event) {
         event.register(KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN.get());
     }
