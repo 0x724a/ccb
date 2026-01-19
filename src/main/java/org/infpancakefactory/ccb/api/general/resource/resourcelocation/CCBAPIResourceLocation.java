@@ -1,10 +1,18 @@
 package org.infpancakefactory.ccb.api.general.resource.resourcelocation;
 
+import net.minecraft.resources.ResourceLocation;
+
 public class CCBAPIResourceLocation {
-    public static net.minecraft.resources.ResourceLocation fromNamespaceAndPath(String namespace, String path) {
-        return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(namespace, path);
+    public static ResourceLocation fromNamespaceAndPath(String namespace, String path) {
+        //? >= 1.21
+        return ResourceLocation.fromNamespaceAndPath(namespace, path);
+        //? <1.21
+        //return new ResourceLocation(namespace, path);
     }
-    public static net.minecraft.resources.ResourceLocation parse(String path) {
-        return net.minecraft.resources.ResourceLocation.parse(path);
+    public static ResourceLocation parse(String path) {
+        //? >= 1.21
+        return ResourceLocation.parse(path);
+        //? < 1.21
+        //return new ResourceLocation(path);
     }
 }

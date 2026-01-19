@@ -69,7 +69,19 @@ public class ClaimData {
 
     public @Nullable Tag save(HolderLookup.Provider levelRegistryAccess) {
         try {
-            return CODEC.encode(this, levelRegistryAccess.createSerializationContext(NbtOps.INSTANCE), new CompoundTag()).getOrThrow();
+            return CODEC.encode(
+                    this,
+                    //? >= 1.20.5
+                    levelRegistryAccess.createSerializationContext(NbtOps.INSTANCE),
+                    //? <1.20.5
+                    //NbtOps.INSTANCE,
+                    new CompoundTag()
+            ).getOrThrow(
+                    //? < 1.20.5 {
+                    /*true,
+                    x -> {}
+                    *///? }
+            );
         } catch (Exception ignore) {
             return null;
         }

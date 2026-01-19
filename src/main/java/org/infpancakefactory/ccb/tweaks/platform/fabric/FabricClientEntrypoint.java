@@ -5,15 +5,10 @@ package org.infpancakefactory.ccb.tweaks.platform.fabric;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.client.Minecraft;
-import net.neoforged.fml.config.ModConfig;
 import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
-import org.infpancakefactory.ccb.tweaks.clientonly.PressButtonEvent;
-import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
-import org.infpancakefactory.ccb.tweaks.config.Config;
+import org.infpancakefactory.ccb.tweaks.client.PressButtonEvent;
 import org.infpancakefactory.ccb.tweaks.config.ConfigScreen;
-import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
-import org.infpancakefactory.ccb.tweaks.squareful.helper.SquarefulHelperScreen;
-import org.infpancakefactory.ccb.tweaks.squareful.helper.SquarefulHelperScreenOpen;
+import org.infpancakefactory.ccb.tweaks.feature.squareful.helper.SquarefulHelperScreenOpen;
 
 import static org.infpancakefactory.ccb.tweaks.MainEntrypoint.MOD_ID;
 

@@ -1,11 +1,11 @@
 package org.infpancakefactory.ccb.tweaks.api;
 
 //? fabric
-//import org.infpancakefactory.ccb.tweaks.fabric.FabricPlatformImpl;
+//import org.infpancakefactory.ccb.tweaks.platform.fabric.FabricPlatformImpl;
 //? neoforge
 import org.infpancakefactory.ccb.tweaks.platform.neoforge.NeoForgePlatformImpl;
 //? legacyforge
-//import org.infpancakefactory.ccb.tweaks.legacyforge.LegacyForgePlatformImpl;
+//import org.infpancakefactory.ccb.tweaks.platform.legacyforge.LegacyForgePlatformImpl;
 
 public interface Platform {
     //? if fabric

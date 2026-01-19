@@ -1,5 +1,5 @@
 //? legacyforge {
-/*package org.infpancakefactory.ccb.tweaks.legacyforge;
+/*package org.infpancakefactory.ccb.tweaks.platform.legacyforge;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
