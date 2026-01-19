@@ -29,6 +29,8 @@ jobs:
             cache-dependency-path: | # optional
               /*.gradle*
               /**/gradle-wrapper.properties
+              /.gralde/**
+              /versions/**/.gradle/**
 
       - run: chmod +x ./gradlew
       - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
