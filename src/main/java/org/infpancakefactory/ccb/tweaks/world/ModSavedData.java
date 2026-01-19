@@ -10,7 +10,7 @@ import java.util.Stack;
 
 public class ModSavedData extends SavedData {
     Stack<ClaimData> data = new Stack<>();
-    //? >= 1.20.5 {
+    //? >= 1.20.5 && < 1.21.5 {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         //tag.put("counter", this.data);

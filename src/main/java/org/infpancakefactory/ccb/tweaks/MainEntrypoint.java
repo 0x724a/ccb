@@ -11,9 +11,14 @@ import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 *///? }
+import net.neoforged.fml.ModList;
 import org.infpancakefactory.ccb.tweaks.api.Platform;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.io.File;
+import java.util.jar.JarFile;
+import java.util.jar.Manifest;
 
 public class MainEntrypoint {
 

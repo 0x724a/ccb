@@ -15,6 +15,7 @@ import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 
 import java.io.File;
+import java.util.Objects;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 
@@ -28,11 +29,28 @@ public class NeoforgeEntrypoint {
         container.registerConfig(ModConfig.Type.COMMON, Config.CONFIG.CONFIG, MainEntrypoint.MOD_ID + "-common.toml");
         container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, MainEntrypoint.MOD_ID + "-client.toml");
         container.registerConfig(ModConfig.Type.CLIENT, SquarefulHelperConfig.CONFIG.CONFIG, MainEntrypoint.MOD_ID + "_squareful-client.toml");
-
-        try (JarFile jar = new JarFile(new File(ModList.get().getModFileById(MainEntrypoint.MOD_ID).getFile().getFilePath().toUri()))) {
-            Manifest manifest = jar.getManifest();
-            MainEntrypoint.MOD_MANIFEST_RELEASE_STAT = manifest.getMainAttributes().getValue("ReleaseStat");
-        } catch (Throwable ignored) {}
+        //MainEntrypoint.LOG.warn(ModList.get().getModFileById(MainEntrypoint.MOD_ID).getFile().getFilePath().toString());
+        if (FMLEnvironment.production) {
+            try (
+                    JarFile jar = new JarFile(ModList.get().getModFileById(MainEntrypoint.MOD_ID).getFile().getFilePath().toFile())
+            ) {
+                Manifest manifest = jar.getManifest();
+                MainEntrypoint.MOD_MANIFEST_RELEASE_STAT = manifest.getMainAttributes().getValue("ReleaseStat");
+            } catch (Throwable ignored) {
+                MainEntrypoint.MOD_MANIFEST_RELEASE_STAT = "UNSAFE_VERSION";
+            } finally {
+                switch (MainEntrypoint.MOD_MANIFEST_RELEASE_STAT) {
+                    case "STABLE" -> MainEntrypoint.LOG.info("CCB Tweaks is now OFFICIAL STABLE build!");
+                    case "NIGHTLY" -> MainEntrypoint.LOG.warn("CCB Tweaks is now OFFICIAL NIGHTLY build!");
+                    case "UNSTABLE" -> MainEntrypoint.LOG.warn("CCB Tweaks is now LOCAL build!");
+                    case null, default ->
+                            MainEntrypoint.LOG.error("You CCB Tweaks is now run as UNOFFICIAL and UNSAFE BUILD!");
+                }
+            }
+        } else {
+            MainEntrypoint.MOD_MANIFEST_RELEASE_STAT = "DEVELOPMENT";
+            MainEntrypoint.LOG.warn("Now Stat: " + MainEntrypoint.MOD_MANIFEST_RELEASE_STAT);
+        }
     }
 
 }
