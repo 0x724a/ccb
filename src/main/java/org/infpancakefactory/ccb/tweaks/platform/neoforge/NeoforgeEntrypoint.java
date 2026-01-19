@@ -41,7 +41,7 @@ public class NeoforgeEntrypoint {
             } finally {
                 switch (MainEntrypoint.MOD_MANIFEST_RELEASE_STAT) {
                     case "STABLE" -> MainEntrypoint.LOG.info("CCB Tweaks is now OFFICIAL STABLE build!");
-                    case "NIGHTLY" -> MainEntrypoint.LOG.warn("CCB Tweaks is now OFFICIAL NIGHTLY build!");
+                    case "NIGHTLY", "NIGHTLY_BUILD" -> MainEntrypoint.LOG.warn("CCB Tweaks is now OFFICIAL NIGHTLY build!");
                     case "UNSTABLE" -> MainEntrypoint.LOG.warn("CCB Tweaks is now LOCAL build!");
                     case null, default ->
                             MainEntrypoint.LOG.error("You CCB Tweaks is now run as UNOFFICIAL and UNSAFE BUILD!");
