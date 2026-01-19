@@ -243,7 +243,8 @@ java {
 publishing {
     publications {
         create<MavenPublication>("maven") {
-            groupId = "org.infpancakefactory.ccb.tweaks"
+
+            groupId = property("mod.group") as String
             artifactId = base.archivesName.get() + "-" + loaderName + "-MC" + property("deps.minecraft")
             var releaseStat: String = if (providers.environmentVariable("RELEASE_STAT").isPresent)
                 providers.environmentVariable("RELEASE_STAT").get()
@@ -258,7 +259,7 @@ publishing {
             }
             else version =
                 project.version as String? + "UNSTABLE"
-
+            from(components["java"])
         }
     }
     repositories {

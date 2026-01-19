@@ -264,7 +264,7 @@ publishing {
             }
             else version =
                 project.version as String? + "UNSTABLE"
-
+            from(components["java"])
         }
     }
     repositories {
