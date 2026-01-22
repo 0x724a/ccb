@@ -332,9 +332,11 @@ publishMods {
         minecraftVersions.addAll(additionalVersions)
         if (sc.eval(sc.current.version, "!=1.21.5")) optional("modern-ui")
     }
-    /*github {
+    github {
         repository = "0x724a/ccb"
-        accessToken = env.GITHUB_API_KEY.orNull()
+        if (providers.environmentVariable("GITHUB_API_TOKEN").isPresent) {
+            accessToken = providers.environmentVariable("GITHUB_API_TOKEN")
+        } else accessToken = env.GITHUB_API_TOKEN.orNull()
         commitish = "ccbtweaks/multi-dev"
-    }*/
+    }
 }

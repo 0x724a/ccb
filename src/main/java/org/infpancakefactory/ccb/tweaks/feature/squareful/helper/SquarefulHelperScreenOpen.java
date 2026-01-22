@@ -10,7 +10,8 @@ import net.fabricmc.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-//? neoforge && >= 1.21.11 {
+//? neoforge {
+//? >= 1.21.11
 //import net.minecraft.client.input.KeyEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
