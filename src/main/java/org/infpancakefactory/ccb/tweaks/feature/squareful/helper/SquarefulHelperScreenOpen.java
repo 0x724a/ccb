@@ -75,7 +75,7 @@ public class SquarefulHelperScreenOpen {
                         //? >= 1.21.3
                         //Minecraft.getInstance().schedule(() -> {
                             if (Platform.INSTANCE.isModLoaded("modernui")) {
-                                //? !(1.21.5 || 26.1)
+                                //? !(1.21.5 || 1.21.11 || 26.1)
                                 SquarefulHelperScreenMUI.open();
                             } else {
                                 Minecraft.getInstance().setScreen(
@@ -129,7 +129,7 @@ public class SquarefulHelperScreenOpen {
             Minecraft.getInstance().tell(() -> {
             //? >= 1.21.3
             //Minecraft.getInstance().schedule(() -> {
-                //? !(1.21.5 || 26.1) {
+                //? !(1.21.5 || 1.21.11 || 26.1) {
                 if (Platform.INSTANCE.isModLoaded("modernui")) {
                     SquarefulHelperScreenMUI.open();
                 } else {
@@ -137,7 +137,7 @@ public class SquarefulHelperScreenOpen {
                     Minecraft.getInstance().setScreen (
                             new SquarefulHelperScreen(Minecraft.getInstance().screen)
                     );
-                //? !(1.21.5 || 26.1)
+                //? !(1.21.5 || 1.21.11 || 26.1)
                 }
             });
         }
