@@ -234,3 +234,16 @@ jobs:
           overwrite: false
           # Optional. Default is 'false'
           include-hidden-files: false
+      - run: ./gradlew :stonecutterSwitchTo1.21.11+neoforge
+      - run: ./gradlew :1.21.11+neoforge:publish
+      - run: ./gradlew :1.21.11+neoforge:publishMods
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpha-0.0.0+1.21.11+neoforge
+          path: versions/1.21.11+neoforge/build/libs/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 9
+          overwrite: false
+          include-hidden-files: false

@@ -20,7 +20,10 @@ public class NeoForgePlatformImpl implements Platform {
 
     @Override
     public boolean isClientSide() {
+        //? <1.21.11
         return FMLEnvironment.dist.isClient();
+        //? >= 1.21.11
+        //return FMLEnvironment.getDist().isClient();
     }
 
 }

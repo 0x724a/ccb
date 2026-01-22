@@ -11,6 +11,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.api.Fs;
 import org.infpancakefactory.ccb.tweaks.feature.squareful.SquarefulSetup;
+//? < 1.21.11
+import org.jetbrains.annotations.NotNull;
+//? >= 1.21.11
+//import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 
@@ -140,9 +144,12 @@ public class SquarefulHelperScreen extends Screen {
 
     }
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        //? >=1.20.5
+    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        //? >=1.20.5 && <1.21.11
         this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+        //? >= 1.21.11
+        //this.renderMenuBackground(guiGraphics);
+
         //? <1.20.5
         //this.renderBackground(guiGraphics);
 
@@ -151,6 +158,7 @@ public class SquarefulHelperScreen extends Screen {
         }
 
         exit.render(guiGraphics, mouseX, mouseY, partialTick);
+
     }
 
     @Override

@@ -1,11 +1,14 @@
 package org.infpancakefactory.ccb.tweaks.config;
-
+//? < 1.21.11
 import net.minecraft.Util;
+//? >= 1.21.11
+//import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 //? neoforge
+
 import net.neoforged.fml.loading.FMLPaths;
 //? neoforge || fabric {
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -64,7 +67,7 @@ public class ConfigScreen extends Screen {
                 })
                 .bounds(20, height - 70, width / 3, 20)
                 .build();
-        //? neoforge || legacyforge {
+        //? (neoforge || legacyforge) {
         var openConfig = Button.builder(Component.literal("openConfigFile"), button -> {
                     Util.getPlatform().openFile(
                             FMLPaths.CONFIGDIR.get().resolve(MainEntrypoint.MOD_ID + "-client.toml").toFile());

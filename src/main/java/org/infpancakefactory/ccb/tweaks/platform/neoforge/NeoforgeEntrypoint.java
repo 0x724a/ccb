@@ -24,13 +24,19 @@ public class NeoforgeEntrypoint {
 
     public NeoforgeEntrypoint(ModContainer container) {
         MainEntrypoint.init();
+        //? < 1.21.11
         if (FMLEnvironment.dist == Dist.CLIENT)
+        //? >= 1.21.11
+        //if (FMLEnvironment.getDist() == Dist.CLIENT)
             container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         container.registerConfig(ModConfig.Type.COMMON, Config.CONFIG.CONFIG, MainEntrypoint.MOD_ID + "-common.toml");
         container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, MainEntrypoint.MOD_ID + "-client.toml");
         container.registerConfig(ModConfig.Type.CLIENT, SquarefulHelperConfig.CONFIG.CONFIG, MainEntrypoint.MOD_ID + "_squareful-client.toml");
         //MainEntrypoint.LOG.warn(ModList.get().getModFileById(MainEntrypoint.MOD_ID).getFile().getFilePath().toString());
+        //? < 1.21.11
         if (FMLEnvironment.production) {
+        //? >= 1.21.11
+        //if (FMLEnvironment.isProduction()) {
             try (
                     JarFile jar = new JarFile(ModList.get().getModFileById(MainEntrypoint.MOD_ID).getFile().getFilePath().toFile())
             ) {
@@ -40,11 +46,19 @@ public class NeoforgeEntrypoint {
                 MainEntrypoint.MOD_MANIFEST_RELEASE_STAT = "UNSAFE_VERSION";
             } finally {
                 switch (MainEntrypoint.MOD_MANIFEST_RELEASE_STAT) {
-                    case "STABLE" -> MainEntrypoint.LOG.info("CCB Tweaks is now OFFICIAL STABLE build!");
-                    case "NIGHTLY", "NIGHTLY_BUILD" -> MainEntrypoint.LOG.warn("CCB Tweaks is now OFFICIAL NIGHTLY build!");
-                    case "UNSTABLE" -> MainEntrypoint.LOG.warn("CCB Tweaks is now LOCAL build!");
-                    case null, default ->
-                            MainEntrypoint.LOG.error("You CCB Tweaks is now run as UNOFFICIAL and UNSAFE BUILD!");
+                    case "STABLE":
+                        MainEntrypoint.LOG.info("CCB Tweaks is now OFFICIAL STABLE build!");
+                        break;
+                    case "NIGHTLY":
+                    case "NIGHTLY_BUILD":
+                        MainEntrypoint.LOG.warn("CCB Tweaks is now OFFICIAL NIGHTLY build!");
+                        break;
+                    case "UNSTABLE":
+                        MainEntrypoint.LOG.warn("CCB Tweaks is now LOCAL build!");
+                        break;
+                    default:
+                        MainEntrypoint.LOG.error("You CCB Tweaks is now run as UNOFFICIAL and UNSAFE BUILD!");
+                        break;
                 }
             }
         } else {
@@ -52,6 +66,5 @@ public class NeoforgeEntrypoint {
             MainEntrypoint.LOG.warn("Now Stat: " + MainEntrypoint.MOD_MANIFEST_RELEASE_STAT);
         }
     }
-
 }
 //?}

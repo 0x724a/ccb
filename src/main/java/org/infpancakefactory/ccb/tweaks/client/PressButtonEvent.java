@@ -30,7 +30,12 @@ import org.lwjgl.glfw.GLFW;
 //@Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PressButtonEvent {
     //? neoforge || legacyforge {
-    public static final Lazy<KeyMapping> KEYMAPPING_RELEASE_MOUSE = Lazy.of(() -> new KeyMapping("ccb.tweaks.releasemouse", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, KeyMapping.CATEGORY_INTERFACE));
+    public static final Lazy<KeyMapping> KEYMAPPING_RELEASE_MOUSE = Lazy.of(() -> new KeyMapping("ccb.tweaks.releasemouse", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT,
+            //? < 1.21.11
+            KeyMapping.CATEGORY_INTERFACE
+            //? >= 1.21.11
+            //KeyMapping.Category.GAMEPLAY
+    ));
     //? } else fabric
     //public static final KeyMapping KEYMAPPING_RELEASE_MOUSE = new KeyMapping("ccb.tweaks.releasemouse", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, KeyMapping.CATEGORY_INTERFACE);
     //? if neoforge || legacyforge {

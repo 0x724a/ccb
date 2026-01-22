@@ -4,6 +4,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.SavedData;
+//? < 1.21.11 {
 import org.infpancakefactory.ccb.tweaks.feature.claim.ClaimData;
 
 import java.util.Stack;
@@ -35,3 +36,4 @@ public class ModSavedData extends SavedData {
     }
     *///? }
 }
+//? }

@@ -1,6 +1,6 @@
 package org.infpancakefactory.ccb.tweaks.feature.squareful.helper;
 
-//? !1.21.5 {
+//? !1.21.5 && !26.1 && !1.21.11 {
 import icyllis.arc3d.core.Color;
 import icyllis.modernui.ModernUI;
 import icyllis.modernui.audio.AudioManager;
@@ -54,7 +54,7 @@ public class SquarefulHelperScreenMUI extends Fragment {
 
     @Override
     public View onCreateView(@NotNull LayoutInflater inflater, ViewGroup container, DataSet savedInstanceState) {
-        var view = new/* icyllis.modernui.widget.AbsoluteLayout(requireContext());*/LinearLayout(requireContext());
+        var view = new LinearLayout(requireContext());
         view.setOrientation(LinearLayout.VERTICAL);
         view.setGravity(Gravity.CENTER);
         view.dp(100);

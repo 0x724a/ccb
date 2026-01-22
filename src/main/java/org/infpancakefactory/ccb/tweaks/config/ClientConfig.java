@@ -11,6 +11,7 @@ public class ClientConfig {
     public static final ModConfigSpec.BooleanValue NO_FOG_ENABLED = CONFIG.createConfigBooleanValueWithCCBTranslaton("no_fog",false);
     public static final ModConfigSpec.BooleanValue FULL_BRIGHT_ENABLED = CONFIG.createConfigBooleanValueWithCCBTranslaton("full_bright", false);
     public static final ModConfigSpec.BooleanValue RELEASE_MOUSE_ENABLED = CONFIG.createConfigBooleanValueWithCCBTranslaton("release_mouse_enabled", false);
+    //? < 1.21.11
     public static final ModConfigSpec.BooleanValue UNLOCK_MODEL_ROTATION = CONFIG.createConfigBooleanValueWithCCBTranslaton("unlock_model_rotation", false);
 
     public static final ModConfigSpec.BooleanValue ALLOW_SQUAREFUL_HELPER_USES = CONFIG.createConfigBooleanValueWithCCBTranslaton("allow_squareful_helper_uses", false);

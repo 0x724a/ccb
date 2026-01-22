@@ -18,7 +18,7 @@ package org.infpancakefactory.ccb.tweaks.api.modernui;
  * You should have received a copy of the GNU Lesser General Public
  * License along with Modern UI. If not, see <https://www.gnu.org/licenses/>.
  */
-//? !1.21.5 {
+//? !1.21.5 && !26.1 {
 import icyllis.modernui.annotation.Nullable;
 import icyllis.modernui.core.Context;
 import icyllis.modernui.widget.CompoundButton;

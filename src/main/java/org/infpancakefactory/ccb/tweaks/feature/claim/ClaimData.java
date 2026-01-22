@@ -1,5 +1,5 @@
 package org.infpancakefactory.ccb.tweaks.feature.claim;
-
+//? < 1.21.11 {
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
@@ -103,33 +103,34 @@ public class ClaimData {
             }
         }
     }
-
-    /*public void test() {
-        BlockPos blockpos = this.getBlockPos();
-        int i = 80;
-        BlockPos blockpos1 = new BlockPos(blockpos.getX() - 80, this.level.getMinBuildHeight(), blockpos.getZ() - 80);
-        BlockPos blockpos2 = new BlockPos(blockpos.getX() + 80, this.level.getMaxBuildHeight() - 1, blockpos.getZ() + 80);
-        Stream<BlockPos> stream = this.getRelatedCorners(blockpos1, blockpos2);
-        return calculateEnclosingBoundingBox(blockpos, stream)
-                .filter(
-                        p_155790_ -> {
-                            int j = p_155790_.maxX() - p_155790_.minX();
-                            int k = p_155790_.maxY() - p_155790_.minY();
-                            int l = p_155790_.maxZ() - p_155790_.minZ();
-                            if (j > 1 && k > 1 && l > 1) {
-                                this.structurePos = new BlockPos(
-                                        p_155790_.minX() - blockpos.getX() + 1, p_155790_.minY() - blockpos.getY() + 1, p_155790_.minZ() - blockpos.getZ() + 1
-                                );
-                                this.structureSize = new Vec3i(j - 1, k - 1, l - 1);
-                                this.setChanged();
-                                BlockState blockstate = this.level.getBlockState(blockpos);
-                                this.level.sendBlockUpdated(blockpos, blockstate, blockstate, 3);
-                                return true;
-                            } else {
-                                return false;
-                            }
-                        }
-                )
-                .isPresent();
-    }*/
+//
+//    public void test() {
+//        BlockPos blockpos = this.getBlockPos();
+//        int i = 80;
+//        BlockPos blockpos1 = new BlockPos(blockpos.getX() - 80, this.level.getMinBuildHeight(), blockpos.getZ() - 80);
+//        BlockPos blockpos2 = new BlockPos(blockpos.getX() + 80, this.level.getMaxBuildHeight() - 1, blockpos.getZ() + 80);
+//        Stream<BlockPos> stream = this.getRelatedCorners(blockpos1, blockpos2);
+//        return calculateEnclosingBoundingBox(blockpos, stream)
+//                .filter(
+//                        p_155790_ -> {
+//                            int j = p_155790_.maxX() - p_155790_.minX();
+//                            int k = p_155790_.maxY() - p_155790_.minY();
+//                            int l = p_155790_.maxZ() - p_155790_.minZ();
+//                            if (j > 1 && k > 1 && l > 1) {
+//                                this.structurePos = new BlockPos(
+//                                        p_155790_.minX() - blockpos.getX() + 1, p_155790_.minY() - blockpos.getY() + 1, p_155790_.minZ() - blockpos.getZ() + 1
+//                                );
+//                                this.structureSize = new Vec3i(j - 1, k - 1, l - 1);
+//                                this.setChanged();
+//                                BlockState blockstate = this.level.getBlockState(blockpos);
+//                                this.level.sendBlockUpdated(blockpos, blockstate, blockstate, 3);
+//                                return true;
+//                            } else {
+//                                return false;
+//                            }
+//                        }
+//                )
+//                .isPresent();
+//    }
 }
+//? }

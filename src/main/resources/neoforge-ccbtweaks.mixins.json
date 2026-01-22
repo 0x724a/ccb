@@ -11,5 +11,6 @@
     "MixinChunkBorderRenderer",
     "MixinTripWireHookBlock_StringUnpatched"
   ],
-  "client": []
+  "client": [
+  ]
 }

@@ -19,6 +19,7 @@ stonecutter active "1.21.1+neoforge"
 
 stonecutter parameters {
     constants.match(node.metadata.project.substringAfterLast('+'), "fabric", "neoforge", "legacyforge")
+    constants.match(node.metadata.project.substringAfterLast('$'), "create051")
     filters.include("**/*.fsh", "**/*.vsh")
 }
 

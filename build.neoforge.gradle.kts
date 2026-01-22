@@ -14,6 +14,7 @@ tasks.named<ProcessResources>("processResources") {
     val props = HashMap<String, String>().apply {
         this["version"] = prop("mod.version")
         this["minecraft"] = prop("deps.minecraft")
+        this["modgroup"] = prop("mod.group")
         this["modid"] = prop("mod.id")
         this["modname"] = prop("mod.name")
         this["displayurl"] = prop("display.url")
@@ -26,7 +27,11 @@ tasks.named<ProcessResources>("processResources") {
         this["credits"] = prop("display.credits")
     }
 
-    filesMatching(listOf("fabric.mod.json", "META-INF/neoforge.mods.toml", "META-INF/mods.toml")) {
+    filesMatching(listOf(
+        "fabric.mod.json",
+        "META-INF/neoforge.mods.toml",
+        "META-INF/mods.toml"
+    )) {
         expand(props)
     }
 }
@@ -228,8 +233,10 @@ tasks {
 
 java {
     withSourcesJar()
-    val javaCompat = if (stonecutter.eval(stonecutter.current.version, ">=1.20.5")) {
+    val javaCompat = if (stonecutter.eval(stonecutter.current.version, ">=1.20.5 <26.1")) {
         JavaVersion.VERSION_21
+    } else if (sc.eval(sc.current.version, ">=26.1")) {
+        JavaVersion.VERSION_25
     } else {
         JavaVersion.VERSION_17
     }

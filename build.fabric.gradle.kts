@@ -32,7 +32,11 @@ tasks.named<ProcessResources>("processResources") {
         this["credits"] = prop("display.credits")
     }
 
-    filesMatching(listOf("fabric.mod.json", "META-INF/neoforge.mods.toml", "META-INF/mods.toml")) {
+    filesMatching(listOf(
+        "fabric.mod.json",
+        "META-INF/neoforge.mods.toml",
+        "META-INF/mods.toml"
+    )) {
         expand(props)
     }
 }
@@ -190,8 +194,10 @@ tasks {
 
 java {
     withSourcesJar()
-    val javaCompat = if (stonecutter.eval(stonecutter.current.version, ">=1.20.5")) {
+    val javaCompat = if (stonecutter.eval(stonecutter.current.version, ">=1.20.5 <26.1")) {
         JavaVersion.VERSION_21
+    } else if (sc.eval(sc.current.version, ">=26.1")) {
+        JavaVersion.VERSION_25
     } else {
         JavaVersion.VERSION_17
     }

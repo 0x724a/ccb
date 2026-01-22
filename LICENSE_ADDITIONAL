@@ -16,7 +16,7 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 
 a）当你作为游戏玩家，加载本程序于 Minecraft 并游玩时，本许可证自动地授予你一切为正常加载本程序于Minecraft并游玩所必要的、不在AGPL-3.0许可证内容中、或是AGPL-3.0许可证所不允许的权利。如果AGPL-3.0许可证内容与Minecraft EULA或其他Mojang/微软条款产生冲突，以后者为准。
 
-b）当你作为Minecraft模组开发者，在编写其他Minecraft模组并将本程序作为你的前置（依赖）时，调用，而不是继承、复制或修改，org.infpancakefactory.ccb.tweaks 包中的所有内容，则调用这部分内容不受GPL-3.0许可证中有关“传染性”的限制，但你仍然需要醒目地注明使用本程序作为前置（依赖）。
+b）当你作为Minecraft模组开发者，在编写其他Minecraft模组并将本程序作为你的前置（依赖）时，调用，而不是继承、复制或修改，org.infpancakefactory.ccb.tweaks 包中的所有内容，则调用这部分内容不受AGPL-3.0许可证中有关“传染性”的限制，但你仍然需要醒目地注明使用本程序作为前置（依赖）。
 
 Additional Permissions:
 

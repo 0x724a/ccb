@@ -30,7 +30,7 @@
     ]
   },
   "mixins": [
-    "base-ccbtweaks.mixins.json"
+    "base-${modid}.mixins.json"
   ],
   "depends": {
     "fabric-api": "*",
