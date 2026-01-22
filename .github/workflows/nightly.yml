@@ -173,3 +173,15 @@ jobs:
           compression-level: 9
           overwrite: false
           include-hidden-files: false
+      - run: ./gradlew :stonecutterSwitchTo26.1+neoforge
+      - run: ./gradlew :26.1+neoforge:jar
+      - run: ./gradlew :26.1+neoforge:publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpha-0.0.0+26.1+neoforge
+          path: versions/26.1+neoforge/build/libs/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 9
+          overwrite: false
+          include-hidden-files: false
