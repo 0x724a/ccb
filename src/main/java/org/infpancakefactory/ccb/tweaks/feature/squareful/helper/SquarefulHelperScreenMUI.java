@@ -1,6 +1,6 @@
 package org.infpancakefactory.ccb.tweaks.feature.squareful.helper;
 
-//? !1.21.5 && !26.1 && !1.21.11 {
+//? !(1.21.5 || 26.1 || 1.21.11) {
 import icyllis.arc3d.core.Color;
 import icyllis.modernui.ModernUI;
 import icyllis.modernui.audio.AudioManager;

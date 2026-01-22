@@ -24,7 +24,7 @@ import java.util.Optional;// IN IRIS 0.7, FIX CHUNK BORDER BUG
 
 @Mixin(ChunkBorderRenderer.class)
 public class MixinChunkBorderRenderer {
-    //? if neoforge && !26.1 && !1.21.11 {
+    //? if neoforge && !(26.1 || 1.21.11) {
     private VertexConsumer fakeConsumer = new VertexConsumer() {
         @Override
         public VertexConsumer addVertex(float x, float y, float z) {
