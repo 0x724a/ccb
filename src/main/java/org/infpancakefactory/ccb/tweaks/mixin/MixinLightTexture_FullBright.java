@@ -39,5 +39,5 @@ public class MixinLightTexture_FullBright {
         }
         return original.call(delta, start, end);
     }
-}*/
-//? }
+}
+*///? }
