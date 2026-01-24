@@ -5,18 +5,18 @@ package org.infpancakefactory.ccb.tweaks.platform.fabric;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.client.Minecraft;
-import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
+import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.infpancakefactory.ccb.tweaks.client.PressButtonEvent;
 import org.infpancakefactory.ccb.tweaks.config.ConfigScreen;
 import org.infpancakefactory.ccb.tweaks.feature.squareful.helper.SquarefulHelperScreenOpen;
 
-import static org.infpancakefactory.ccb.tweaks.MainEntrypoint.MOD_ID;
+import static org.infpancakefactory.ccb.tweaks.CommonEntrypoint.MOD_ID;
 
 public class FabricClientEntrypoint implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        MainEntrypoint.LOG.info("Initializing {} Client", MOD_ID);
-        MainEntrypoint.clientInit();
+        CommonEntrypoint.LOG.info("Initializing {} Client", MOD_ID);
+        CommonEntrypoint.clientInit();
         PressButtonEvent.releaseMouseEventRegistry();
         SquarefulHelperScreenOpen.actionRegistry();
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {

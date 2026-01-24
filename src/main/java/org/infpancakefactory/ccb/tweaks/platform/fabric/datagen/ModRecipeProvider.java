@@ -11,7 +11,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.world.item.Items;
-import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
+import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -39,7 +39,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public String getName() {
-        return MainEntrypoint.MOD_ID + "_recipe_provider";
+        return CommonEntrypoint.MOD_ID + "_recipe_provider";
     }
 
 }

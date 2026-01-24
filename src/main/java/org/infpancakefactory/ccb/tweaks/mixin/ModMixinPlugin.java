@@ -2,7 +2,7 @@ package org.infpancakefactory.ccb.tweaks.mixin;
 
 import me.fallenbreath.conditionalmixin.api.checker.RestrictionChecker;
 import me.fallenbreath.conditionalmixin.api.checker.RestrictionCheckers;
-import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
+import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 
 import java.util.List;
 import java.util.Set;
@@ -12,7 +12,7 @@ public class ModMixinPlugin extends me.fallenbreath.conditionalmixin.api.mixin.R
 
     @Override
     protected void onRestrictionCheckFailed(String mixinClassName, String reason) {
-        MainEntrypoint.LOG.debug("[CCB Tweaks] Disabled mixin {} due to {}", mixinClassName, reason);
+        CommonEntrypoint.LOG.debug("[CCB Tweaks] Disabled mixin {} due to {}", mixinClassName, reason);
     }
 
     @Override

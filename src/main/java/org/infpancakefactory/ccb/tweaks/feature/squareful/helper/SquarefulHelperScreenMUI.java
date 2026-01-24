@@ -125,7 +125,7 @@ public class SquarefulHelperScreenMUI extends Fragment {
                         ((Button) v).setText("startProgress: done");
                     } else {
                         ((Button) v).setText("startProgress: packNotFound");
-//                    MainEntrypoint.LOG.error("" + Fs.isFileExists(
+//                    CommonEntrypoint.LOG.error("" + Fs.isFileExists(
 //                            "/squareful/main_pack.zip"
 //                    ) + Fs.isFileExists(
 //                            "/squareful/flowerArmor.zip"

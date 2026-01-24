@@ -110,7 +110,7 @@ public class SquarefulHelperScreen extends Screen {
                         button.setMessage(Component.literal("startProgress: done"));
                     } else {
                         button.setMessage(Component.literal("startProgress: packNotFound"));
-//                        MainEntrypoint.LOG.error("" + Fs.isFileExists(
+//                        CommonEntrypoint.LOG.error("" + Fs.isFileExists(
 //                                "/squareful/main_pack.zip"
 //                        ) + Fs.isFileExists(
 //                                "/squareful/flowerArmor.zip"

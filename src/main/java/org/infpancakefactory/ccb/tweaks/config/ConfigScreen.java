@@ -17,7 +17,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /*import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.loading.FMLPaths;
 *///? }
-import org.infpancakefactory.ccb.tweaks.MainEntrypoint;
+import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.infpancakefactory.ccb.tweaks.feature.squareful.SquarefulSetup;
 
 import java.util.ArrayList;
@@ -70,7 +70,7 @@ public class ConfigScreen extends Screen {
         //? (neoforge || legacyforge) {
         var openConfig = Button.builder(Component.literal("openConfigFile"), button -> {
                     Util.getPlatform().openFile(
-                            FMLPaths.CONFIGDIR.get().resolve(MainEntrypoint.MOD_ID + "-client.toml").toFile());
+                            FMLPaths.CONFIGDIR.get().resolve(CommonEntrypoint.MOD_ID + "-client.toml").toFile());
                 })
                 .bounds(width - width / 3 - 20, height - 40, width / 3, 20)
                 .build();
