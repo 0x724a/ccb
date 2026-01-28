@@ -19,6 +19,7 @@ import net.minecraft.client.gui.screens.Screen;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.api.general.filesystem.Fs;
 import org.infpancakefactory.ccb.tweaks.feature.squareful.SquarefulSetup;
+import org.infpancakefactory.ccb.tweaks.gui.modernui.CCBTweaksToggleButton;
 import org.jetbrains.annotations.NotNull;
 
 public class SquarefulHelperScreenMUI extends Fragment {
