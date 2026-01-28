@@ -185,3 +185,39 @@ jobs:
           compression-level: 9
           overwrite: false
           include-hidden-files: false
+      - run: ./gradlew :stonecutterSwitchTo1.18.2+fabric
+      - run: ./gradlew :1.18.2+fabric:remapJar
+      - run: ./gradlew :1.18.2+fabric:publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpha-0.0.0+1.18.2+fabric
+          path: versions/1.18.2+fabric/build/libs/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 9
+          overwrite: false
+          include-hidden-files: false
+      - run: ./gradlew :stonecutterSwitchTo1.20.1+fabric
+      - run: ./gradlew :1.20.1+fabric:remapJar
+      - run: ./gradlew :1.20.1+fabric:publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpha-0.0.0+1.20.1+fabric
+          path: versions/1.20.1+fabric/build/libs/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 9
+          overwrite: false
+          include-hidden-files: false
+      - run: ./gradlew :stonecutterSwitchTo1.21.11+fabric
+      - run: ./gradlew :1.21.11+fabric:remapJar
+      - run: ./gradlew :1.21.11+fabric:publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alpha-0.0.0+1.21.11+fabric
+          path: versions/1.21.11+fabric/build/libs/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 9
+          overwrite: false
+          include-hidden-files: false
