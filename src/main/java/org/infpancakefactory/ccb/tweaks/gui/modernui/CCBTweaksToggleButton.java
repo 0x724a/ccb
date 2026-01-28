@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.api.modernui;
+package org.infpancakefactory.ccb.tweaks.gui.modernui;
 
 // This file is copy and modified from ModernUI, Please Read License!!!!!!!
 /*
@@ -18,7 +18,7 @@ package org.infpancakefactory.ccb.tweaks.api.modernui;
  * You should have received a copy of the GNU Lesser General Public
  * License along with Modern UI. If not, see <https://www.gnu.org/licenses/>.
  */
-//? !(1.21.5 || 1.21.11 || 26.1) {
+//? !(1.21.5 || 1.21.11 || 26.1 || 1.18.2) {
 import icyllis.modernui.annotation.Nullable;
 import icyllis.modernui.core.Context;
 import icyllis.modernui.widget.CompoundButton;

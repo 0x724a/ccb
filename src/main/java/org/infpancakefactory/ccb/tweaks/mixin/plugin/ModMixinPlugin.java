@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.mixin;
+package org.infpancakefactory.ccb.tweaks.mixin.plugin;
 
 import me.fallenbreath.conditionalmixin.api.checker.RestrictionChecker;
 import me.fallenbreath.conditionalmixin.api.checker.RestrictionCheckers;

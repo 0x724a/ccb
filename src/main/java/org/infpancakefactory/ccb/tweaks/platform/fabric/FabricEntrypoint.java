@@ -2,14 +2,26 @@ package org.infpancakefactory.ccb.tweaks.platform.fabric;
 
 //? fabric {
 /*import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents; // sample_content
-import net.minecraft.server.level.ServerPlayer; // sample_content
+//? fabric && <1.19.3 {
+/^import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.api.ModLoadingContext;^/
+//? }
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
+import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
+import org.infpancakefactory.ccb.tweaks.config.Config;
+import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
+
+import static org.infpancakefactory.ccb.tweaks.CommonEntrypoint.MOD_ID;
 
 public class FabricEntrypoint implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        //? fabric && <1.19.3 {
+        /^ModLoadingContext.registerConfig(MOD_ID, ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, MOD_ID + "-client.toml");
+        ModLoadingContext.registerConfig(MOD_ID, ModConfig.Type.CLIENT, SquarefulHelperConfig.CONFIG.CONFIG, MOD_ID + "_squarefulhelper-client.toml");
+        ModLoadingContext.registerConfig(MOD_ID, ModConfig.Type.COMMON, Config.CONFIG.CONFIG, MOD_ID + "-common.toml");
+        ^///? }
         CommonEntrypoint.init();
     }
 

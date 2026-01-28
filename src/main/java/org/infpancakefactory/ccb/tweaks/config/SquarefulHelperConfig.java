@@ -1,13 +1,14 @@
 package org.infpancakefactory.ccb.tweaks.config;
 
-//? legacyforge
-//import net.minecraftforge.common.ForgeConfigSpec;
-//? !legacyforge
+
+//? neoforge || (>= 1.20.2 && fabric) {
 import net.neoforged.neoforge.common.ModConfigSpec;
+//? } else
+//import net.minecraftforge.common.ForgeConfigSpec;
 
 public class SquarefulHelperConfig {
     public static AutoSettingConfig CONFIG = new AutoSettingConfig();
-    //? legacyforge {
+    //? legacyforge || (<1.20.2 && fabric) {
     /*public static final ForgeConfigSpec.BooleanValue N0_MODEL_3D_LESS = CONFIG.createConfigBooleanValueWithCCBTranslaton("squarefulhelper/model_3d_less", true);
     public static final ForgeConfigSpec.BooleanValue N1_GLASS_NO_HORIZONTAL_LINE = CONFIG.createConfigBooleanValueWithCCBTranslaton("squarefulhelper/glass_no_horizontal_line", true);
     public static final ForgeConfigSpec.BooleanValue N2_FLOWER_ARMOR = CONFIG.createConfigBooleanValueWithCCBTranslaton("squarefulhelper/flower_armor", true);

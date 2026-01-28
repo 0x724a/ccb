@@ -1,16 +1,33 @@
 package org.infpancakefactory.ccb.tweaks;
 
-//? fabric {
-
-/*//? <1.21.5
-import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
-//? >=1.21.5
-//import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import net.neoforged.fml.config.ModConfig;
-import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
+//? fabric || legacyforge {
+/*import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
+//? >= 1.20.2 && <1.21.5
+//import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
+//? >=1.21.5
+import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 *///? }
+
+//? fabric && >=1.20.2 {
+
+/*import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+*///? }
+
+//? fabric && >= 1.19.3 && <1.20.2
+//import fuzs.forgeconfigapiport.api.config.v2.ForgeConfigRegistry;
+//? legacyforge || (fabric && <1.20.2) {
+/*import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.fml.config.ModConfig;
+*///? } else if fabric && >= 1.20.2 {
+/*import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.fml.config.ModConfig;*/
+//? }
+//? fabric && <1.19.3
+//import net.minecraftforge.api.ModLoadingContext;
 import org.infpancakefactory.ccb.tweaks.api.Platform;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,17 +42,31 @@ public class CommonEntrypoint {
     public static void init() {
         LOG.info("Initializing {} on {} Platform", MOD_ID, Platform.INSTANCE.loader());
     }
-    public static void clientInit() {
-        //? fabric && <1.21.5 {
-        /*NeoForgeConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, MOD_ID + "-client.toml");
-        NeoForgeConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.CLIENT, SquarefulHelperConfig.CONFIG.CONFIG, MOD_ID + "_squarefulhelper-client.toml");
-        NeoForgeConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, Config.CONFIG.CONFIG, MOD_ID + "-common.toml");
-        *///? } else fabric && >=1.21.5 {
-        /*ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, MOD_ID + "-client.toml");
-        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.CLIENT, SquarefulHelperConfig.CONFIG.CONFIG, MOD_ID + "_squarefulhelper-client.toml");
-        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, Config.CONFIG.CONFIG, MOD_ID + "-common.toml");
-        *///? }
+    //? fabric {
+    /*public static void clientInit() {
+        registryCommon(MOD_ID, ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, MOD_ID + "-client.toml");
+        registryCommon(MOD_ID, ModConfig.Type.CLIENT, SquarefulHelperConfig.CONFIG.CONFIG, MOD_ID + "_squarefulhelper-client.toml");
+        registryCommon(MOD_ID, ModConfig.Type.COMMON, Config.CONFIG.CONFIG, MOD_ID + "-common.toml");
     }
+    public static void registryCommon(
+            String modId,
+            ModConfig.Type type,
+            //? legacyforge || (<1.20.2 && fabric)
+            //ForgeConfigSpec spec,
+            //? neoforge || (>= 1.20.2 && fabric)
+            ModConfigSpec spec,
+            String fileName
+    ) {
+        //? fabric && >=1.20.2 && <1.21.5
+        //NeoForgeConfigRegistry
+        //? fabric && >=1.21.5
+        //ConfigRegistry
+        //? fabric && >=1.19.3 && <1.20.2
+        //ForgeConfigRegistry
+        //? fabric && >=1.19.3
+                //.INSTANCE.register(modId, type, spec, fileName);
+    }*///? }
+
     /// < 1.21.11
         //if (FMLEnvironment.production) {
         /// >= 1.21.11

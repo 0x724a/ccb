@@ -73,10 +73,8 @@ println("Is Release Stat: " + providers.environmentVariable("RELEASE_STAT").getO
 println("Is Stable: $isStable")
 
 loom {
-    if (sc.eval(stonecutter.current.version, ">=1.21")){
-        accessWidenerPath =
-            rootProject.file("src/main/resources/${property("deps.minecraft")}-${property("mod.id")}.accesswidener")
-    }
+    accessWidenerPath =
+        rootProject.file("src/main/resources/${property("deps.minecraft")}-${property("mod.id")}.accesswidener")
     runs {
         
     }
@@ -133,12 +131,17 @@ dependencies {
     modImplementation ("me.fallenbreath:conditional-mixin-fabric:0.6.4")
     include ("me.fallenbreath:conditional-mixin-fabric:0.6.4")
 
-    if (hasProperty("deps.forgeconfigapiport")){
-        if (sc.eval(sc.current.version, "1.18.2")) {
-            modApi("net.minecraftforge:forgeconfigapiport-fabric:${property("deps.forgeconfigapiport")}")
+    if (hasProperty("deps.forgeconfigapiport")) {
+        if (sc.eval(sc.current.version, ">=1.16 < 1.19.3")) {
+            modImplementation("net.minecraftforge:forgeconfigapiport-fabric:${property("deps.forgeconfigapiport")}")
+            implementation("com.electronwill.night-config:core:3.6.3")?.let { include(it) }
+            implementation("com.electronwill.night-config:toml:3.6.3")?.let { include(it) }
         } else {
             modApi("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${property("deps.forgeconfigapiport")}")
-            modApi("fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:${property("deps.forgeconfigapiport")}")
+            if (sc.eval (sc.current.version, ">=1.20.2"))
+                modApi("fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:${property("deps.forgeconfigapiport")}")
+            if (sc.eval (sc.current.version, ">=1.19.3 <1.20.2"))
+                modApi("fuzs.forgeconfigapiport:forgeconfigapiport-common:${property("deps.forgeconfigapiport")}")
         }
 
     }

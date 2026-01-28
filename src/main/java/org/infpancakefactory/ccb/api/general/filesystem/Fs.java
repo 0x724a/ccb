@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.api;
+package org.infpancakefactory.ccb.api.general.filesystem;
 
 import java.io.*;
 import java.nio.file.Files;

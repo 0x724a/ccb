@@ -113,6 +113,15 @@ neoForge {
     sourceSets["main"].resources.srcDir("src/main/generated")
 }
 
+stonecutter {
+//    dependencies["neoforge"] = property("deps.neoforge") as String
+
+//    swaps["resource_location"] = when {
+//        eval(current.version, "<1.21") -> "new ResourceLocation($1,$2);"
+//        else -> "ResourceLocation.fromNamespaceAndPath($1,$2);"
+//    }
+}
+
 repositories {
     mavenCentral()
     mavenLocal()

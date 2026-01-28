@@ -10,9 +10,12 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
+//? <1.21.9
 @Mixin(BlockElement.Deserializer.class)
+//? >= 1.21.9
+//@Mixin(EmptyMixinTarget.class)
 public class MixinBlockElement_AnyRotation {
-    //? < 1.21.11 {
+    //? < 1.21.9 {
     @WrapMethod(method = "getAngle")
     public float getAngle(JsonObject json, Operation<Float> original) {
         if (ClientConfig.UNLOCK_MODEL_ROTATION.get()) {

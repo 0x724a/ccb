@@ -1,15 +1,15 @@
 package org.infpancakefactory.ccb.tweaks.config;
 
-//? neoforge || fabric
+//? neoforge || (>= 1.20.2 && fabric) {
 import net.neoforged.neoforge.common.ModConfigSpec;
-//? legacyforge
+//? } else
 //import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class AutoSettingConfig {
-    //? if neoforge || fabric {
+    //? neoforge || (>= 1.20.2 && fabric) {
     public List<ModConfigSpec.ConfigValue<?>> configNameDefaultList = new CopyOnWriteArrayList<>();
     public List<ModConfigSpec.BooleanValue> booleanConfigList = new CopyOnWriteArrayList<>();
 
@@ -44,7 +44,7 @@ public class AutoSettingConfig {
         CONFIG = BUILDER.build();
         return true;
     }
-    //? } else if legacyforge {
+    //? } else {
     /*public List<ForgeConfigSpec.ConfigValue<?>> configList = new CopyOnWriteArrayList<>();
     public List<ForgeConfigSpec.BooleanValue> booleanConfigList = new CopyOnWriteArrayList<>();
 

@@ -1,6 +1,6 @@
-package org.infpancakefactory.ccb.tweaks.feature.squareful.helper;
+package org.infpancakefactory.ccb.tweaks.gui.feature.squarefulhelper;
 
-//? !(1.21.5 || 26.1 || 1.21.11) {
+//? !(1.21.5 || 26.1 || 1.21.11 || 1.18.2) {
 import icyllis.arc3d.core.Color;
 import icyllis.modernui.ModernUI;
 import icyllis.modernui.audio.AudioManager;
@@ -16,9 +16,8 @@ import icyllis.modernui.view.*;
 import icyllis.modernui.widget.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import org.infpancakefactory.ccb.tweaks.api.modernui.CCBTweaksToggleButton;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
-import org.infpancakefactory.ccb.tweaks.api.Fs;
+import org.infpancakefactory.ccb.api.general.filesystem.Fs;
 import org.infpancakefactory.ccb.tweaks.feature.squareful.SquarefulSetup;
 import org.jetbrains.annotations.NotNull;
 

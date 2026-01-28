@@ -1,3 +1,5 @@
+import org.gradle.internal.declarativedsl.project.projectEvaluationSchema
+
 pluginManagement {
     repositories {
         mavenLocal()
@@ -23,27 +25,26 @@ plugins {
 stonecutter {
     create(rootProject) {
         fun match(version: String, vararg loaders: String) = loaders.forEach {
-                version(
-                    "$version+$it"
-                    , version
-                ).buildscript = "build.$it.gradle.kts"
-            }
-        fun matchExtra(ver: String, arg: String, vararg loaders: String) = loaders.forEach {
             version(
-                "${ver}$${arg}+$it",
-                ver
+                "$version+$it",
+                version
+            ).buildscript = "build.$it.gradle.kts"
+        }
+        fun matchExtra(version: String, arg: String, vararg loaders: String) = loaders.forEach {
+            version(
+                "${version}$${arg}+$it",
+                version
             ).buildscript = "build.$it.gradle.kts"
         }
 
-        //match("1.18.2", "fabric")
-        match("1.20.1", "legacyforge")
+        match("1.18.2", "fabric")
+        match("1.20.1", "legacyforge", "fabric")
         match("1.21.1", "fabric", "neoforge")
         match("1.21.3", "neoforge")
         match("1.21.4", "fabric", "neoforge")
         match("1.21.5", "fabric", "neoforge")
-        match("1.21.11", "neoforge")
+        match("1.21.11", "neoforge", "fabric")
         match("26.1",  "neoforge")
-
 
         vcsVersion = "1.21.1+neoforge"
     }

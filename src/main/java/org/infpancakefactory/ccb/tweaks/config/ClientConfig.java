@@ -1,13 +1,13 @@
 package org.infpancakefactory.ccb.tweaks.config;
-//? neoforge || fabric
+//? neoforge || (>= 1.20.2 && fabric) {
 import net.neoforged.neoforge.common.ModConfigSpec;
-//? legacyforge
+//? } else
 //import net.minecraftforge.common.ForgeConfigSpec;
 import org.infpancakefactory.ccb.tweaks.api.Platform;
 
 public class ClientConfig {
     public static final AutoSettingConfig CONFIG = new AutoSettingConfig();
-    //? if neoforge || fabric {
+    //? neoforge || (>= 1.20.2 && fabric) {
     public static final ModConfigSpec.BooleanValue NO_FOG_ENABLED;
     public static final ModConfigSpec.BooleanValue FULL_BRIGHT_ENABLED;
     public static final ModConfigSpec.BooleanValue RELEASE_MOUSE_ENABLED;
@@ -15,7 +15,7 @@ public class ClientConfig {
     public static final ModConfigSpec.BooleanValue UNLOCK_MODEL_ROTATION;
     public static final ModConfigSpec.BooleanValue ALLOW_SQUAREFUL_HELPER_USES;
     public static final ModConfigSpec.ConfigValue<String> CLIENT_BRAND;
-    //? } else legacyforge {
+    //? } else {
 
     /*public static final ForgeConfigSpec.BooleanValue NO_FOG_ENABLED;
     public static final ForgeConfigSpec.BooleanValue FULL_BRIGHT_ENABLED;

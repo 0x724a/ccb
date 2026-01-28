@@ -13,7 +13,7 @@ import net.minecraftforge.fml.loading.FMLLoader;
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
-import org.infpancakefactory.ccb.tweaks.config.ConfigScreen;
+import org.infpancakefactory.ccb.tweaks.gui.config.ConfigScreen;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 
 @Mod(CommonEntrypoint.MOD_ID)

@@ -1,13 +1,15 @@
 package org.infpancakefactory.ccb.tweaks.platform.fabric;
-
-//? fabric {
+//? >=1.20 && fabric {
 /*import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;*///? }
+//? if fabric {
+/*import net.minecraft.client.Minecraft;
+
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.infpancakefactory.ccb.tweaks.client.PressButtonEvent;
-import org.infpancakefactory.ccb.tweaks.config.ConfigScreen;
+import org.infpancakefactory.ccb.tweaks.gui.config.ConfigScreen;
 import org.infpancakefactory.ccb.tweaks.feature.squareful.helper.SquarefulHelperScreenOpen;
 
 import static org.infpancakefactory.ccb.tweaks.CommonEntrypoint.MOD_ID;
@@ -19,21 +21,25 @@ public class FabricClientEntrypoint implements ClientModInitializer {
         CommonEntrypoint.clientInit();
         PressButtonEvent.releaseMouseEventRegistry();
         SquarefulHelperScreenOpen.actionRegistry();
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
+        *///? }
+        //? fabric && >= 1.20 {
+        /*ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
                 dispatcher.register(ClientCommandManager.literal("ccbtweaksclient")
                     .executes((context) -> {
-                        /^context.getSource().sendFeedback(Component.literal("此命令是客户端执行的！"));^/
+                        context.getSource().sendFeedback(Component.literal("此命令是客户端执行的！"));
                         Minecraft client = context.getSource().getClient();
                         //? <1.21.2
-                        client.tell(() -> {
+                        //client.tell(() -> {
                         //? >=1.21.2
-                        //client.schedule(() -> {
+                        client.schedule(() -> {
                             client.setScreen(new ConfigScreen(context.getSource().getClient().screen));
                         });
                         return 1;
                     })
                 );
         });
-    }
+        *///? }
+        //? fabric {
+    /*}
 }
-*///?}
+*///? }

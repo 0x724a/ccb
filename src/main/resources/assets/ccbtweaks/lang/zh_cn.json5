@@ -1,10 +1,10 @@
 {
   "ccbtweaks.configuration.title": "CCB Tweaks 模组配置",
-  "ccbtweaks.configuration.section.ccbtweaks.common.toml": "Config 出闭",
-  "ccbtweaks.configuration.section.ccbtweaks.common.toml.title": "Config 出闭",
+  "ccbtweaks.configuration.section.ccbtweaks.common.toml": "Config 重饼",
+  "ccbtweaks.configuration.section.ccbtweaks.common.toml.title": "Config 重饼",
   "ccbtweaks.configuration.section.ccbtweaks.client.toml": "Client Config 饼",
   "ccbtweaks.configuration.section.ccbtweaks.client.toml.title": "Client Config 饼",
-  "tweaks.ccb.org.infpancakefactory.settings.full_bright": "重重宝（全亮度）",
+  "tweaks.ccb.org.infpancakefactory.settings.full_bright": "Change Clear 棒（全亮度）",
   "tweaks.ccb.org.infpancakefactory.settings.full_bright.tooltip": "伽马值覆盖",
   "tweaks.ccb.org.infpancakefactory.settings.vanilla_zombie_max_health": "除出百（僵尸最大生命值恢复）",
   "tweaks.ccb.org.infpancakefactory.settings.vanilla_zombie_max_health.tooltip": "回退 NeoForge 21.1.203 更改\n僵尸最大生命值恢复为始终20",
@@ -17,5 +17,8 @@
   "tweaks.ccb.org.infpancakefactory.settings.client_brand": "Change Client Brand",
   "tweaks.ccb.org.infpancakefactory.settings.server_brand": "Change Change Brand",
   "tweaks.ccb.org.infpancakefactory.settings.client_brand.tooltip": "Brand Change",
-  "tweaks.ccb.org.infpancakefactory.settings.server_brand.tooltip": "Brand Change"
+  "tweaks.ccb.org.infpancakefactory.settings.server_brand.tooltip": "Brand Change",
+  "key.category.ccbtweaks.releasemouse": "常窗 Break 释放鼠标",
+  "key.category.ccbtweaks.screen/squarefulhelper": "方纹助手配置选项",
+  "key.press.ccbtweaks.squarefulhelper.open": "进入方纹助手"
 }

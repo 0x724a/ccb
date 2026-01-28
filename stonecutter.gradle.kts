@@ -4,7 +4,7 @@ plugins {
     id("dev.kikugie.fletching-table.fabric") version "+" apply false //
     id("dev.kikugie.fletching-table.neoforge") version "+" apply false //
     id("co.uzzu.dotenv.gradle") version "+" //
-    id("fabric-loom") version "1.14-SNAPSHOT" apply false //
+    id("fabric-loom") version "1.15-SNAPSHOT" apply false //
     id("net.neoforged.moddev") version "+" apply false //
     id("net.neoforged.moddev.legacyforge") version "+" apply false //
     id ("dev.kikugie.postprocess.jsonlang") version "2.1-beta.4" apply false //

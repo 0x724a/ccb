@@ -22,7 +22,13 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 *///? }
+//? >=1.21.11
+//import net.minecraft.resources.Identifier;
+import org.infpancakefactory.ccb.api.general.resource.resourcelocation.CCBAPIResourceLocation;
+import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
+import org.infpancakefactory.ccb.tweaks.constant.languagekey.ModLanguageKey;
+import org.infpancakefactory.ccb.tweaks.constant.resourcelocation.ModResourceLocation;
 import org.lwjgl.glfw.GLFW;
 //? neoforge
 @EventBusSubscriber(value = Dist.CLIENT)
@@ -30,17 +36,26 @@ import org.lwjgl.glfw.GLFW;
 //@Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PressButtonEvent {
     //? neoforge || legacyforge {
-    public static final Lazy<KeyMapping> KEYMAPPING_RELEASE_MOUSE = Lazy.of(() -> new KeyMapping("ccb.tweaks.releasemouse", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT,
+    public static final Lazy<KeyMapping> KEYMAPPING_RELEASE_MOUSE = Lazy.of(() ->
+            new KeyMapping(ModLanguageKey.RELEASE_MOUSE, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT,
             //? < 1.21.11
             KeyMapping.CATEGORY_INTERFACE
             //? >= 1.21.11
-            //KeyMapping.Category.GAMEPLAY
+            //new KeyMapping.Category((Identifier) ModResourceLocation.RELEASE_MOUSE)
     ));
-    //? } else fabric
-    //public static final KeyMapping KEYMAPPING_RELEASE_MOUSE = new KeyMapping("ccb.tweaks.releasemouse", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, KeyMapping.CATEGORY_INTERFACE);
+    //? } else fabric {
+    /*public static final KeyMapping KEYMAPPING_RELEASE_MOUSE = new KeyMapping(ModLanguageKey.RELEASE_MOUSE, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT,
+            //? < 1.21.11
+            //KeyMapping.CATEGORY_INTERFACE
+            //? >= 1.21.11
+            new KeyMapping.Category(CCBAPIResourceLocation.fromNamespaceAndPath(CommonEntrypoint.MOD_ID, "releasemouse"))
+    );*/
+    //? }
     //? if neoforge || legacyforge {
     @SubscribeEvent // on the mod event bus only on the physical client
     public static void registerBindings(RegisterKeyMappingsEvent event) {
+        //? >=1.21.11
+        //KeyMapping.Category.register((Identifier) ModResourceLocation.RELEASE_MOUSE);
         event.register(KEYMAPPING_RELEASE_MOUSE.get());
     }
     //? }
@@ -57,7 +72,10 @@ public class PressButtonEvent {
     }
     //? } else fabric {
     /*public static void releaseMouseEventRegistry() {
-        KeyBindingRegistryImpl.addCategory("ccb.tweaks.releasemouse");
+        //? <1.21.11
+        //KeyBindingRegistryImpl.addCategory("ccb.tweaks.releasemouse");
+        //? >= 1.21.11
+        KeyMapping.Category.register((Identifier) ModResourceLocation.RELEASE_MOUSE);
         KeyBindingRegistryImpl.registerKeyBinding(KEYMAPPING_RELEASE_MOUSE);
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             releaseMouseLogic();

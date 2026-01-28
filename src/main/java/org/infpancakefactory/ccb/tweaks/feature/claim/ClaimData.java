@@ -1,5 +1,6 @@
+/*
 package org.infpancakefactory.ccb.tweaks.feature.claim;
-//? < 1.21.11 {
+\
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
@@ -72,15 +73,15 @@ public class ClaimData {
             return CODEC.encode(
                     this,
                     //? >= 1.20.5
-                    levelRegistryAccess.createSerializationContext(NbtOps.INSTANCE),
+                    //levelRegistryAccess.createSerializationContext(NbtOps.INSTANCE),
                     //? <1.20.5
-                    //NbtOps.INSTANCE,
+                    NbtOps.INSTANCE,
                     new CompoundTag()
             ).getOrThrow(
                     //? < 1.20.5 {
-                    /*true,
+                    true,
                     x -> {}
-                    *///? }
+                    //? }
             );
         } catch (Exception ignore) {
             return null;
@@ -133,4 +134,4 @@ public class ClaimData {
 //                .isPresent();
 //    }
 }
-//? }
+*/

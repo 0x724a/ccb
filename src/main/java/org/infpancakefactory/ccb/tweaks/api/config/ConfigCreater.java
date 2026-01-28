@@ -1,8 +1,8 @@
 package org.infpancakefactory.ccb.tweaks.api.config;
 
-//? !legacyforge
+//? minecraft: >= 1.20.2 && !legacyforge
 import net.neoforged.neoforge.common.ModConfigSpec;
-//? legacyforge
+//? legacyforge || < 1.20.2
 //import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.*;
@@ -13,11 +13,11 @@ public class ConfigCreater {
     public List<ConfigValue<Boolean>> configNameBooeanList = new CopyOnWriteArrayList<>();
     public List<ConfigValue<String>> configNameStringList = new CopyOnWriteArrayList<>();
 
-    //? !legacyforge {
+    //? minecraft: >= 1.20.2 && !legacyforge {
     public final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public <T> ConfigValue<T> configListAdd(final ConfigValue<T> t) {
-    //? } legacyforge {
+    //? } legacyforge || (fabric && <1.20.2) {
     /*public final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public <T> ConfigValue<T> configListAdd(final ConfigValue<T> t) {
     *///? }
@@ -32,9 +32,9 @@ public class ConfigCreater {
         return "tweaks.ccb.org.infpancakefactory.settings." + path;
     }
 
-    //? !legacyforge
+    //? minecraft: >= 1.20.2 && !legacyforge
     public ModConfigSpec CONFIG;
-    //? legacyforge
+    //? legacyforge || (fabric && <1.20.2)
     //public ForgeConfigSpec CONFIG;
 
     public boolean end() {
@@ -44,11 +44,12 @@ public class ConfigCreater {
 
     public static class ConfigValue<T> {
 
-        //? !legacyforge
+        //? minecraft: >= 1.20.2 && !legacyforge
         ModConfigSpec.ConfigValue<T> value;
-        //? legacyforge
+        //? legacyforge || (fabric && <1.20.2)
         //ForgeConfigSpec.ConfigValue<T> value;
-        //? !legacyforge {
+
+//? minecraft: >= 1.20.2 && !legacyforge {
         
         public ConfigValue(ModConfigSpec.ConfigValue<T> value) {
             this.value = value;
@@ -62,10 +63,10 @@ public class ConfigCreater {
             return value.next();
         }
 
-        
-        //? } legacyforge {
-        /*public ConfigValue(ForgeConfigSpec.ConfigValue<T> value) {
-            this.value = value;
+
+        //? minecraft: < 1.20.2
+        /*public ConfigValue(ForgeConfigSpec.ConfigValue<T> value) {*/
+            /*this.value = value;
         }
 
         public ForgeConfigSpec.ConfigValue<T> getConfig() {
@@ -75,8 +76,8 @@ public class ConfigCreater {
         public ForgeConfigSpec.Builder next() {
             return value.next();
         }
-
-        *///? }
+*/
+        //? }
 
 
         public void setValue(T value) {

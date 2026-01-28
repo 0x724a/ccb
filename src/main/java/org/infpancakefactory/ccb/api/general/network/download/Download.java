@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.api;
+package org.infpancakefactory.ccb.api.general.network.download;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
