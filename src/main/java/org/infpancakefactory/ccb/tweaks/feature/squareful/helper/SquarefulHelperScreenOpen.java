@@ -13,8 +13,8 @@ import net.minecraft.client.Minecraft;
 //? neoforge {
 //? >= 1.21.11 {
 /*import net.minecraft.client.input.KeyEvent;
-import net.minecraft.resources.Identifier;*/
-//? }
+import net.minecraft.resources.Identifier;
+*///? }
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

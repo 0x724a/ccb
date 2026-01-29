@@ -2,18 +2,16 @@ package org.infpancakefactory.ccb.tweaks.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-//? >= 1.20 {
 
-//? }
-//? < 26.1
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+//? < 26.1
 import com.mojang.blaze3d.platform.NativeImage;
 //? < 1.20
 //import com.mojang.math.Vector3f;
-//? < 1.21.11
+//? < 1.26.1
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
-import net.minecraft.client.renderer.DimensionSpecialEffects;
+
 //? <26.1
 import net.minecraft.client.renderer.LightTexture;
 
@@ -23,15 +21,16 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 
 import net.minecraft.client.renderer.GameRenderer;
-//? >= 1.21.11 {
+//? >= 26.1 {
 /*import net.minecraft.client.renderer.EndFlashState;
 import net.minecraft.client.renderer.LightmapRenderStateExtractor;
 import net.minecraft.client.renderer.state.LightmapRenderState;
+import net.minecraft.client.renderer.DimensionSpecialEffects;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.profiling.Profiler;
-import net.minecraft.util.profiling.ProfilerFiller;*/
-//? }
+import net.minecraft.util.profiling.ProfilerFiller;
+*///? }
 
 
 
