@@ -76,16 +76,13 @@ loom {
     accessWidenerPath =
         rootProject.file("src/main/resources/${property("deps.minecraft")}-${property("mod.id")}.accesswidener")
     runs {
-        
+        /*"clientLogin" {
+            "client"()
+            "ideConfigGenerated" = true
+            "programArgs"."addAll"("--launch_target", "net.fabricmc.loader.impl.launch.knot.KnotClient")
+            "mainClass"."set"("net.covers1624.devlogin.DevLogin")
+        }*/
     }
-    /*runs {
-        clientLogin {
-            client()
-            ideConfigGenerated = true
-            programArgs.addAll("--launch_target", "net.fabricmc.loader.impl.launch.knot.KnotClient")
-            mainClass.set("net.covers1624.devlogin.DevLogin")
-        }
-    }*/
 }
 
 jsonlang {

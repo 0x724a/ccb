@@ -1,0 +1,331 @@
+import java.time.LocalDateTime
+
+plugins {
+    id("net.neoforged.moddev.legacyforge")
+    id ("dev.kikugie.postprocess.jsonlang")
+    id("me.modmuss50.mod-publish-plugin")
+    id("dev.kikugie.fletching-table.neoforge")
+    id("maven-publish")
+}
+
+tasks.named<ProcessResources>("processResources") {
+    fun prop(name: String) = project.property(name) as String
+
+    val props = HashMap<String, String>().apply {
+        this["version"] = prop("mod.version")
+        this["minecraft"] = prop("deps.minecraft")
+        this["modgroup"] = prop("mod.group")
+        this["modid"] = prop("mod.id")
+        this["modname"] = prop("mod.name")
+        this["displayurl"] = prop("display.url")
+        this["authors"] = prop("display.authors")
+        this["description"] = prop("display.description_base") + "\nMod run as ${prop("deps.minecraft")}"
+        this["license"] = prop("display.license")
+        this["license_text"] = prop("display.license_text")
+        this["issues_track"] = prop("display.issues_track")
+        this["update_json_url"] = prop("display.update_json_url")
+        this["credits"] = prop("display.credits")
+    }
+
+    filesMatching(listOf(
+        "fabric.mod.json",
+        "META-INF/neoforge.mods.toml",
+        "META-INF/mods.toml"
+    )) {
+        expand(props)
+    }
+}
+
+fletchingTable {
+    accessConverter.register(sourceSets["main"]) {
+        // Access widener file relative to `src/main/resources`
+    }
+    j52j.register("main") {
+        extension("json", "assets/**/*.json5")
+        extension("mcmeta", "pack.json5")
+    }
+}
+var loaderName = "forge"
+
+val localTimeNow: LocalDateTime? = LocalDateTime.now()
+/*val formatter = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")
+val date = current.format(formatter)*/
+var isStable = false;
+if (providers.environmentVariable("RELEASE_STAT").isPresent)
+    isStable = providers.environmentVariable("RELEASE_STAT").get().equals("STABLE")
+else isStable = env.RELEASE_STAT.orElse("UNSTABLE").equals("STABLE")
+if (isStable)
+    version = "${property("mod.version")}+${property("deps.minecraft")}-" + loaderName
+else if (localTimeNow != null)
+    version = "${property("mod.version")}+${property("deps.minecraft")}-" + loaderName + "+" + localTimeNow.year + "." + localTimeNow.month.value + "." + localTimeNow.dayOfMonth + "+" + localTimeNow.hour + "." + localTimeNow.minute + "." + localTimeNow.second + "+" + localTimeNow.nano
+else version = "${property("mod.version")}+${property("deps.minecraft")}-" + loaderName + "+UNSTABLE"
+base.archivesName = property("mod.id") as String
+
+println("Is Release Stat: " + providers.environmentVariable("RELEASE_STAT").getOrElse("UNSTABLE"));
+println("Is Stable: $isStable")
+
+jsonlang {
+    languageDirectories = listOf("assets/${property("mod.id")}/lang")
+    prettyPrint = true
+}
+
+legacyForge {
+    version = "${property("deps.minecraft")}" + "-" + "${property("deps.forge")}"
+    validateAccessTransformers = true
+
+    if (hasProperty("deps.parchment")) parchment {
+        val (mc, ver) = (property("deps.parchment") as String).split(':')
+        mappingsVersion = ver
+        minecraftVersion = mc
+    }
+
+    accessTransformers {
+        accessTransformers.from("../../src/main/resources/META-INF/${property("deps.minecraft")}-accesstransformer.cfg")
+    }
+
+    runs {
+        register("client") {
+            gameDirectory = file("run/")
+            client()
+            devLogin = true
+            systemProperty("forge.enabledGameTestNamespaces", "${property("mod.id")}")
+        }
+        register("server") {
+            gameDirectory = file("run/")
+            server()
+            systemProperty("forge.enabledGameTestNamespaces", "${property("mod.id")}")
+        }
+        register("gameTestServer") {
+            type = "gameTestServer"
+            systemProperty("forge.enabledGameTestNamespaces", "${property("mod.id")}")
+        }
+    }
+
+    mods {
+        register(property("mod.id") as String) {
+            sourceSet(sourceSets["main"])
+        }
+    }
+    sourceSets["main"].resources.srcDir("src/main/generated")
+
+
+}
+
+
+
+mixin {
+    add(sourceSets["main"], property("mod.id") as String + ".refmap.json")
+    config ("base-" + property("mod.id") as String + ".mixins.json") // This can be done for multiple configs
+    config ("neoforge-" + property("mod.id") as String + ".mixins.json")
+}
+
+repositories {
+    mavenCentral()
+    maven(url = "https://maven.parchmentmc.org") {
+        name = "ParchmentMC"
+    }
+    mavenLocal()
+    maven(url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/") {
+        name = "Fuzs Mod Resources"
+    }
+    maven(url = "https://maven.izzel.io/releases/") {
+        name = "IzzelAliz Maven"
+    }
+    maven { url = uri("https://maven.bawnorton.com/releases") }
+
+    // Mirror
+    maven { url = uri("https://maven.enjarai.dev/mirrors") }
+
+    maven { url = uri("https://jitpack.io") }
+
+    maven { url = uri("https://maven.fallenbreath.me/releases") }
+}
+
+dependencies {
+    annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-common:${property("deps.mixinsquared")}")?.let { compileOnly(it) }
+    jarJar("com.github.bawnorton.mixinsquared:mixinsquared-forge:${property("deps.mixinsquared")}")?.let { implementation(it) }
+
+    annotationProcessor ("org.spongepowered:mixin:0.8.5:processor")
+    implementation("io.github.llamalad7:mixinextras-neoforge:0.5.2")
+    jarJar("io.github.llamalad7:mixinextras-neoforge:0.5.2")
+
+    modImplementation ("me.fallenbreath:conditional-mixin-forge:0.6.4")
+    jarJar ("me.fallenbreath:conditional-mixin-forge:0.6.4")
+
+    /*implementation("com.moulberry:mixinconstraints:1.0.9") {
+        exclude(group = "org.slf4j", module = "slf4j-api")
+        exclude(group = "org.apache.logging.log4j", module = "log4j-core")
+        exclude(group = "org.apache.logging.log4j", module = "log4j-api")
+        exclude(group = "com.google.code.findbugs", module = "jsr305")
+        exclude(group = "org.jetbrains", module = "annotations")
+        exclude(group = "com.ibm.icu", module = "icu4j")
+        exclude(group = "it.unimi.dsi", module = "fastutil")
+    }.let { jarJar(it) }*/
+
+    if (hasProperty("deps.modernui")){
+
+        modImplementation("icyllis.modernui:ModernUI-Forge:${property("deps.minecraft")}-${property("deps.modernuimc")}")
+        compileOnly("icyllis.modernui:ModernUI-Core:${property("deps.modernui")}") {
+            exclude(group = "org.slf4j", module = "slf4j-api")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
+            exclude(group = "com.google.code.findbugs", module = "jsr305")
+            exclude(group = "org.jetbrains", module = "annotations")
+            exclude(group = "com.ibm.icu", module = "icu4j")
+            exclude(group = "it.unimi.dsi", module = "fastutil")
+        }
+        "additionalRuntimeClasspath"(api("icyllis.modernui:ModernUI-Core:${property("deps.modernui")}") {
+            exclude(group = "org.slf4j", module = "slf4j-api")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
+            exclude(group = "com.google.code.findbugs", module = "jsr305")
+            exclude(group = "org.jetbrains", module = "annotations")
+            exclude(group = "com.ibm.icu", module = "icu4j")
+            exclude(group = "it.unimi.dsi", module = "fastutil")
+        })
+        // Modern UI core extensions
+        // Markdown (<=3.11.1) / Markflow (>=3.12.0) is required, others are optional
+        compileOnly("icyllis.modernui:ModernUI-Markflow:${property("deps.modernui")}") {
+            exclude(group = "org.slf4j", module = "slf4j-api")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
+            exclude(group = "com.google.code.findbugs", module = "jsr305")
+            exclude(group = "org.jetbrains", module = "annotations")
+            exclude(group = "com.ibm.icu", module = "icu4j")
+            exclude(group = "it.unimi.dsi", module = "fastutil")
+        }
+        "additionalRuntimeClasspath"(api("icyllis.modernui:ModernUI-Markflow:${property("deps.modernui")}") {
+            exclude(group = "org.slf4j", module = "slf4j-api")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
+            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
+            exclude(group = "com.google.code.findbugs", module = "jsr305")
+            exclude(group = "org.jetbrains", module = "annotations")
+            exclude(group = "com.ibm.icu", module = "icu4j")
+            exclude(group = "it.unimi.dsi", module = "fastutil")
+        })
+    }
+}
+
+tasks {
+    processResources {
+        exclude("**/fabric.mod.json", "**/*.accesswidener", "**/neoforge.mods.toml")
+    }
+
+    named("createMinecraftArtifacts") {
+        dependsOn("stonecutterGenerate")
+    }
+
+    register<Copy>("buildAndCollect") {
+        group = "build"
+        from(jar.map { it.archiveFile })
+        into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
+        dependsOn("build")
+    }
+}
+
+java {
+    withSourcesJar()
+    val javaCompat = if (stonecutter.eval(stonecutter.current.version, ">=1.20.5 <26.1")) {
+        JavaVersion.VERSION_21
+    } else if (sc.eval(sc.current.version, ">=26.1")) {
+        JavaVersion.VERSION_25
+    } else {
+        JavaVersion.VERSION_17
+    }
+    sourceCompatibility = javaCompat
+    targetCompatibility = javaCompat
+
+    manifest {
+        attributes(
+            if (providers.environmentVariable("RELEASE_STAT").isPresent)
+                Pair("ReleaseStat", providers.environmentVariable("RELEASE_STAT").get())
+            else
+                Pair("ReleaseStat" , env.RELEASE_STAT.orElse(""))
+        )
+    }
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+
+            groupId = property("mod.group") as String
+            artifactId = base.archivesName.get() + "-" + loaderName + "-MC" + property("deps.minecraft")
+            var releaseStat: String = if (providers.environmentVariable("RELEASE_STAT").isPresent)
+                providers.environmentVariable("RELEASE_STAT").get()
+            else
+                env.RELEASE_STAT.orElse("")
+            if (releaseStat.equals("STABLE"))
+                version =
+                    project.version as String?
+            else if (localTimeNow != null) {
+                version =
+                    property("mod.version") as String + "+" + property("deps.minecraft") as String + "-" + loaderName + "+" + localTimeNow.year + "." + localTimeNow.month.value + "." + localTimeNow.dayOfMonth + "+" + localTimeNow.hour + "." + localTimeNow.minute + "." + localTimeNow.second + "+" + localTimeNow.nano
+            }
+            else version =
+                project.version as String? + "UNSTABLE"
+            from(components["java"])
+        }
+    }
+    repositories {
+        maven {
+            if (isStable)
+                url = uri("https://s.jerrya.top/repos/releases/")
+            else url = uri("https://s.jerrya.top/repos/snapshots/")
+
+            credentials {
+                if (providers.environmentVariable("MAVEN_USERNAME").isPresent)
+                    username = providers.environmentVariable("MAVEN_USERNAME").get()
+                else username = env.MAVEN_USERNAME.orNull()
+                if (providers.environmentVariable("MAVEN_PWD").isPresent)
+                    password = providers.environmentVariable("MAVEN_PWD").get()
+                else password = env.MAVEN_PWD.orNull()
+            }
+        }
+    }
+}
+
+val additionalVersionsStr = findProperty("publish.additionalVersions") as String?
+val additionalVersions: List<String> = additionalVersionsStr
+    ?.split(",")
+    ?.map { it.trim() }
+    ?.filter { it.isNotEmpty() }
+    ?: emptyList()
+
+publishMods {
+    file = tasks.jar.map { it.archiveFile.get() }
+    additionalFiles.from(tasks.named<org.gradle.jvm.tasks.Jar>("sourcesJar").map { it.archiveFile.get() })
+
+    type = BETA
+    displayName = "${property("mod.name")} ${property("mod.version")} for ${stonecutter.current.version} Forge"
+    version = "${property("mod.version")}+${property("deps.minecraft")}-forge"
+    changelog = /*provider { rootProject.file("CHANGELOG.md").readText() }*/""
+    modLoaders.add("forge")
+
+    modrinth {
+        projectId = property("publish.modrinth") as String
+        if (providers.environmentVariable("MODRINTH_TOKEN").isPresent)
+            accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+        else accessToken = env.MODRINTH_API_KEY.orNull()
+        minecraftVersions.add(stonecutter.current.version)
+        minecraftVersions.addAll(additionalVersions)
+        optional("modern-ui")
+    }
+
+    curseforge {
+        projectId = property("publish.curseforge") as String
+        if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
+            accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+        } else accessToken = env.CURSEFORGE_API_KEY.orNull()
+        minecraftVersions.add(stonecutter.current.version)
+        minecraftVersions.addAll(additionalVersions)
+        optional("modern-ui")
+    }
+    github {
+        repository = "0x724a/ccb"
+        if (providers.environmentVariable("GITHUB_API_TOKEN").isPresent) {
+            accessToken = providers.environmentVariable("GITHUB_API_TOKEN")
+        } else accessToken = env.GITHUB_API_TOKEN.orNull()
+        commitish = "ccbtweaks/multi-dev"
+    }
+}
