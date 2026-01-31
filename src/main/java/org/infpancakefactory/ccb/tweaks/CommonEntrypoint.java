@@ -24,8 +24,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import net.minecraftforge.fml.config.ModConfig;
 *///? } else if fabric && >= 1.20.2 {
 /*import net.neoforged.neoforge.common.ModConfigSpec;
-import net.neoforged.fml.config.ModConfig;*/
-//? }
+import net.neoforged.fml.config.ModConfig;
+*///? }
 //? fabric && <1.19.3
 //import net.minecraftforge.api.ModLoadingContext;
 import org.infpancakefactory.ccb.tweaks.api.Platform;

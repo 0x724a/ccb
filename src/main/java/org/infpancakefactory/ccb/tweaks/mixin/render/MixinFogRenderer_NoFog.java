@@ -22,6 +22,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 //? >= 1.20.1
+import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(FogRenderer.class)
@@ -45,7 +46,7 @@ public class MixinFogRenderer_NoFog {
     //? >= 1.20.1 && <1.21.2
     private static void noFog(Camera camera, FogRenderer.FogMode fogMode, float farPlaneDistance, boolean shouldCreateFog, float partialTick, Operation<Void> original) {
     //? >= 1.21.2 && < 1.21.11
-    //private static FogParameters noFog(Camera p_234173_, FogRenderer.FogMode p_234174_, Vector4f p_365467_, float p_234175_, boolean p_234176_, float p_234177_, Operation<FogParameters> original) {
+    //private static FogParameters noFog(Camera camera, FogRenderer.FogMode fogMode, Vector4f fogColor, float renderDistance, boolean isFoggy, float partialTick, Operation<FogParameters> original) {
     //? >= 1.21.11
     //private Vector4f noFog(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, Operation<Vector4f> original) {
         if (ClientConfig.NO_FOG_ENABLED.get()) {
@@ -64,7 +65,7 @@ public class MixinFogRenderer_NoFog {
             //? >= 1.20.1 && < 1.21.2
             original.call(camera, fogMode, farPlaneDistance, shouldCreateFog, partialTick);
             //? >= 1.21.2 && < 1.21.11
-            //original.call(p_234173_, p_234174_, p_365467_, p_234175_, p_234176_, p_234177_);
+            //original.call(camera, fogMode, fogColor, renderDistance, isFoggy, partialTick);
             //? >1.21.11 {
             /*fogEnabled = true;
             original.call(camera, renderDistanceInChunks, deltaTracker, darkenWorldAmount, level);
