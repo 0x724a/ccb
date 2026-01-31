@@ -27,14 +27,14 @@ public class ModCommonButton extends Button {
                 , createNarration
         );
     }
+    //? >=1.20 {
     public static Button buildFromInit(
             int x, int y, int width, int height,
             Component message, Button.OnPress onPress
     ) {
         return new ModCommonButton(
                 x, y, width, height, message, onPress
-                //? >= 1.20
-                , a -> Component.literal(message.toString())
         );
     }
+    //? }
 }

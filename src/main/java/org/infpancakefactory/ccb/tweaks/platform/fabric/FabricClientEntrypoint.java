@@ -1,6 +1,6 @@
 package org.infpancakefactory.ccb.tweaks.platform.fabric;
 //? >=1.20 && fabric {
-/*import net.fabricmc.api.ClientModInitializer;
+/*
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.minecraft.network.chat.Component;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;*///? }
@@ -13,6 +13,7 @@ import org.infpancakefactory.ccb.tweaks.gui.config.ConfigScreen;
 import org.infpancakefactory.ccb.tweaks.feature.squareful.helper.SquarefulHelperScreenOpen;
 
 import static org.infpancakefactory.ccb.tweaks.CommonEntrypoint.MOD_ID;
+import net.fabricmc.api.ClientModInitializer;
 
 public class FabricClientEntrypoint implements ClientModInitializer {
     @Override

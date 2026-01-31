@@ -65,7 +65,7 @@ public class ConfigCreater {
 
 
         //? minecraft: < 1.20.2
-        /*public ConfigValue(ForgeConfigSpec.ConfigValue<T> value) {*/
+        //public ConfigValue(ForgeConfigSpec.ConfigValue<T> value) {
             /*this.value = value;
         }
 

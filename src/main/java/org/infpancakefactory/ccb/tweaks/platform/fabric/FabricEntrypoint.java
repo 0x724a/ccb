@@ -4,8 +4,8 @@ package org.infpancakefactory.ccb.tweaks.platform.fabric;
 /*import net.fabricmc.api.ModInitializer;
 //? fabric && <1.19.3 {
 /^import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.api.ModLoadingContext;^/
-//? }
+import net.minecraftforge.api.ModLoadingContext;
+^///? }
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
