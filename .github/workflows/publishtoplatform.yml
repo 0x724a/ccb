@@ -26,8 +26,8 @@ jobs:
           java-version: '25'
           cache: 'gradle'
           cache-dependency-path: | # optional
-            ~/.gradle/**
-            ~/versions/**/.gradle/**
+            ~/.gradle/
+            ~/versions/**/.gradle/
       - name: Cache Gradle packages
         uses: actions/cache@v4
         with:
