@@ -28,6 +28,7 @@ jobs:
       - name: Cache Gradle packages
         uses: actions/cache@v4
         with:
+          key: "gradle-cache"
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
@@ -222,3 +223,5 @@ jobs:
           compression-level: 9
           overwrite: false
           include-hidden-files: false
+publishtoplatform:
+  yml:
