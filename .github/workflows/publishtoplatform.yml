@@ -28,13 +28,8 @@ jobs:
           cache-dependency-path: | # optional
             ~/.gradle/caches
             ~/.gradle/wrapper
-            ~/.gralde/**
+            ~/.gradle/**
             ~/versions/**/.gradle/**
-      - uses: graalvm/setup-graalvm@v1
-        with:
-          java-version: '25'      # See 'Options' for more details
-          distribution: 'graalvm' # See 'Supported distributions' for available options
-          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Cache Gradle packages
         uses: actions/cache@v4
         with:
