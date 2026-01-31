@@ -1,3 +1,4 @@
+/*
 package org.infpancakefactory.ccb.api.general.neoconfig;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -66,3 +67,4 @@ public class NeoConfigCreater {
     }
 
 }
+*/
