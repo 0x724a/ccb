@@ -29,12 +29,12 @@ stonecutter {
                 "$version+$it",
                 version
             ).buildscript = "build.$it.gradle.kts"
-            branch("api") {
+            /*branch("api") {
                 version(
                     "$version+$it",
                     version
                 ).buildscript = "build.$it.gradle.kts"
-            }
+            }*/
         }
 
         fun matchExtra(version: String, arg: String, vararg loaders: String) = loaders.forEach {
