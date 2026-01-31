@@ -22,9 +22,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: graalvm/setup-graalvm@v1
         with:
-            java-version: '25'      # See 'Options' for more details
-            distribution: 'graalvm' # See 'Supported distributions' for available options
-            github-token: ${{ secrets.GITHUB_TOKEN }}
+          java-version: '25'      # See 'Options' for more details
+          distribution: 'graalvm' # See 'Supported distributions' for available options
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Cache Gradle packages
         uses: actions/cache@v4
         with:
@@ -223,5 +223,3 @@ jobs:
           compression-level: 9
           overwrite: false
           include-hidden-files: false
-publishtoplatform:
-  yml:
