@@ -34,6 +34,7 @@ public class ModCommonButton extends Button {
     ) {
         return new ModCommonButton(
                 x, y, width, height, message, onPress
+                , a -> message.copy()
         );
     }
     //? }

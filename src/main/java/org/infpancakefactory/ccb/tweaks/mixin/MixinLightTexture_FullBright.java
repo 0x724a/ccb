@@ -13,8 +13,8 @@ import net.minecraft.client.renderer.DimensionSpecialEffects;
 //? < 1.20
 //import com.mojang.math.Vector3f;
 
-//? >=1.21.11
-//import net.minecraft.client.OptionInstance;
+//? <1.21.11
+import net.minecraft.client.OptionInstance;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.Options;
