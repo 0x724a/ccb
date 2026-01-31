@@ -4,16 +4,16 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-//? < 26.1
+//? < 26.1 {
 import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.OptionInstance;
+//? }
+//? <1.21.11
+import net.minecraft.client.renderer.DimensionSpecialEffects;
 //? < 1.20
 //import com.mojang.math.Vector3f;
-//? < 1.26.1
-import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
-
-//? <26.1
-import net.minecraft.client.renderer.LightTexture;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -29,8 +29,8 @@ import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
-*///? } else <26.1 && >=1.21.11
-//import net.minecraft.client.renderer.DimensionSpecialEffects;
+*///? }
+
 
 
 import net.minecraft.world.effect.MobEffects;
