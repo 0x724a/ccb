@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.mixin;
+package org.infpancakefactory.ccb.tweaks.mixin.server;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 

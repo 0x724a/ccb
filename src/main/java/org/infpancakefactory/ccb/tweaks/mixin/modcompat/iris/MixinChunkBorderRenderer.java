@@ -1,6 +1,6 @@
 
 
-package org.infpancakefactory.ccb.tweaks.mixin;
+package org.infpancakefactory.ccb.tweaks.mixin.modcompat.iris;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

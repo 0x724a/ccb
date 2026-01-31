@@ -1,6 +1,5 @@
-package org.infpancakefactory.ccb.tweaks.mixin;
+package org.infpancakefactory.ccb.tweaks.mixin.render;
 
-import com.google.common.collect.Lists;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -19,19 +18,11 @@ import com.mojang.blaze3d.buffers.GpuBuffer;
 *///? }
 //? < 1.21.11
 import net.minecraft.client.renderer.FogRenderer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.material.FogType;
-import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 //? >= 1.20.1
-import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-
-import java.util.List;
 
 @Mixin(FogRenderer.class)
 public class MixinFogRenderer_NoFog {

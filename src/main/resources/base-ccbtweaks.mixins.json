@@ -9,14 +9,14 @@
   },
   "mixins": [
     "MixinBrandingControl_ClientServerBrand",
-    "MixinZombieEntity_ZombieMaxHealth"
+    "server.MixinZombieEntity_ZombieMaxHealth"
   ],
   "client": [
-    "MixinFogRenderer_NoFog",
-    "MixinFogRenderer_NoFog$NoBlindnessFog",
-    "MixinFogRenderer_NoFog$NoDarknessFog",
-    "MixinLightTexture_FullBright",
+    "render.MixinFogRenderer_NoFog",
+    "render.MixinFogRenderer_NoFog$NoBlindnessFog",
+    "render.MixinFogRenderer_NoFog$NoDarknessFog",
+    "render.MixinLightTexture_FullBright",
     "MixinBrandingControl_ClientServerBrand$MCSMixin_ServerBrand",
-    "MixinBlockElement_AnyRotation"
+    "resource.MixinBlockElement_AnyRotation"
   ]
 }

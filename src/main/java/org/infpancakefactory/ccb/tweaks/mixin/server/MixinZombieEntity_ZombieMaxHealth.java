@@ -1,14 +1,10 @@
-package org.infpancakefactory.ccb.tweaks.mixin;
+package org.infpancakefactory.ccb.tweaks.mixin.server;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 //? < 1.21.11
 import net.minecraft.world.entity.monster.Zombie;
 //? >= 1.21.11
 //import net.minecraft.world.entity.monster.zombie.Zombie;
-import org.infpancakefactory.ccb.tweaks.config.Config;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
+        import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Zombie.class)
 public class MixinZombieEntity_ZombieMaxHealth {

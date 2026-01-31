@@ -1,4 +1,4 @@
-package org.infpancakefactory.ccb.tweaks.mixin;
+package org.infpancakefactory.ccb.tweaks.mixin.resource;
 
 import com.google.gson.JsonObject;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -7,8 +7,6 @@ import net.minecraft.client.renderer.block.model.BlockElement;
 import net.minecraft.util.GsonHelper;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.gen.Accessor;
-import org.spongepowered.asm.mixin.gen.Invoker;
 
 //? <1.21.9
 @Mixin(BlockElement.Deserializer.class)

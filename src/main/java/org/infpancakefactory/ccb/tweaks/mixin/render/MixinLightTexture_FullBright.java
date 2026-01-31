@@ -1,27 +1,19 @@
-package org.infpancakefactory.ccb.tweaks.mixin;
+package org.infpancakefactory.ccb.tweaks.mixin.render;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 //? < 26.1 {
-import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.renderer.LightTexture;
 //? }
 //? <1.21.11
-import net.minecraft.client.renderer.DimensionSpecialEffects;
 //? < 1.20
 //import com.mojang.math.Vector3f;
 
 //? <1.21.11
 import net.minecraft.client.OptionInstance;
 
-import net.minecraft.client.Camera;
 import net.minecraft.client.Options;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.GameRenderer;
 
 //? >= 26.1 {
 /*import net.minecraft.client.renderer.EndFlashState;
@@ -39,12 +31,8 @@ import net.minecraft.world.effect.MobEffects;
 *///? }
 
 
-import net.minecraft.world.entity.LivingEntity;
-
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
