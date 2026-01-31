@@ -20,6 +20,16 @@ jobs:
       options: --user root
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: 'graalvm'
+          java-version: '25'
+          cache: 'gradle'
+          cache-dependency-path: | # optional
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.gralde/**
+            ~/versions/**/.gradle/**
       - uses: graalvm/setup-graalvm@v1
         with:
           java-version: '25'      # See 'Options' for more details
@@ -28,7 +38,7 @@ jobs:
       - name: Cache Gradle packages
         uses: actions/cache@v4
         with:
-          key: "gradle-cache"
+          key: jvm-${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
