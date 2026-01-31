@@ -26,17 +26,13 @@ jobs:
           java-version: '25'
           cache: 'gradle'
           cache-dependency-path: | # optional
-            ~/.gradle/
-            ~/versions/**/.gradle/
+            **/*.gradle*
       - name: Cache Gradle packages
         uses: actions/cache@v4
         with:
           key: jvm-${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
           path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-            ~/.gralde/**
-            ~/versions/**/.gradle/**
+            **/*.gradle*
       - run: chmod +x ./gradlew
       - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
       - run: ./gradlew :1.21.1+neoforge:jar
