@@ -31,8 +31,8 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-            /.gralde/**
-            /versions/**/.gradle/**
+            ~/.gralde/**
+            ~/versions/**/.gradle/**
       - run: chmod +x ./gradlew
       - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
       - run: ./gradlew :1.21.1+neoforge:publish
