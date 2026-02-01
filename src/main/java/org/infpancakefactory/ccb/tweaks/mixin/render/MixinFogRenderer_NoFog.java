@@ -1,31 +1,36 @@
 package org.infpancakefactory.ccb.tweaks.mixin.render;
 
-import com.google.common.collect.Lists;import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.Camera;
-//? < 1.21.11 {
-//? >= 1.21.2
-//import net.minecraft.client.renderer.FogParameters;
-/*import net.minecraft.client.renderer.FogRenderer;*/
-//? } elif >= 1.21.11 {
+
+//? >= 1.21.11 {
 /*import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.FogRenderer;
 import net.minecraft.client.renderer.fog.environment.*;
 import com.mojang.blaze3d.buffers.GpuBuffer;
-*///? }
+*///? } else
+import net.minecraft.client.renderer.FogRenderer;
+
+//? >= 1.21.2 && <1.21.11
+//import net.minecraft.client.renderer.FogParameters;
 //? < 1.21.11
 import net.minecraft.client.renderer.FogRenderer;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.LivingEntity;
-import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 //? >= 1.20.1
 import org.joml.Vector4f;
+
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
+import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import java.util.List;
+import com.google.common.collect.Lists;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.Camera;
 
 @Mixin(FogRenderer.class)
 public class MixinFogRenderer_NoFog {
