@@ -1,6 +1,6 @@
 package org.infpancakefactory.ccb.tweaks.mixin.render;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.google.common.collect.Lists;import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Camera;
@@ -24,6 +24,8 @@ import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 //? >= 1.20.1
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import java.util.List;
 
 @Mixin(FogRenderer.class)
 public class MixinFogRenderer_NoFog {

@@ -35,34 +35,36 @@ import org.lwjgl.glfw.GLFW;
 //? legacyforge
 //@Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class PressButtonEvent {
-    //? neoforge || legacyforge {
-    public static final Lazy<KeyMapping> KEYMAPPING_RELEASE_MOUSE = Lazy.of(() ->
-            new KeyMapping(ModLanguageKey.RELEASE_MOUSE, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT,
-            //? < 1.21.11
-            KeyMapping.CATEGORY_INTERFACE
-            //? >= 1.21.11
-            //new KeyMapping.Category((Identifier) ModResourceLocation.RELEASE_MOUSE)
-    ));
-    //? } else fabric {
-    /*public static final KeyMapping KEYMAPPING_RELEASE_MOUSE = new KeyMapping(ModLanguageKey.RELEASE_MOUSE, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT,
-            //? < 1.21.11
-            KeyMapping.CATEGORY_INTERFACE
-            //? >= 1.21.11
-            //new KeyMapping.Category(CCBAPIResourceLocation.fromNamespaceAndPath(CommonEntrypoint.MOD_ID, "releasemouse"))
+    static boolean releaseStatus = false;
+    static boolean mouseDown = false;
+
+    //? >= 1.21.11 {
+    /*public static KeyMapping.Category CATEGORY = new KeyMapping.Category(CCBAPIResourceLocation.fromNamespaceAndPath(CommonEntrypoint.MOD_ID, "releasemouse"));
+    public static Identifier RELEASE_MOUSE_RL = (Identifier) ModResourceLocation.RELEASE_MOUSE;
+    *///? } else
+    public static String CATEGORY = ModLanguageKey.CCB_TWEAKS;
+
+
+    public static final KeyMapping KEYMAPPING_RELEASE_MOUSE_KEY = new KeyMapping(
+            ModLanguageKey.RELEASE_MOUSE,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_LEFT_ALT,
+            CATEGORY
     );
-    *///? }
+
+    //? neoforge || legacyforge
+    public static final Lazy<KeyMapping> KEYMAPPING_RELEASE_MOUSE = Lazy.of(() -> KEYMAPPING_RELEASE_MOUSE_KEY);
+    //? fabric
+    //public static final KeyMapping KEYMAPPING_RELEASE_MOUSE = KEYMAPPING_RELEASE_MOUSE_KEY;
+
     //? if neoforge || legacyforge {
     @SubscribeEvent // on the mod event bus only on the physical client
     public static void registerBindings(RegisterKeyMappingsEvent event) {
         //? >=1.21.11
-        //KeyMapping.Category.register((Identifier) ModResourceLocation.RELEASE_MOUSE);
+        //KeyMapping.Category.register(RELEASE_MOUSE_RL);
         event.register(KEYMAPPING_RELEASE_MOUSE.get());
     }
-    //? }
-    static boolean releaseStatus = false;
-    static boolean mouseDown = false;
 
-    //? if neoforge || legacyforge {
     @SubscribeEvent
     //? legacyforge
     //public static void releaseMouseEventRegistry (TickEvent.ClientTickEvent event) {
@@ -73,9 +75,9 @@ public class PressButtonEvent {
     //? } else fabric {
     /*public static void releaseMouseEventRegistry() {
         //? <1.21.11
-        KeyBindingRegistryImpl.addCategory("ccb.tweaks.releasemouse");
+        //KeyBindingRegistryImpl.addCategory(CATEGORY);
         //? >= 1.21.11
-        //KeyMapping.Category.register((Identifier) ModResourceLocation.RELEASE_MOUSE);
+        KeyMapping.Category.register(RELEASE_MOUSE_RL);
         KeyBindingRegistryImpl.registerKeyBinding(KEYMAPPING_RELEASE_MOUSE);
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             releaseMouseLogic();

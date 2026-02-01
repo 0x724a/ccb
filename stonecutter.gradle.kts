@@ -1,5 +1,5 @@
 plugins {
-    id("dev.kikugie.stonecutter") version "+"//
+    id("dev.kikugie.stonecutter") version "0.8.3"//
     id("dev.kikugie.fletching-table") version "+" apply false //
     id("dev.kikugie.fletching-table.fabric") version "+" apply false //
     id("dev.kikugie.fletching-table.neoforge") version "+" apply false //

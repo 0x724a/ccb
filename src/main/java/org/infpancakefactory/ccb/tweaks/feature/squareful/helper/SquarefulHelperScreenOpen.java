@@ -7,14 +7,14 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.fabricmc.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
 *///? }
 
-
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
-//? neoforge {
 //? >= 1.21.11 {
 /*import net.minecraft.client.input.KeyEvent;
 import net.minecraft.resources.Identifier;
 *///? }
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+//? neoforge {
+
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -55,9 +55,9 @@ public class SquarefulHelperScreenOpen {
     //? } else fabric {
     /*public static final KeyMapping KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN = new KeyMapping("key.press.ccbtweaks.squarefulhelper.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F10,
             //? <1.21.11
-            KeyMapping.CATEGORY_INTERFACE
+            //KeyMapping.CATEGORY_INTERFACE
             //? >=1.21.11
-            //new KeyMapping.Category((Identifier) ModResourceLocation.SQUAREFUL_HELPER)
+            new KeyMapping.Category((Identifier) ModResourceLocation.SQUAREFUL_HELPER)
     );
     *///? }
     //? if neoforge || legacyforge {
@@ -83,22 +83,22 @@ public class SquarefulHelperScreenOpen {
         openScreen(keyDown);
     }//? } else fabric {
     /*public static void actionRegistry() {//? <1.21.11
-        KeyBindingRegistryImpl.addCategory("ccb.tweaks.screen.squarefulhelper");
+        //KeyBindingRegistryImpl.addCategory("ccb.tweaks.screen.squarefulhelper");
         //? >= 1.21.11
-        //KeyMapping.Category.register(CCBAPIResourceLocation.fromNamespaceAndPath(CommonEntrypoint.MOD_ID, "screen/squarefulhelper"));
+        KeyMapping.Category.register(CCBAPIResourceLocation.fromNamespaceAndPath(CommonEntrypoint.MOD_ID, "screen/squarefulhelper"));
         KeyBindingRegistryImpl.registerKeyBinding(KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN);
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             if (!ClientConfig.ALLOW_SQUAREFUL_HELPER_USES.get()) return;
             if (client.screen != null) {
                 ScreenKeyboardEvents.afterKeyPress(client.screen).register((//? < 1.21.11
-                        screen, i, i1, i2
+                        //screen, i, i1, i2
                         //? >= 1.21.11
-                        //screen, i
+                        screen, i
                 ) -> {
                     var keyDown = KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
                             .matches(
                                     i//? <1.21.11
-                                    , i1
+                                    //, i1
                             );
                     openScreen(keyDown);
                 });
