@@ -1,6 +1,5 @@
 package org.infpancakefactory.ccb.tweaks.gui.button;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.*;
 

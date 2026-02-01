@@ -5,9 +5,9 @@ package org.infpancakefactory.ccb.tweaks;
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 //? >= 1.20.2 && <1.21.5
-//import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
 //? >=1.21.5
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+//import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 *///? }
 
 //? fabric && >=1.20.2 {

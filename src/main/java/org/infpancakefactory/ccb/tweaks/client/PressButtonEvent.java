@@ -75,9 +75,9 @@ public class PressButtonEvent {
     //? } else fabric {
     /*public static void releaseMouseEventRegistry() {
         //? <1.21.11
-        //KeyBindingRegistryImpl.addCategory(CATEGORY);
+        KeyBindingRegistryImpl.addCategory(CATEGORY);
         //? >= 1.21.11
-        KeyMapping.Category.register(RELEASE_MOUSE_RL);
+        //KeyMapping.Category.register(RELEASE_MOUSE_RL);
         KeyBindingRegistryImpl.registerKeyBinding(KEYMAPPING_RELEASE_MOUSE);
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             releaseMouseLogic();
