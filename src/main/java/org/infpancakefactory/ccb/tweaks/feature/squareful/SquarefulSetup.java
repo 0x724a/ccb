@@ -1,9 +1,11 @@
 package org.infpancakefactory.ccb.tweaks.feature.squareful;
 
+import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.api.general.network.download.Download;
 import org.infpancakefactory.ccb.api.general.filesystem.Fs;
 import org.infpancakefactory.ccb.api.general.zip.Zip;
+import org.slf4j.Marker;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -14,23 +16,16 @@ import java.util.List;
 import java.util.Random;
 
 public class SquarefulSetup {
+    private static final Marker MARKER = org.slf4j.MarkerFactory.getMarker( "SquarefulHelper");
     public static String dir = "/squareful/";
 
-    public static String mainPack_DownloadLink = "https://cdn.modrinth.com/data/rq4lDGdf/versions/x6Ai4SdM/Squareful%E6%96%B9%E7%BA%B9v26.0.4.zip";
+    public static String mainPack_DownloadLink = "https://cdn-alt.modrinth.com/data/rq4lDGdf/versions/8ZptoSaE/Squareful%E6%96%B9%E7%BA%B9v26.0.5.zip";
     public static String mainPack_zipFileName = "main_pack.zip";
     public static String mainPack_unzipDir = "/squareful/main_pack_files/";
 
     public static String mainPack0205_downloadLink = "https://mediafilez.forgecdn.net/files/4035/279/XeKrSquarePattern%20%E6%96%B9%E7%BA%B9%20main%20pack%20v2.5.zip";
     public static String mainPack0205_zipFileName = "mainPack0205.zip";
     public static String mainPack0205_unzipDir = "/squareful/mainPack0205_files/";
-
-    public static String flowerArmor_DownloadLink = "https://mediafilez.forgecdn.net/files/3811/554/XKSP%20%E6%8A%AB%E8%8A%B1%E6%88%B4%E5%8F%B6%20flower%20armor.zip";
-    public static String flowerArmor_zipFileName = "flowerArmor.zip";
-    public static String flowerArmor_unzipDir = "/squareful/flowerArmor_files/";
-
-    public static String tinyItemFrame_DownloadLink = "https://mediafilez.forgecdn.net/files/3811/556/XKSP%20%E5%BE%AE%E5%B1%95%E7%A4%BA%E6%A1%86%20tiny%20item%20frame.zip";
-    public static String tinyItemFrame_zipFileName = "tinyItemFrame.zip";
-    public static String tinyItemFrame_unzipDir = "/squareful/tinyItemFrame_files/";
 
     public static String lightColor_DownloadLink = "https://mediafilez.forgecdn.net/files/3811/551/XKSP%20%E6%B7%A1%E5%BD%A9%E4%BA%AE%E8%89%B2%20light%20color.zip";
     public static String lightColor_zipFileName = "lightColor.zip";
@@ -55,27 +50,37 @@ public class SquarefulSetup {
 
     public static boolean downloadPath() {
 
+        CommonEntrypoint.LOG.info("Squareful Helper: Remove old");
         Fs.removeFiles(mainPack_unzipDir);
-        Fs.removeFiles(flowerArmor_unzipDir);
-        Fs.removeFiles(tinyItemFrame_unzipDir);
         Fs.removeFiles(lightColor_unzipDir);
         Fs.removeFiles(hollowShulker_unzipDir);
         Fs.removeFiles(altPainting_unzipDir);
         Fs.removeFiles(mainPack0205_unzipDir);
 
-        Download.downloadToPath(dir, mainPack_zipFileName, mainPack_DownloadLink);
-        Download.downloadToPath(dir, mainPack0205_zipFileName, mainPack0205_downloadLink);
-        Download.downloadToPath(dir, lightColor_zipFileName, lightColor_DownloadLink);
-        Download.downloadToPath(dir, hollowShulker_zipFileName, hollowShulker_DownloadLink);
-        Download.downloadToPath(dir, altPainting_zipFileName, altPainting_DownloadLink);
-
-        return true;
+        CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Downloading...");
+        var downloadInputList =
+                Download.DownloadInputList.of(
+                        Download.DownloadInput.from(dir, mainPack_zipFileName, mainPack_DownloadLink),
+                        Download.DownloadInput.from(dir, mainPack0205_zipFileName, mainPack0205_downloadLink),
+                        Download.DownloadInput.from(dir, lightColor_zipFileName, lightColor_DownloadLink),
+                        Download.DownloadInput.from(dir, hollowShulker_zipFileName, hollowShulker_DownloadLink),
+                        Download.DownloadInput.from(dir, altPainting_zipFileName, altPainting_DownloadLink)
+                );
+        var r = Download.downloadToPath(downloadInputList);
+        return r.ifFailedPrint();
     }
-    static void twoPackFileCopyAndReplace(String baseDir1, String addDir, String baseDir2) {
-        Fs.copyAndReplaceFile(baseDir1 + addDir, baseDir2 + addDir);
+    static boolean twoPackFileCopyAndReplace(String baseDir1, String addDir, String baseDir2) {
+        return Fs.copyAndReplaceFile(baseDir1 + addDir, baseDir2 + addDir);
     }
 
-    public static boolean setupCheck() {
+    public static boolean checkAndSetup() {
+        CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Check Setup");
+
+        if (!downloadPath())
+            return false;
+
+        CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Put Feature");
+
         ArrayList<Integer> feature = new ArrayList<>();
         //? 1.20.1
         //feature.add(10012001);
@@ -83,6 +88,8 @@ public class SquarefulSetup {
         //feature.add(10011902);
         //? 1.18.2
         //feature.add(10011802);
+
+        CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Unzip mainPack");
         Zip.unzip(dir + mainPack_zipFileName, mainPack_unzipDir);
         if (SquarefulHelperConfig.N0_MODEL_3D_LESS.get())
             feature.add(SquarefulSetup.nameof0_3dModelLess);
@@ -94,39 +101,49 @@ public class SquarefulSetup {
             feature.add(SquarefulSetup.nameof3_tinyItemFrame);
         if (SquarefulHelperConfig.N4_LIGHT_COLOR.get()) {
             feature.add(SquarefulSetup.nameof4_lightColor);
+            CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Unzip lightColor...");
             Zip.unzip(dir + lightColor_zipFileName, lightColor_unzipDir);
         }
         if (SquarefulHelperConfig.N5_HOLLOW_SHULKER.get()) {
+            CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Unzip hollowShulker...");
             feature.add(SquarefulSetup.nameof5_hollowShulker);
             Zip.unzip(dir + hollowShulker_zipFileName, hollowShulker_unzipDir);
         }
         if (SquarefulHelperConfig.N6_ALT_PAINTING.get()) {
+            CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Unzip altPainting...");
             feature.add(SquarefulSetup.nameof6_altPainting);
             Zip.unzip(dir + altPainting_zipFileName, altPainting_unzipDir);
         }
         if (SquarefulHelperConfig.N7_MAIN_PACK_020501_OLD_POLISHED.get()) {
             feature.add(SquarefulSetup.nameof7_mainPack020501_oldPolished);
-
         }
+        CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Unzip mainPack 2.5");
         Zip.unzip(dir + mainPack0205_zipFileName, mainPack0205_unzipDir);
+
+        CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Unzipped");
 
         return SquarefulSetup.setup(feature);
     }
 
     public static boolean setup(ArrayList<Integer> a) {
+
         for (int i : a) {
             if (i == nameof0_3dModelLess) {
                 Fs.dirCopy("/squareful/main_pack_files/customization/fewer_3d_models", mainPack_unzipDir);
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature " + i + ": 3dModelLess Enabled");
             }
             if (i == nameof1_glassHorizontalCullFace) {
                 Fs.dirCopy("/squareful/main_pack_files/customization/glass_horizontal_cullface", mainPack_unzipDir);
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature " + i + ": glassHorizontalCullFace Enabled");
             }
 
             if (i == nameof2_flowerArmor) {
                 Fs.dirCopy("/squareful/main_pack_files/customization/flower_armor", mainPack_unzipDir);
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature {}: flowerArmor Enabled", i);
             }
             if (i == nameof3_tinyItemFrame) {
                 Fs.dirCopy("/squareful/main_pack_files/customization/tiny_item_framme", mainPack_unzipDir);
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature " + i + ": tinyItemFrame Enabled");
             }
 
             if (i <= 10012048 && i >= 10000000)
@@ -149,7 +166,7 @@ public class SquarefulSetup {
                     lines.set(2, "    \"pack_format\": 15,"); // 修改第3行（索引从0开始）
                     Files.write(Paths.get(System.getProperty("user.dir") + file), lines);
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    CommonEntrypoint.LOG.error(MARKER, "The Squareful 1.20.1 and older process is failed.");
                 }
             }
 
@@ -166,19 +183,23 @@ public class SquarefulSetup {
                 Fs.dirCopy("/squareful/main_pack_files/older_version/create050", mainPack_unzipDir);
 
             if (i == nameof4_lightColor) {
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature " + i + ": lightColor Enabled");
                 Fs.dirCopy(lightColor_unzipDir + "assets/", mainPack_unzipDir + "assets/");
                 Fs.removeFiles(lightColor_unzipDir);
             }
             if (i == nameof5_hollowShulker) {
                 Fs.dirCopy(hollowShulker_unzipDir + "assets/", mainPack_unzipDir + "assets/");
                 Fs.removeFiles(hollowShulker_unzipDir);
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature " + i + ": hollowShulker Enabled");
             }
             if (i == nameof6_altPainting) {
                 Fs.dirCopy(altPainting_unzipDir + "assets/", mainPack_unzipDir + "assets/");
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature " + i + ": altPainting Enabled");
                 Fs.removeFiles(altPainting_unzipDir);
             }
 
             if (i == nameof7_mainPack020501_oldPolished) {
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature " + i + ": oldPolished In Progress...");
                 // model andesite
                 var double_polished_andesite_slab = "assets/minecraft/models/block/double_polished_andesite_slab.json";
                 var polished_andesite_slab = "assets/minecraft/models/block/double_polished_andesite_slab.json";
@@ -194,6 +215,8 @@ public class SquarefulSetup {
                 var polished_andesite_model2 = "assets/minecraft/models/block/polished_andesite2.json";
                 var polished_andesite_model3 = "assets/minecraft/models/block/polished_andesite3.json";
                 var polished_andesite_model4 = "assets/minecraft/models/block/polished_andesite4.json";
+
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: oldPolished modelAndesite......");
 
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, double_polished_andesite_slab, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_slab, mainPack_unzipDir);
@@ -215,6 +238,9 @@ public class SquarefulSetup {
                 var polished_diorite_model = "assets/minecraft/models/block/polished_diorite.json";
                 var polished_diorite_slab_model = "assets/minecraft/models/block/polished_diorite_slab.json";
                 var polished_diorite_slab_top_model = "assets/minecraft/models/block/polished_diorite_slab_top.json";
+
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: oldPolished modelDiorite......");
+
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, double_polished_diorite_slab, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_slab, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, double_polished_diorite_slab, mainPack_unzipDir);
@@ -229,6 +255,9 @@ public class SquarefulSetup {
                 var polished_diorite_model2 = "assets/minecraft/models/block/polished_diorite2.json";
                 var polished_diorite_model3 = "assets/minecraft/models/block/polished_diorite3.json";
                 var polished_diorite_model4 = "assets/minecraft/models/block/polished_diorite4.json";
+
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: oldPolished modelDiorite2......");
+
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_stairs_model, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_stairs_inner_model, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_stairs_outer_model, mainPack_unzipDir);
@@ -249,6 +278,9 @@ public class SquarefulSetup {
                 var polished_granite_stairs_model = "assets/minecraft/models/block/polished_granite_stairs.json";
                 var polished_granite_stairs_inner_model = "assets/minecraft/models/block/polished_granite_stairs_inner.json";
                 var polished_granite_stairs_outer_model = "assets/minecraft/models/block/polished_granite_stairs_outer.json";
+
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: oldPolished modelGranite......");
+
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, double_polished_granite_slab, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_slab, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_model, mainPack_unzipDir);
@@ -261,6 +293,8 @@ public class SquarefulSetup {
                 var polished_granite_model2 = "assets/minecraft/models/block/polished_granite2.json";
                 var polished_granite_model3 = "assets/minecraft/models/block/polished_granite3.json";
                 var polished_granite_model4 = "assets/minecraft/models/block/polished_granite4.json";
+
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: oldPolished modelGranite2......");
 
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_model2, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_model3, mainPack_unzipDir);
@@ -277,6 +311,9 @@ public class SquarefulSetup {
                 var polished_andesite_png_side = "assets/minecraft/textures/block/polished_andesite_side.png";
                 var polished_andesite_png_side3 = "assets/minecraft/textures/block/polished_andesite_side3.png";
                 var polished_andesite_png_top = "assets/minecraft/textures/block/polished_andesite_top.png";
+
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: oldPolished textureAndesite......");
+
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png1, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_andesite_png2, mainPack_unzipDir);
@@ -298,6 +335,9 @@ public class SquarefulSetup {
                 var polished_diorite_png_side = "assets/minecraft/textures/block/polished_diorite_side.png";
                 var polished_diorite_png_side3 = "assets/minecraft/textures/block/polished_diorite_side3.png";
                 var polished_diorite_png_top = "assets/minecraft/textures/block/polished_diorite_top.png";
+
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: oldPolished textureDiorite......");
+
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png1, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_diorite_png2, mainPack_unzipDir);
@@ -317,6 +357,9 @@ public class SquarefulSetup {
                 var polished_granite_png_side = "assets/minecraft/textures/block/polished_granite_side.png";
                 var polished_granite_png_side3 = "assets/minecraft/textures/block/polished_granite_side3.png";
                 var polished_granite_png_top = "assets/minecraft/textures/block/polished_granite_top.png";
+
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: oldPolished textureGranite......");
+
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png1, mainPack_unzipDir);
                 twoPackFileCopyAndReplace(mainPack0205_unzipDir, polished_granite_png2, mainPack_unzipDir);
@@ -330,8 +373,7 @@ public class SquarefulSetup {
             }
         }
 
-        Fs.removeFiles(mainPack_unzipDir);
-        Fs.removeFiles(mainPack0205_unzipDir);
+        CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Zipped");
 
         Zip.zipped(
                 "/squareful/main_pack_files",
@@ -345,23 +387,26 @@ public class SquarefulSetup {
                         + ".zip"
         );
 
+        CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Resource Clear");
+
+        cleanResource();
+
+        CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Done.");
+
         return true;
     }
 
-    public static boolean resourceClean() {
-        Fs.removeFiles(mainPack_zipFileName);
-        Fs.removeFiles(mainPack0205_zipFileName);
-        Fs.removeFiles(lightColor_zipFileName);
-        Fs.removeFiles(hollowShulker_zipFileName);
-        Fs.removeFiles(altPainting_zipFileName);
+    public static void cleanResource() {
+        Fs.removeFiles("/squareful/" + mainPack_zipFileName);
+        Fs.removeFiles("/squareful/" + mainPack0205_zipFileName);
+        Fs.removeFiles("/squareful/" + lightColor_zipFileName);
+        Fs.removeFiles("/squareful/" + hollowShulker_zipFileName);
+        Fs.removeFiles("/squareful/" + altPainting_zipFileName);
 
         Fs.removeFiles(mainPack_unzipDir);
         Fs.removeFiles(mainPack0205_unzipDir);
-        Fs.removeFiles(tinyItemFrame_unzipDir);
         Fs.removeFiles(altPainting_unzipDir);
         Fs.removeFiles(hollowShulker_unzipDir);
         Fs.removeFiles(lightColor_unzipDir);
-        Fs.removeFiles(flowerArmor_unzipDir);
-        return true;
     }
 }

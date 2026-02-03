@@ -339,7 +339,7 @@ publishMods {
         } else accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
-        if (sc.eval(sc.current.version, "!=1.21.5")) optional("modern-ui")
+        if (sc.eval(sc.current.version, "!=1.21.5 <1.21.11")) optional("modern-ui")
     }
     github {
         repository = "0x724a/ccb"

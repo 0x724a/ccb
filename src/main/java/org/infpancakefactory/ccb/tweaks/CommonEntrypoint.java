@@ -34,8 +34,10 @@ import org.slf4j.LoggerFactory;
 
 public class CommonEntrypoint {
 
+
     public static final String MOD_ID = "ccbtweaks";
     public static final Logger LOG = LoggerFactory.getLogger(MOD_ID);
+
 
     public static String MOD_MANIFEST_RELEASE_STAT = "NIGHTLY";
 

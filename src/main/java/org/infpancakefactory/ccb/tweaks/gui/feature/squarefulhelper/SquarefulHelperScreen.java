@@ -2,18 +2,15 @@ package org.infpancakefactory.ccb.tweaks.gui.feature.squarefulhelper;
 
 //? >= 1.20.1
 import net.minecraft.client.gui.GuiGraphics;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 //? neoforge || (>= 1.20.2 && fabric) {
-import net.neoforged.neoforge.common.ModConfigSpec;
 //? } else
 //import net.minecraftforge.common.ForgeConfigSpec;
 
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
-import org.infpancakefactory.ccb.api.general.filesystem.Fs;
 import org.infpancakefactory.ccb.tweaks.feature.squareful.SquarefulSetup;
 //? < 1.21.11
 import org.jetbrains.annotations.NotNull;
@@ -106,43 +103,12 @@ public class SquarefulHelperScreen extends Screen {
         var btnPos = buttonPosGet();
 
         Button.OnPress startFunc = (Button button) -> {
-            if (
-                    Fs.isFileExists(
-                            "/squareful/main_pack.zip"
-                    )
-//                                    && Fs.isFileExists(
-//                                    "/squareful/flowerArmor.zip"
-//                            ) && Fs.isFileExists(
-//                                    "/squareful/tinyItemFrame.zip"
-//                            )
-                            && Fs.isFileExists(
-                            "/squareful/lightColor.zip"
-                    ) && Fs.isFileExists(
-                            "/squareful/hollowShulker.zip"
-                    ) && Fs.isFileExists(
-                            "/squareful/altPainting.zip"
-                    )
-            ) {
-                button.setMessage(Component.nullToEmpty("startProgress: Action..."));
-
-                SquarefulSetup.setupCheck();
-
-                button.setMessage(Component.nullToEmpty("startProgress: done"));
-            } else {
-                button.setMessage(Component.nullToEmpty("startProgress: packNotFound"));
-//                        CommonEntrypoint.LOG.error("" + Fs.isFileExists(
-//                                "/squareful/main_pack.zip"
-//                        ) + Fs.isFileExists(
-//                                "/squareful/flowerArmor.zip"
-//                        ) + Fs.isFileExists(
-//                                "/squareful/tinyItemFrame.zip"
-//                        ) + Fs.isFileExists(
-//                                "/squareful/lightColor.zip"
-//                        ) + Fs.isFileExists(
-//                                "/squareful/hollowShulker.zip"
-//                        ) + Fs.isFileExists(
-//                                "/squareful/altPainting.zip"
-//                        ));
+            button.setMessage(Component.nullToEmpty("start: Action..."));
+            {
+                if (SquarefulSetup.checkAndSetup())
+                    button.setMessage(Component.nullToEmpty("start: done"));
+                else
+                    button.setMessage(Component.nullToEmpty("start: failed"));
             }
         };
         startButton =  ModCommonButton.buildFromInit(
@@ -154,27 +120,27 @@ public class SquarefulHelperScreen extends Screen {
 //                .bounds(btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height)
 //                .build();
         buttons.add(startButton);
-        btnPos = buttonPosGet();
-        downloadPack = ModCommonButton.buildFromInit(
-                btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height,
-                Component.nullToEmpty("downloadPack"),
-                button -> {
-                    SquarefulSetup.downloadPath();
-                }
-        );
+        //btnPos = buttonPosGet();
+//        downloadPack = ModCommonButton.buildFromInit(
+//                btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height,
+//                Component.nullToEmpty("downloadPack"),
+//                button -> {
+//                    SquarefulSetup.downloadPath();
+//                }
+//        );
 
 //        downloadPack = Button.builder(Component.nullToEmpty("downloadPack"), button -> {
 //                    SquarefulSetup.downloadPath();
 //                })
 //                .bounds(btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height)
 //                .build();
-        buttons.add(downloadPack);
+        //buttons.add(downloadPack);
 
         var clear = ModCommonButton.buildFromInit(
                 20, height - 70, width / 3, 20,
                 Component.nullToEmpty("clear"),
                 button -> {
-                    SquarefulSetup.resourceClean();
+                    SquarefulSetup.cleanResource();
                     button.setMessage(Component.nullToEmpty("clear: CLEARED"));
                 }
         );

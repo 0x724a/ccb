@@ -17,9 +17,7 @@ import icyllis.modernui.widget.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
-import org.infpancakefactory.ccb.api.general.filesystem.Fs;
 import org.infpancakefactory.ccb.tweaks.feature.squareful.SquarefulSetup;
-import org.infpancakefactory.ccb.tweaks.gui.modernui.CCBTweaksToggleButton;
 import org.jetbrains.annotations.NotNull;
 
 public class SquarefulHelperScreenMUI extends Fragment {
@@ -101,65 +99,34 @@ public class SquarefulHelperScreenMUI extends Fragment {
                     }
                 });
                 start.setOnClickListener((v) -> {
-                    if (
-                            Fs.isFileExists(
-                                    "/squareful/main_pack.zip"
-                            )
-//                        && Fs.isFileExists(
-//                                "/squareful/flowerArmor.zip"
-//                        ) && Fs.isFileExists(
-//                                "/squareful/tinyItemFrame.zip"
-//                        )
-                                    && Fs.isFileExists(
-                                    "/squareful/lightColor.zip"
-                            ) && Fs.isFileExists(
-                                    "/squareful/hollowShulker.zip"
-                            ) && Fs.isFileExists(
-                                    "/squareful/altPainting.zip"
-                            )
-                    ) {
-                        ((Button) v).setText("startProgress: Action...");
-
-                        SquarefulSetup.setupCheck();
-
-                        ((Button) v).setText("startProgress: done");
-                    } else {
-                        ((Button) v).setText("startProgress: packNotFound");
-//                    CommonEntrypoint.LOG.error("" + Fs.isFileExists(
-//                            "/squareful/main_pack.zip"
-//                    ) + Fs.isFileExists(
-//                            "/squareful/flowerArmor.zip"
-//                    ) + Fs.isFileExists(
-//                            "/squareful/tinyItemFrame.zip"
-//                    ) + Fs.isFileExists(
-//                            "/squareful/lightColor.zip"
-//                    ) + Fs.isFileExists(
-//                            "/squareful/hollowShulker.zip"
-//                    ) + Fs.isFileExists(
-//                            "/squareful/altPainting.zip"
-//                    ));
-                    }
+                    exitButton.setEnabled(false);
+                    ((Button) v).setText("start: Action...");
+                    if (SquarefulSetup.checkAndSetup())
+                        ((Button) v).setText("start: done");
+                    else
+                        ((Button) v).setText("start: failed");
+                    exitButton.setEnabled(true);
                 });
             }
-            Button download;
-            {
-                download = new Button(getContext());
-                download.setText("download");
-                download.setTextColor(Color.WHITE);
-                download.setTextStyle(TextPaint.BOLD);
-                download.setOnClickListener((v) -> {
-                    SquarefulSetup.downloadPath();
-                });
-                download.setBackground(new Drawable() {
-                    @Override
-                    public void draw(@NotNull Canvas canvas) {
-                        Paint paint = new Paint();
-                        paint.setColor(Color.GRAY);
-
-                        canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
-                    }
-                });
-            }
+//            Button download;
+//            {
+//                download = new Button(getContext());
+//                download.setText("download");
+//                download.setTextColor(Color.WHITE);
+//                download.setTextStyle(TextPaint.BOLD);
+//                download.setOnClickListener((v) -> {
+//                    SquarefulSetup.downloadPath();
+//                });
+//                download.setBackground(new Drawable() {
+//                    @Override
+//                    public void draw(@NotNull Canvas canvas) {
+//                        Paint paint = new Paint();
+//                        paint.setColor(Color.GRAY);
+//
+//                        canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
+//                    }
+//                });
+//            }
             Button resourceClear;
             {
                 resourceClear = new Button(getContext());
@@ -167,7 +134,7 @@ public class SquarefulHelperScreenMUI extends Fragment {
                 resourceClear.setTextColor(Color.WHITE);
                 resourceClear.setTextStyle(TextPaint.BOLD);
                 resourceClear.setOnClickListener((v) -> {
-                    SquarefulSetup.resourceClean();
+                    SquarefulSetup.cleanResource();
                 });
                 resourceClear.setBackground(new Drawable() {
                     @Override
@@ -180,10 +147,10 @@ public class SquarefulHelperScreenMUI extends Fragment {
                 });
             }
 
-            view.addView(exitButton, 0);//addView(exitButton);
-            view.addView(start, 1);
-            view.addView(download, 2);
-            view.addView(resourceClear, 3);
+            view.addView(exitButton);//addView(exitButton);
+            view.addView(start);
+            //view.addView(download);
+            view.addView(resourceClear);
             for (int j = 0, configListSize = SquarefulHelperConfig.CONFIG.booleanConfigList.size(); j < configListSize; j++) {
                 var b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
 
@@ -220,7 +187,7 @@ public class SquarefulHelperScreenMUI extends Fragment {
                     //? 1.21.3
                     //((CCBTweaksToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
                 });
-                view.addView(btn2, j + 4);//addView(btn2);
+                view.addView(btn2/*, j + 4*/);//addView(btn2);
             }
         }
 

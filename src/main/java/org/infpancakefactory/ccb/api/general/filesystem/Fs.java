@@ -1,7 +1,12 @@
 package org.infpancakefactory.ccb.api.general.filesystem;
 
 import java.io.*;
+import java.net.URI;
+import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
 
 public class Fs {
     public static boolean replaceDir(String from, String to) {
@@ -45,10 +50,27 @@ public class Fs {
 
     public static boolean removeFiles(String src) {
         try {
-            Files.delete(new File(System.getProperty("user.dir") + src).toPath());
-            return true;
-        } catch (Throwable ignored) {
-            return false;
+            return Files.deleteIfExists(new File(System.getProperty("user.dir") + src).toPath());
+        } catch (Throwable t) {
+            //t.printStackTrace();
+            try {
+                Files.walkFileTree(new File(System.getProperty("user.dir") + src).toPath(), new SimpleFileVisitor<Path>() {
+                    @Override
+                    public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
+                        Files.delete(file);
+                        return FileVisitResult.CONTINUE;
+                    }
+
+                    @Override
+                    public FileVisitResult postVisitDirectory(Path dir, IOException exc) throws IOException {
+                        Files.delete(dir);
+                        return FileVisitResult.CONTINUE;
+                    }
+                });
+                return true;
+            } catch (IOException e) {
+                return false;
+            }
         }
     }
 
