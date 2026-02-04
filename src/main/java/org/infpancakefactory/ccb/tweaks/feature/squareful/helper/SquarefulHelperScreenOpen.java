@@ -38,7 +38,6 @@ import org.infpancakefactory.ccb.tweaks.compat.minecraft.Tell;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.constant.resourcelocation.ModResourceLocation;
 import org.infpancakefactory.ccb.tweaks.gui.feature.squarefulhelper.SquarefulHelperScreen;
-//? >= 1.20.1 && !(1.21.11 || 26.1 || 1.21.5)
 import org.infpancakefactory.ccb.tweaks.gui.feature.squarefulhelper.SquarefulHelperScreenMUI;
 import org.lwjgl.glfw.GLFW;
 //? neoforge

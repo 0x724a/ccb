@@ -30,9 +30,9 @@ public class FabricClientEntrypoint implements ClientModInitializer {
                         context.getSource().sendFeedback(Component.literal("此命令是客户端执行的！"));
                         Minecraft client = context.getSource().getClient();
                         //? <1.21.2
-                        //client.tell(() -> {
+                        client.tell(() -> {
                         //? >=1.21.2
-                        client.schedule(() -> {
+                        //client.schedule(() -> {
                             client.setScreen(new ConfigScreen(context.getSource().getClient().screen));
                         });
                         return 1;
