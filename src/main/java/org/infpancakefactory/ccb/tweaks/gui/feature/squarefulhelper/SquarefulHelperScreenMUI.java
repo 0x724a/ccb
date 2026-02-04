@@ -16,6 +16,7 @@ import icyllis.modernui.view.*;
 import icyllis.modernui.widget.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import org.infpancakefactory.ccb.tweaks.compat.minecraft.Tell;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.feature.squareful.SquarefulSetup;
 import org.infpancakefactory.ccb.tweaks.gui.modernui.CCBTweaksToggleButton;
@@ -40,12 +41,14 @@ public class SquarefulHelperScreenMUI extends Fragment {
         SquarefulHelperScreenMUI screen = new SquarefulHelperScreenMUI();
         if (!(Minecraft.getInstance().screen instanceof MuiScreen muiScreen)) {
             screen.last = Minecraft.getInstance().screen;
+            icyllis.modernui.mc.
             //? legacyforge
-            //icyllis.modernui.mc.forge.MuiForgeApi.openScreen(screen);
+            //forge.MuiForgeApi
             //? neoforge
-            icyllis.modernui.mc.neoforge.MuiForgeApi.openScreen(screen);
+            neoforge.MuiForgeApi
             //? fabric
-            //icyllis.modernui.mc.fabric.MuiFabricApi.openScreen(screen);
+            //fabric.MuiFabricApi
+                    .openScreen(screen);
         }
     }
 
@@ -75,10 +78,8 @@ public class SquarefulHelperScreenMUI extends Fragment {
                 });
 
                 exitButton.setOnClickListener((v) -> {
-                    //? < 1.21.2
-                    Minecraft.getInstance().tell(
-                    //? >= 1.21.2
-                    //Minecraft.getInstance().schedule(
+                    Tell.tell(
+                            Minecraft.getInstance(),
                             () -> Minecraft.getInstance().setScreen(null)
                     );
                 });
@@ -156,10 +157,10 @@ public class SquarefulHelperScreenMUI extends Fragment {
                 var b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
 
                 //? !1.21.3 {
-                ToggleButton btn2;
+                /*ToggleButton btn2;
                 btn2 = new ToggleButton(requireContext());
-                //? } else {
-                /*CCBTweaksToggleButton btn2;
+                *///? } else {
+                CCBTweaksToggleButton btn2;
                 btn2 = new CCBTweaksToggleButton(requireContext());
                 btn2.setBackground(new Drawable() {
                     @Override
@@ -174,7 +175,7 @@ public class SquarefulHelperScreenMUI extends Fragment {
                         canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
                     }
                 });
-                *///? }
+                //? }
 
                 btn2.setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
 
@@ -184,9 +185,9 @@ public class SquarefulHelperScreenMUI extends Fragment {
                     b.set(checked);
                     b.save();
                     //? !1.21.3
-                    ((ToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
+                    //((ToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
                     //? 1.21.3
-                    //((CCBTweaksToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
+                    ((CCBTweaksToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
                 });
                 view.addView(btn2/*, j + 4*/);//addView(btn2);
             }
@@ -195,4 +196,10 @@ public class SquarefulHelperScreenMUI extends Fragment {
         return view;
     }
 }
+//? } else {
+/*public class SquarefulHelperScreenMUI {
+    public static void open() {
+        Minecraft.getInstance().setScreen(new SquarefulHelperScreen(Minecraft.getInstance().screen));
+    }
+}*/
 //? }

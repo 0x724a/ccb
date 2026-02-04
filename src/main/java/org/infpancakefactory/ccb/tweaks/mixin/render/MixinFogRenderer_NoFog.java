@@ -12,7 +12,7 @@ import com.mojang.blaze3d.buffers.GpuBuffer;
 import net.minecraft.client.renderer.FogRenderer;
 
 //? >= 1.21.2 && <1.21.11
-//import net.minecraft.client.renderer.FogParameters;
+import net.minecraft.client.renderer.FogParameters;
 //? < 1.21.11
 import net.minecraft.client.renderer.FogRenderer;
 //? >= 1.20.1
@@ -51,16 +51,16 @@ public class MixinFogRenderer_NoFog {
     //? <1.20.1
     //private static void noFog(Camera activeRenderInfo, FogRenderer.FogMode fogType, float farPlaneDistance, boolean nearFog, Operation<Void> original) {
     //? >= 1.20.1 && <1.21.2
-    private static void noFog(Camera camera, FogRenderer.FogMode fogMode, float farPlaneDistance, boolean shouldCreateFog, float partialTick, Operation<Void> original) {
+    //private static void noFog(Camera camera, FogRenderer.FogMode fogMode, float farPlaneDistance, boolean shouldCreateFog, float partialTick, Operation<Void> original) {
     //? >= 1.21.2 && < 1.21.11
-    //private static FogParameters noFog(Camera camera, FogRenderer.FogMode fogMode, Vector4f fogColor, float renderDistance, boolean isFoggy, float partialTick, Operation<FogParameters> original) {
+    private static FogParameters noFog(Camera camera, FogRenderer.FogMode fogMode, Vector4f fogColor, float renderDistance, boolean isFoggy, float partialTick, Operation<FogParameters> original) {
     //? >= 1.21.11
     //private Vector4f noFog(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, Operation<Vector4f> original) {
         if (ClientConfig.NO_FOG_ENABLED.get()) {
             //? < 1.21.2
-            RenderSystem.setShaderFogStart(Float.MAX_VALUE);
+            //RenderSystem.setShaderFogStart(Float.MAX_VALUE);
             //? >= 1.21.2 && < 1.21.11
-            //RenderSystem.setShaderFog(FogParameters.NO_FOG);
+            RenderSystem.setShaderFog(FogParameters.NO_FOG);
             //? >= 1.21.11 {
             /*fogEnabled = false;
             return original.call(camera, renderDistanceInChunks, deltaTracker, darkenWorldAmount, level);
@@ -70,16 +70,16 @@ public class MixinFogRenderer_NoFog {
             //? <1.20.1
             //original.call(activeRenderInfo, fogType, farPlaneDistance, nearFog);
             //? >= 1.20.1 && < 1.21.2
-            original.call(camera, fogMode, farPlaneDistance, shouldCreateFog, partialTick);
+            //original.call(camera, fogMode, farPlaneDistance, shouldCreateFog, partialTick);
             //? >= 1.21.2 && < 1.21.11
-            //original.call(camera, fogMode, fogColor, renderDistance, isFoggy, partialTick);
+            original.call(camera, fogMode, fogColor, renderDistance, isFoggy, partialTick);
             //? >1.21.11 {
             /*fogEnabled = true;
             original.call(camera, renderDistanceInChunks, deltaTracker, darkenWorldAmount, level);
             *///? }
         }
         //? >= 1.21.2 && < 1.21.11
-        //return FogParameters.NO_FOG;
+        return FogParameters.NO_FOG;
         //? >= 1.21.11
         //return original.call(camera, renderDistanceInChunks, deltaTracker, darkenWorldAmount, level);
     }
@@ -99,9 +99,9 @@ public class MixinFogRenderer_NoFog {
         //private void noFog(FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker, Operation<Void> original) {
             if (ClientConfig.NO_FOG_ENABLED.get()) {
                 //? < 1.21.2
-                RenderSystem.setShaderFogStart(Float.MAX_VALUE);
+                //RenderSystem.setShaderFogStart(Float.MAX_VALUE);
                 //? >= 1.21.2 && < 1.21.11
-                //RenderSystem.setShaderFog(FogParameters.NO_FOG);
+                RenderSystem.setShaderFog(FogParameters.NO_FOG);
             } else {
                 //? < 1.21.11
                 original.call(p_234194_, p_234195_, p_234196_, p_234197_, p_234198_);
@@ -126,9 +126,9 @@ public class MixinFogRenderer_NoFog {
         //private void noFog(FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker, Operation<Void> original) {
             if (ClientConfig.NO_FOG_ENABLED.get()) {
                 //? < 1.21.2
-                RenderSystem.setShaderFogStart(Float.MAX_VALUE);
+                //RenderSystem.setShaderFogStart(Float.MAX_VALUE);
                 //? >= 1.21.2 && < 1.21.11
-                //RenderSystem.setShaderFog(FogParameters.NO_FOG);
+                RenderSystem.setShaderFog(FogParameters.NO_FOG);
             } else {
                 //? < 1.21.11
                 original.call(p_234194_, p_234195_, p_234196_, p_234197_, p_234198_);

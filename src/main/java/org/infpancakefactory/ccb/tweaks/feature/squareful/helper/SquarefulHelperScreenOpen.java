@@ -34,6 +34,7 @@ import net.minecraftforge.fml.common.Mod;
 import org.infpancakefactory.ccb.api.general.resource.resourcelocation.CCBAPIResourceLocation;
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.infpancakefactory.ccb.tweaks.api.Platform;
+import org.infpancakefactory.ccb.tweaks.compat.minecraft.Tell;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.constant.resourcelocation.ModResourceLocation;
 import org.infpancakefactory.ccb.tweaks.gui.feature.squarefulhelper.SquarefulHelperScreen;
@@ -107,17 +108,13 @@ public class SquarefulHelperScreenOpen {
 
     }*///? }
     public static void openScreen(boolean keyDown) {
-        if (keyDown && !(Minecraft.getInstance().screen instanceof SquarefulHelperScreen)) {//? < 1.21.3
-            Minecraft.getInstance().tell(() -> {
-            //? >= 1.21.3
-            //Minecraft.getInstance().schedule(() -> {
-                if (Platform.INSTANCE.isModLoaded("modernui")) {//? !(1.21.5 || 1.21.11 || 26.1 || 1.18.2)
+        var mc = Minecraft.getInstance();
+        if (keyDown && !(mc.screen instanceof SquarefulHelperScreen)) {
+            Tell.tell(mc, () -> {
+                if (Platform.INSTANCE.isModLoaded("modernui"))
                     SquarefulHelperScreenMUI.open();
-                } else {
-                    Minecraft.getInstance().setScreen(
-                            new SquarefulHelperScreen(Minecraft.getInstance().screen)
-                    );
-                }
+                else
+                    mc.setScreen(new SquarefulHelperScreen(Minecraft.getInstance().screen));
             });
         }
     }

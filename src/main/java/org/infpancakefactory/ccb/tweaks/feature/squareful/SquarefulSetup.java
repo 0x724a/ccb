@@ -194,12 +194,12 @@ public class SquarefulSetup {
             }
             if (i == nameof6_altPainting) {
                 Fs.dirCopy(altPainting_unzipDir + "assets/", mainPack_unzipDir + "assets/");
-                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature " + i + ": altPainting Enabled");
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature {}: altPainting Enabled", i);
                 Fs.removeFiles(altPainting_unzipDir);
             }
 
             if (i == nameof7_mainPack020501_oldPolished) {
-                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature " + i + ": oldPolished In Progress...");
+                CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Feature {}: oldPolished In Progress...", i);
                 // model andesite
                 var double_polished_andesite_slab = "assets/minecraft/models/block/double_polished_andesite_slab.json";
                 var polished_andesite_slab = "assets/minecraft/models/block/double_polished_andesite_slab.json";
