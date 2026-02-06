@@ -2,13 +2,11 @@ package org.infpancakefactory.ccb.tweaks.gui.feature.squarefulhelper;
 
 //? >= 1.20.1
 import net.minecraft.client.gui.GuiGraphics;
+//? <1.20.1
+//import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-
-//? neoforge || (>= 1.20.2 && fabric) {
-//? } else
-//import net.minecraftforge.common.ForgeConfigSpec;
 
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.feature.squareful.SquarefulSetup;
@@ -32,7 +30,7 @@ public class SquarefulHelperScreen extends Screen {
         super(Component.nullToEmpty("CCB Mod Squareful Helper"));
         lastScreen = last;
     }
-    Button exit, startButton, downloadPack;
+    Button exit, startButton;
 
 
     public static class ButtonPos {
@@ -72,12 +70,6 @@ public class SquarefulHelperScreen extends Screen {
                 }
         );
 
-//        exit = Button.builder(Component.nullToEmpty("exit"), button -> {
-//                    this.onClose();
-//                    this.removed();
-//                })
-//                .bounds(20, height - 40, width / 3, 20)
-//                .build();
         for (int j = 0, configListSize = SquarefulHelperConfig.CONFIG.booleanConfigList.size(); j < configListSize; j++) {
             var b = SquarefulHelperConfig.CONFIG.booleanConfigList.get(j);
             var btnPos = buttonPosGet();
@@ -90,14 +82,12 @@ public class SquarefulHelperScreen extends Screen {
                     button.setMessage(Component.nullToEmpty(b.getPath().get(b.getPath().size() - 1) + ": " + b.get()));
                 }
             };
-            Button btn =  ModCommonButton.buildFromInit(
+            Button btn = ModCommonButton.buildFromInit(
                     btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height,
                     Component.nullToEmpty(b.getPath().get(b.getPath().size() - 1) + ": " + b.get()),
                     btnFunc
             );
-//            Button btn = Button.builder(Component.nullToEmpty(b.getPath().get(b.getPath().size() - 1) + ": " + b.get()), btnFunc)
-//                    .bounds(btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height)
-//                    .build();
+
             buttons.add(btn);
         }
         var btnPos = buttonPosGet();
@@ -111,30 +101,14 @@ public class SquarefulHelperScreen extends Screen {
                     button.setMessage(Component.nullToEmpty("start: failed"));
             }
         };
+
         startButton =  ModCommonButton.buildFromInit(
                 btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height,
                 Component.nullToEmpty("startProgress"),
                 startFunc
         );
-//        startButton = Button.builder(Component.nullToEmpty("startProgress"), startFunc)
-//                .bounds(btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height)
-//                .build();
-        buttons.add(startButton);
-        //btnPos = buttonPosGet();
-//        downloadPack = ModCommonButton.buildFromInit(
-//                btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height,
-//                Component.nullToEmpty("downloadPack"),
-//                button -> {
-//                    SquarefulSetup.downloadPath();
-//                }
-//        );
 
-//        downloadPack = Button.builder(Component.nullToEmpty("downloadPack"), button -> {
-//                    SquarefulSetup.downloadPath();
-//                })
-//                .bounds(btnPos.xPos, btnPos.yPos, btnPos.width, btnPos.height)
-//                .build();
-        //buttons.add(downloadPack);
+        buttons.add(startButton);
 
         var clear = ModCommonButton.buildFromInit(
                 20, height - 70, width / 3, 20,
