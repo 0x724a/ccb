@@ -22,7 +22,7 @@ public class Download {
             dl.b = b;
             dl.link = link;
             dl.fileName = fileName;
-            dl.dir = fileName;
+            dl.dir = dir;
             return dl;
         }
 
@@ -32,8 +32,8 @@ public class Download {
         String link;
 
         public boolean ifFailedPrint() {
-            if (b)
-                CommonEntrypoint.LOG.error(MarkerFactory.getMarker("Download"), "Download Failed: as: {} from link: {}", dir + fileName , link);
+            if (!b)
+                CommonEntrypoint.LOG.error(MarkerFactory.getMarker("Download"), "Download Failed -> as {} | from link {}", dir + fileName , link);
             return b;
         }
     }
@@ -78,6 +78,8 @@ public class Download {
             try {
                 Files.createDirectory(Paths.get(System.getProperty("user.dir") + a.dir));
             } catch (IOException ignored) {
+
+            } finally {
                 try (
                         InputStream in = new URL(a.link).openStream();
                         FileOutputStream out = new FileOutputStream(System.getProperty("user.dir") + a.dir + a.fileName);
@@ -88,6 +90,7 @@ public class Download {
                         out.write(buffer, 0, bytesRead);
                     }
                 } catch (IOException e) {
+                    //e.printStackTrace();
                     return DownloadResult.from(false, a.dir, a.fileName, a.link);
                 }
             }

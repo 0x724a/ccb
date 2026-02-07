@@ -19,7 +19,7 @@ public class SquarefulSetup {
     private static final Marker MARKER = org.slf4j.MarkerFactory.getMarker( "SquarefulHelper");
     public static String dir = "/squareful/";
 
-    public static String mainPack_DownloadLink = "https://cdn-alt.modrinth.com/data/rq4lDGdf/versions/8ZptoSaE/Squareful%E6%96%B9%E7%BA%B9v26.0.5.zip";
+    public static String mainPack_DownloadLink = "https://cdn.modrinth.com/data/rq4lDGdf/versions/8ZptoSaE/Squareful%E6%96%B9%E7%BA%B9v26.0.5.zip";
     public static String mainPack_zipFileName = "main_pack.zip";
     public static String mainPack_unzipDir = "/squareful/main_pack_files/";
 
@@ -66,6 +66,7 @@ public class SquarefulSetup {
                         Download.DownloadInput.from(dir, hollowShulker_zipFileName, hollowShulker_DownloadLink),
                         Download.DownloadInput.from(dir, altPainting_zipFileName, altPainting_DownloadLink)
                 );
+
         var r = Download.downloadToPath(downloadInputList);
         return r.ifFailedPrint();
     }
@@ -149,6 +150,9 @@ public class SquarefulSetup {
             if (i <= 10012048 && i >= 10000000)
                 Fs.dirCopy("/squareful/main_pack_files/format_48", mainPack_unzipDir);
 
+            if (i <= 10012156 && i >= 10000000)
+                Fs.dirCopy("/squareful/main_pack_files/format_48", mainPack_unzipDir);
+
             if (i <= 10012042 && i >= 10000000)
                 Fs.dirCopy("/squareful/main_pack_files/format_42", mainPack_unzipDir);
 
@@ -160,14 +164,6 @@ public class SquarefulSetup {
 
             if (i <= 10012001 && i >= 10000000) {
                 Fs.dirCopy("/squareful/main_pack_files/older_version/1.20.1", mainPack_unzipDir);
-                File file = new File(mainPack_unzipDir + "pack.mcmeta"); // 替换为你的文件路径
-                try {
-                    List<String> lines = Files.readAllLines(Paths.get(System.getProperty("user.dir") + file));
-                    lines.set(2, "    \"pack_format\": 15,"); // 修改第3行（索引从0开始）
-                    Files.write(Paths.get(System.getProperty("user.dir") + file), lines);
-                } catch (IOException e) {
-                    CommonEntrypoint.LOG.error(MARKER, "The Squareful 1.20.1 and older process is failed.");
-                }
             }
 
             if (i <= 10011903 && i >= 10000000)

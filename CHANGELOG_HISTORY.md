@@ -1,3 +1,8 @@
+ver > Squareful Helper Errored < 1.0.0-beta.22  
+feat > Added Squareful Helper Error Process.  
+fix > As Internet Error, Squareful Helper Are Not Error.  
+feat > Squareful Helper Log.
+
 Fabricated 1182 - Ver. 1.0.0-beta.21  
 Now, Support 1.18.2 Fabric, 1.20.1 Fabric, 1.21.11 Fabric
 
