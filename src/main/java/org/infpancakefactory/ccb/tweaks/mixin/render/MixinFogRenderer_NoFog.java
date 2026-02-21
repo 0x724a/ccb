@@ -49,13 +49,13 @@ public class MixinFogRenderer_NoFog {
     *///? }
     @WrapMethod(method = {"setupFog"})
     //? <1.20.1
-    //private static void noFog(Camera activeRenderInfo, FogRenderer.FogMode fogType, float farPlaneDistance, boolean nearFog, Operation<Void> original) {
+    //private static void ccbTweaks$noFog(Camera activeRenderInfo, FogRenderer.FogMode fogType, float farPlaneDistance, boolean nearFog, Operation<Void> original) {
     //? >= 1.20.1 && <1.21.2
-    private static void noFog(Camera camera, FogRenderer.FogMode fogMode, float farPlaneDistance, boolean shouldCreateFog, float partialTick, Operation<Void> original) {
+    private static void ccbTweaks$noFog(Camera camera, FogRenderer.FogMode fogMode, float farPlaneDistance, boolean shouldCreateFog, float partialTick, Operation<Void> original) {
     //? >= 1.21.2 && < 1.21.11
-    //private static FogParameters noFog(Camera camera, FogRenderer.FogMode fogMode, Vector4f fogColor, float renderDistance, boolean isFoggy, float partialTick, Operation<FogParameters> original) {
+    //private static FogParameters ccbTweaks$noFog(Camera camera, FogRenderer.FogMode fogMode, Vector4f fogColor, float renderDistance, boolean isFoggy, float partialTick, Operation<FogParameters> original) {
     //? >= 1.21.11
-    //private Vector4f noFog(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, Operation<Vector4f> original) {
+    //private Vector4f ccbTweaks$noFog(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, Operation<Vector4f> original) {
         if (ClientConfig.NO_FOG_ENABLED.get()) {
             //? < 1.21.2
             RenderSystem.setShaderFogStart(Float.MAX_VALUE);
@@ -96,7 +96,7 @@ public class MixinFogRenderer_NoFog {
         //? <1.21.11
         private void noFog(FogRenderer.FogData p_234194_, LivingEntity p_234195_, MobEffectInstance p_234196_, float p_234197_, float p_234198_, Operation<Void> original) {
         //? >=1.21.11
-        //private void noFog(FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker, Operation<Void> original) {
+        //private void ccbTweaks$noFog(FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker, Operation<Void> original) {
             if (ClientConfig.NO_FOG_ENABLED.get()) {
                 //? < 1.21.2
                 RenderSystem.setShaderFogStart(Float.MAX_VALUE);
@@ -121,9 +121,9 @@ public class MixinFogRenderer_NoFog {
         //? >= 1.20.1 {
         @WrapMethod(method = {"setupFog"})
         //? < 1.21.11
-        private void noFog(FogRenderer.FogData p_234194_, LivingEntity p_234195_, MobEffectInstance p_234196_, float p_234197_, float p_234198_, Operation<Void> original) {
+        private void ccbTweaks$noFog(FogRenderer.FogData p_234194_, LivingEntity p_234195_, MobEffectInstance p_234196_, float p_234197_, float p_234198_, Operation<Void> original) {
         //? >= 1.21.11
-        //private void noFog(FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker, Operation<Void> original) {
+        //private void ccbTweaks$noFog(FogData fog, Camera camera, ClientLevel level, float renderDistance, DeltaTracker deltaTracker, Operation<Void> original) {
             if (ClientConfig.NO_FOG_ENABLED.get()) {
                 //? < 1.21.2
                 RenderSystem.setShaderFogStart(Float.MAX_VALUE);

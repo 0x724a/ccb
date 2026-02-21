@@ -3,7 +3,7 @@ package org.infpancakefactory.ccb.tweaks.platform.neoforge;
 
 
 import net.neoforged.fml.loading.FMLEnvironment;
-import org.infpancakefactory.ccb.tweaks.api.Platform;
+import org.infpancakefactory.ccb.tweaks.Platform;
 import net.neoforged.fml.ModList;
 
 public class NeoForgePlatformImpl implements Platform {

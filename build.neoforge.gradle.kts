@@ -14,6 +14,7 @@ tasks.named<ProcessResources>("processResources") {
     val props = HashMap<String, String>().apply {
         this["version"] = prop("mod.version")
         this["minecraft"] = prop("deps.minecraft")
+        this["scminecraft"] = sc.current.version
         this["modgroup"] = prop("mod.group")
         this["modid"] = prop("mod.id")
         this["modname"] = prop("mod.name")
@@ -83,8 +84,7 @@ neoForge {
     version = property("deps.neoforge") as String
     validateAccessTransformers = true
 
-    /*if (property("deps.minecraft") == "1.21.1")*/
-        accessTransformers.from("../../src/main/resources/META-INF/${property("deps.minecraft")}-accesstransformer.cfg")
+    accessTransformers.from("../../src/main/resources/META-INF/${sc.current.version}-accesstransformer.cfg")
 
     if (hasProperty("deps.parchment")) parchment {
         val (mc, ver) = (property("deps.parchment") as String).split(':')

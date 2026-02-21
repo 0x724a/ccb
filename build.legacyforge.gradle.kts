@@ -80,7 +80,7 @@ legacyForge {
     }
 
     accessTransformers {
-        accessTransformers.from("../../src/main/resources/META-INF/${property("deps.minecraft")}-accesstransformer.cfg")
+        accessTransformers.from("../../src/main/resources/META-INF/${sc.current.version}-accesstransformer.cfg")
     }
 
     runs {

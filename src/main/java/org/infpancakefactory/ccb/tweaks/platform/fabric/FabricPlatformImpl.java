@@ -4,7 +4,7 @@
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.loader.api.FabricLoader;
-import org.infpancakefactory.ccb.tweaks.api.Platform;
+import org.infpancakefactory.ccb.tweaks.Platform;
 
 public class FabricPlatformImpl implements Platform {
 

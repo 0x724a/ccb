@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.Mixin;
 public class MixinBlockElement_AnyRotation {
     //? < 1.21.9 {
     @WrapMethod(method = "getAngle")
-    public float getAngle(JsonObject json, Operation<Float> original) {
+    public float ccbTweaks$getAngle(JsonObject json, Operation<Float> original) {
         if (ClientConfig.UNLOCK_MODEL_ROTATION.get()) {
             return GsonHelper.getAsFloat(json, "angle");
         } else return original.call(json);

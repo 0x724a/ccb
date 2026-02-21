@@ -28,7 +28,6 @@ import net.neoforged.fml.config.ModConfig;
 *///? }
 //? fabric && <1.19.3
 //import net.minecraftforge.api.ModLoadingContext;
-import org.infpancakefactory.ccb.tweaks.api.Platform;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -54,9 +53,9 @@ public class CommonEntrypoint {
             String modId,
             ModConfig.Type type,
             //? legacyforge || (<1.20.2 && fabric)
-            //ForgeConfigSpec spec,
+            ForgeConfigSpec spec,
             //? neoforge || (>= 1.20.2 && fabric)
-            ModConfigSpec spec,
+            //ModConfigSpec spec,
             String fileName
     ) {
         //? fabric && >=1.20.2 && <1.21.5

@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(BrandingControl.class)
 public class MixinBrandingControl_ClientServerBrand {
     @WrapMethod(method = "getClientBranding")
-    private static String client(Operation<String> original){
+    private static String ccbTweaks$client(Operation<String> original){
         try {
             final String a = ClientConfig.CLIENT_BRAND.get();
             if (!a.equals("neoforge"))
@@ -34,7 +34,7 @@ public class MixinBrandingControl_ClientServerBrand {
     @Mixin(MinecraftServer.class)
     public static class MCSMixin_ServerBrand {}
     @WrapMethod(method = "getServerBranding")
-    private static String server(Operation<String> original){
+    private static String ccbTweaks$server(Operation<String> original){
         try {
             final String a = Config.SERVER_BRAND.get();
             if (!a.equals("neoforge"))
@@ -49,7 +49,7 @@ public class MixinBrandingControl_ClientServerBrand {
 /*@Mixin(ClientBrandRetriever.class)
 public class MixinBrandingControl_ClientServerBrand {
     @WrapMethod(method = "getClientModName", require = 0)
-    private static String a(Operation<String> original){
+    private static String ccbTweaks$a(Operation<String> original){
         try {
             return ClientConfig.CLIENT_BRAND.get();
         } catch (Throwable t) {
@@ -60,9 +60,9 @@ public class MixinBrandingControl_ClientServerBrand {
     public static class MCSMixin_ServerBrand {
         @WrapMethod(method = "getServerModName", require = 0)
         //? < 1.21.4
-        private String a(Operation<String> original) {
+        private String ccbTweaks$a(Operation<String> original) {
         //? >= 1.21.4
-        //private String a(Operation<String> original) {
+        //private String ccbTweaks$a(Operation<String> original) {
             try {
                 return Config.SERVER_BRAND.get();
             } catch (Throwable t) {

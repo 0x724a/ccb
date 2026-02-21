@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class MixinTripWireHookBlock_StringUnpatched {
     //? if < 1.21.2 && (neoforge || legacyforge) {
     @ModifyExpressionValue(method = "calculateState", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isAir()Z"))
-    private static boolean C(boolean original) {
+    private static boolean ccbTweaks$C(boolean original) {
         if (Config.VANILLA_STRING_TRIPWIRE_HOOK_ENABLED.get()) {
             return false;
         } else {

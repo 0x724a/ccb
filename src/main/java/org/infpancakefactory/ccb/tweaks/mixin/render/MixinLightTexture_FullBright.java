@@ -49,7 +49,7 @@ public abstract class MixinLightTexture_FullBright {
     @Unique
     private static final OptionInstance<Double> ccbTweaks$lightOption = new OptionInstance<>("options.gamma", OptionInstance.noTooltip(), (p_231913_, p_231914_) -> Options.genericValueLabel(p_231913_, (int)(15 * (double)100.0F)), OptionInstance.UnitDouble.INSTANCE, (double)15F, (p_325913_) -> {});
     @WrapOperation(method = "updateLightTexture", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Options;gamma()Lnet/minecraft/client/OptionInstance;"))
-    private OptionInstance<Double> full(Options instance, Operation<OptionInstance<Double>> original) {
+    private OptionInstance<Double> ccbTweaks$full(Options instance, Operation<OptionInstance<Double>> original) {
         if (ClientConfig.FULL_BRIGHT_ENABLED.get()){
             return ccbTweaks$lightOption;
         }
@@ -66,7 +66,7 @@ public abstract class MixinLightTexture_FullBright {
     @Shadow @Final private DynamicTexture lightTexture;
 
     @WrapMethod(method = "updateLightTexture")
-    public void updateLightTexture(float partialTicks, Operation<Void> original) {
+    public void ccbTweaks$updateLightTexture(float partialTicks, Operation<Void> original) {
         if (this.updateLightTexture) {
             this.updateLightTexture = false;
             this.minecraft.getProfiler().push("lightTex");
@@ -158,7 +158,7 @@ public abstract class MixinLightTexture_FullBright {
     @Shadow private float blockLightFlicker;
 
     @WrapMethod(method = "extract")
-    private void full(LightmapRenderState renderState, float partialTicks, Operation<Void> original) {
+    private void ccbTweaks$full(LightmapRenderState renderState, float partialTicks, Operation<Void> original) {
         if (ClientConfig.FULL_BRIGHT_ENABLED.get()){
             renderState.needsUpdate = this.needsUpdate;
             if (this.needsUpdate) {

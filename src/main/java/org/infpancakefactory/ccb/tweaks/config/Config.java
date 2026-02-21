@@ -3,7 +3,7 @@ package org.infpancakefactory.ccb.tweaks.config;
 import net.neoforged.neoforge.common.ModConfigSpec;
 //? legacyforge || (<1.20.2 && fabric)
 //import net.minecraftforge.common.ForgeConfigSpec;
-import org.infpancakefactory.ccb.tweaks.api.Platform;
+import org.infpancakefactory.ccb.tweaks.Platform;
 
 public class Config {
     public static AutoSettingConfig CONFIG = new AutoSettingConfig();

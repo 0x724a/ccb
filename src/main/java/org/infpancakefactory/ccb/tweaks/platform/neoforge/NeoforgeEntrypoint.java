@@ -8,12 +8,17 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.common.NeoForge;
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import net.neoforged.fml.common.Mod;
+import org.infpancakefactory.ccb.tweaks.auto.registry.command.RegistryClientCommand;
+import org.infpancakefactory.ccb.tweaks.auto.registry.command.RegistryCommand;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
+import org.infpancakefactory.ccb.tweaks.field.command.ModCommands;
 
+import java.util.Objects;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 
@@ -26,7 +31,11 @@ public class NeoforgeEntrypoint {
         if (FMLEnvironment.dist == Dist.CLIENT)
         //? >= 1.21.11
         //if (FMLEnvironment.getDist() == Dist.CLIENT)
+        {
             container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+            NeoForge.EVENT_BUS.register(ModCommands.clientRegister);
+            NeoForge.EVENT_BUS.register(new RegistryClientCommand());
+        }
         container.registerConfig(ModConfig.Type.COMMON, Config.CONFIG.CONFIG, CommonEntrypoint.MOD_ID + "-common.toml");
         container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, CommonEntrypoint.MOD_ID + "-client.toml");
         container.registerConfig(ModConfig.Type.CLIENT, SquarefulHelperConfig.CONFIG.CONFIG, CommonEntrypoint.MOD_ID + "_squareful-client.toml");

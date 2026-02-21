@@ -74,7 +74,7 @@ println("Is Stable: $isStable")
 
 loom {
     accessWidenerPath =
-        rootProject.file("src/main/resources/${property("deps.minecraft")}-${property("mod.id")}.accesswidener")
+        rootProject.file("src/main/resources/${sc.current.version}-${property("mod.id")}.accesswidener")
     runs {
         /*"clientLogin" {
             "client"()
@@ -190,6 +190,8 @@ tasks {
         into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
         dependsOn("build")
     }
+
+    named("processResources").configure { dependsOn("stonecutterGenerate") }
 }
 
 java {

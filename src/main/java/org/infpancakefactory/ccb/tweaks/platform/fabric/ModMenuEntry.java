@@ -5,7 +5,7 @@
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 import net.minecraft.client.gui.screens.Screen;
-import org.infpancakefactory.ccb.tweaks.gui.config.ConfigScreen;
+import org.infpancakefactory.ccb.tweaks.client.gui.config.ConfigScreen;
 
 public class ModMenuEntry implements ModMenuApi {
     @Override

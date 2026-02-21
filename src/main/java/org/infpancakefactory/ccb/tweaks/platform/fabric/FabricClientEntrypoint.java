@@ -8,21 +8,25 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 /*import net.minecraft.client.Minecraft;
 
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
-import org.infpancakefactory.ccb.tweaks.client.PressButtonEvent;
-import org.infpancakefactory.ccb.tweaks.gui.config.ConfigScreen;
-import org.infpancakefactory.ccb.tweaks.feature.squareful.helper.SquarefulHelperScreenOpen;
+import org.infpancakefactory.ccb.tweaks.auto.registry.command.RegistryClientCommand;
+import org.infpancakefactory.ccb.tweaks.client.feature.hudactions.ReleaseMouseEvent;
+import org.infpancakefactory.ccb.tweaks.client.gui.config.ConfigScreen;
+import org.infpancakefactory.ccb.tweaks.client.feature.squareful.helper.SquarefulHelperScreenOpen;
 
 import static org.infpancakefactory.ccb.tweaks.CommonEntrypoint.MOD_ID;
 import net.fabricmc.api.ClientModInitializer;
+import org.infpancakefactory.ccb.tweaks.field.command.ModCommands;
 
 public class FabricClientEntrypoint implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         CommonEntrypoint.LOG.info("Initializing {} Client", MOD_ID);
         CommonEntrypoint.clientInit();
-        PressButtonEvent.releaseMouseEventRegistry();
+        ReleaseMouseEvent.releaseMouseEventRegistry();
         SquarefulHelperScreenOpen.actionRegistry();
+        ModCommands.clientRegister.registryFabric();
         *///? }
+
         //? fabric && >= 1.20 {
         /*ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
                 dispatcher.register(ClientCommandManager.literal("ccbtweaksclient")

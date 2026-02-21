@@ -70,7 +70,7 @@ public class MixinChunkBorderRenderer {
                     to = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/debug/ChunkBorderRenderer;CELL_BORDER:I", ordinal = 0)
             ), require = 0
     )
-    private VertexConsumer isCameraChunk(VertexConsumer instance, Matrix4f pose, float x, float y, float z, Operation<VertexConsumer> original, @Local(ordinal = 0) int k, @Local(ordinal = 1) int l) {
+    private VertexConsumer ccbTweaks$isCameraChunk(VertexConsumer instance, Matrix4f pose, float x, float y, float z, Operation<VertexConsumer> original, @Local(ordinal = 0) int k, @Local(ordinal = 1) int l) {
         if (!first){
             final Optional<IModInfo> info = ModList.get().getMods().stream()
                 .filter(info1 -> info1.getModId().equals("iris"))
@@ -112,7 +112,7 @@ public class MixinChunkBorderRenderer {
                     to = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/MultiBufferSource;getBuffer(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;", ordinal = 1)
             ), require = 0
     )
-    private VertexConsumer isSubChunkBorder(VertexConsumer instance, Matrix4f pose, float x, float y, float z, Operation<VertexConsumer> original, @Local(ordinal = 0) int k) {
+    private VertexConsumer ccbTweaks$isSubChunkBorder(VertexConsumer instance, Matrix4f pose, float x, float y, float z, Operation<VertexConsumer> original, @Local(ordinal = 0) int k) {
         if (enabled) {
             if (k % 16 != 0) {
                 return instance.addVertex(pose, x, y, z);

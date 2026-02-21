@@ -6,7 +6,7 @@
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLEnvironment;
-import org.infpancakefactory.ccb.tweaks.api.Platform;
+import org.infpancakefactory.ccb.tweaks.Platform;
 
 public class LegacyForgePlatformImpl implements Platform {
 
