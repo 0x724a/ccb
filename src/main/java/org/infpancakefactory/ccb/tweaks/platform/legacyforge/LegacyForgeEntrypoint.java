@@ -17,6 +17,7 @@ import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.infpancakefactory.ccb.tweaks.client.gui.config.ConfigScreen;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.field.command.ModCommands;
+import org.infpancakefactory.ccb.tweaks.field.registry.LegacyForgeRegistry;
 
 @Mod(CommonEntrypoint.MOD_ID)
 public class LegacyForgeEntrypoint {
@@ -32,8 +33,8 @@ public class LegacyForgeEntrypoint {
             ModLoadingContext
                     .get()
                     .registerExtensionPoint(FACTORY.getClass(), () -> FACTORY);
-            MinecraftForge.EVENT_BUS.register(ModCommands.clientRegister);
         }
+        LegacyForgeRegistry.registry(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static Screen openScreen(Minecraft mc, Screen now) {

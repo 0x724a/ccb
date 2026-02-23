@@ -1,3 +1,5 @@
+ver > 26.1 Snapshot 4 Support < 1.0.0-beta.25
+
 ver > Large Little < 1.0.0-beta.24  
 fix > modify mixins added ccbtweaks$ to help debug.  
 struct > mov api/ to tweaks/api  

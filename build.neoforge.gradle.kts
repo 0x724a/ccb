@@ -313,8 +313,8 @@ publishMods {
     additionalFiles.from(tasks.named<org.gradle.jvm.tasks.Jar>("sourcesJar").map { it.archiveFile.get() })
 
     type = BETA
-    displayName = "${property("mod.name")} ${property("mod.version")} for ${stonecutter.current.version} Neoforge"
-    version = "${property("mod.version")}+${property("deps.minecraft")}-neoforge"
+    displayName = "${property("mod.name")} ${property("mod.version")} for ${stonecutter.current.version} NeoForge"
+    version = "${property("mod.version")}+${property("deps.minecraft")}-" + loaderName
     if (sc.eval(sc.current.version, "1.21.1")) {
         changelog = provider { rootProject.file("CHANGELOG.md").readText() }
     } else changelog = ""
@@ -327,11 +327,11 @@ publishMods {
         if (providers.environmentVariable("MODRINTH_TOKEN").isPresent)
             accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         else accessToken = env.MODRINTH_API_KEY.orNull()
-        if (sc.eval(sc.current.version, "!26.1"))
+        if (sc.eval(sc.current.version, "!=26.1"))
             minecraftVersions.add(stonecutter.current.version)
         else minecraftVersions.add("26.1-snapshot-4")
         minecraftVersions.addAll(additionalVersions)
-        if (sc.eval(sc.current.version, "!=1.21.5")) optional("modern-ui")
+        if (sc.eval(sc.current.version, "!=1.21.5 <1.21.11")) optional("modern-ui")
     }
 
     curseforge {
@@ -339,7 +339,7 @@ publishMods {
         if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
             accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
         } else accessToken = env.CURSEFORGE_API_KEY.orNull()
-        if (sc.eval(sc.current.version, "!26.1"))
+        if (sc.eval(sc.current.version, "!=26.1"))
             minecraftVersions.add(stonecutter.current.version)
         else minecraftVersions.add("26.1-snapshot")
         minecraftVersions.addAll(additionalVersions)

@@ -40,4 +40,7 @@
   "tweaks.ccb.org.infpancakefactory.settings.unlock_model_rotation.tooltip": "Unlock Model Rotation",
   "tweaks.ccb.org.infpancakefactory.settings.squarefulhelper/hollow_shulker": "Hollow Shulker",
   "tweaks.ccb.org.infpancakefactory.settings.squarefulhelper/hollow_shulker.tooltip": "Hollow Shulker",
+  "key.category.ccbtweaks.mod.category": "CCB Tweaks Buttons",
+  "key.category.ccbtweaks.squarefulhelper.open": "Goto Squareful Helper Screen",
+  "key.category.ccbtweaks.hudactions": "HUD Actions / Release Mouse"
 }

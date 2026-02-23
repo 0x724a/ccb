@@ -53,9 +53,9 @@ public class CommonEntrypoint {
             String modId,
             ModConfig.Type type,
             //? legacyforge || (<1.20.2 && fabric)
-            ForgeConfigSpec spec,
+            //ForgeConfigSpec spec,
             //? neoforge || (>= 1.20.2 && fabric)
-            //ModConfigSpec spec,
+            ModConfigSpec spec,
             String fileName
     ) {
         //? fabric && >=1.20.2 && <1.21.5

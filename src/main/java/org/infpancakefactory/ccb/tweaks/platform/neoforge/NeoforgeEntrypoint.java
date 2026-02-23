@@ -17,6 +17,7 @@ import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.field.command.ModCommands;
+import org.infpancakefactory.ccb.tweaks.field.registry.NeoForgeRegistry;
 
 import java.util.Objects;
 import java.util.jar.JarFile;
@@ -33,9 +34,8 @@ public class NeoforgeEntrypoint {
         //if (FMLEnvironment.getDist() == Dist.CLIENT)
         {
             container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-            NeoForge.EVENT_BUS.register(ModCommands.clientRegister);
-            NeoForge.EVENT_BUS.register(new RegistryClientCommand());
         }
+        NeoForgeRegistry.registry(container.getEventBus());
         container.registerConfig(ModConfig.Type.COMMON, Config.CONFIG.CONFIG, CommonEntrypoint.MOD_ID + "-common.toml");
         container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.CONFIG.CONFIG, CommonEntrypoint.MOD_ID + "-client.toml");
         container.registerConfig(ModConfig.Type.CLIENT, SquarefulHelperConfig.CONFIG.CONFIG, CommonEntrypoint.MOD_ID + "_squareful-client.toml");

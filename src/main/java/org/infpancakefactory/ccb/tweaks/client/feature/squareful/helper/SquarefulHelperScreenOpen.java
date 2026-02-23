@@ -38,55 +38,30 @@ import org.infpancakefactory.ccb.tweaks.compat.minecraft.Tell;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.client.gui.feature.squarefulhelper.SquarefulHelperScreen;
 import org.infpancakefactory.ccb.tweaks.client.gui.feature.squarefulhelper.SquarefulHelperScreenMUI;
+import org.infpancakefactory.ccb.tweaks.field.keymapping.ModKeyMappings;
 import org.infpancakefactory.ccb.tweaks.field.resourcelocation.ModResourceLocation;
 import org.lwjgl.glfw.GLFW;
-//? neoforge
-@EventBusSubscriber(value = Dist.CLIENT)
-//? legacyforge
-//@Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
-public class SquarefulHelperScreenOpen {
-    //? neoforge || legacyforge {
-    public static final Lazy<KeyMapping> KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN = Lazy.of(() -> new KeyMapping("key.press.ccbtweaks.squarefulhelper.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F10,
-            //? < 1.21.11
-            KeyMapping.CATEGORY_INTERFACE
-            //? >= 1.21.11
-            //new KeyMapping.Category((Identifier) ModResourceLocation.SQUAREFUL_HELPER)
-    ));
-    //? } else fabric {
-    /*public static final KeyMapping KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN = new KeyMapping("key.press.ccbtweaks.squarefulhelper.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F10,
-            //? <1.21.11
-            KeyMapping.CATEGORY_INTERFACE
-            //? >=1.21.11
-            //new KeyMapping.Category((Identifier) ModResourceLocation.SQUAREFUL_HELPER)
-    );
-    *///? }
-    //? if neoforge || legacyforge {
-    @SubscribeEvent()
-    public static void registerBindings(RegisterKeyMappingsEvent event) {
-        //? >=1.21.11
-        //KeyMapping.Category.register((Identifier) ModResourceLocation.SQUAREFUL_HELPER);
-        event.register(KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN.get());
-    }
 
-    @SubscribeEvent
+public class SquarefulHelperScreenOpen {
+
     //? neoforge
     public static void actionRegistry (ScreenEvent.KeyPressed.Post event) {
     //? legacyforge
     //public static void actionRegistry (ScreenEvent.KeyPressed event) {
+
+        //? neoforge || legacyforge {
         if (!ClientConfig.ALLOW_SQUAREFUL_HELPER_USES.get()) return;
-        var keyDown = KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN //? neoforge || legacyforge
-                            .get()
-                            //? < 1.21.11
-                            .matches(event.getKeyCode(), event.getScanCode());
-                            //? >= 1.21.11
-                            //.matches(new KeyEvent(event.getKeyCode(), event.getScanCode(), event.getModifiers()));
-        openScreen(keyDown);
-    }//? } else fabric {
-    /*public static void actionRegistry() {//? <1.21.11
-        KeyBindingRegistryImpl.addCategory("ccb.tweaks.screen.squarefulhelper");
+        var keyDown = ModKeyMappings.KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
+                //? < 1.21.11
+                .matches(event.getKeyCode(), event.getScanCode());
         //? >= 1.21.11
-        //KeyMapping.Category.register(ResourceLocationParse.fromNamespaceAndPath(CommonEntrypoint.MOD_ID, "screen/squarefulhelper"));
-        KeyBindingRegistryImpl.registerKeyBinding(KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN);
+        //.matches(new KeyEvent(event.getKeyCode(), event.getScanCode(), event.getModifiers()));
+        openScreen(keyDown);
+    }
+    //? }
+
+    //? fabric {
+    /*public static void actionRegistry() {
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             if (!ClientConfig.ALLOW_SQUAREFUL_HELPER_USES.get()) return;
             if (client.screen != null) {
@@ -95,7 +70,7 @@ public class SquarefulHelperScreenOpen {
                         //? >= 1.21.11
                         //screen, i
                 ) -> {
-                    var keyDown = KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
+                    var keyDown = ModKeyMappings.KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
                             .matches(
                                     i//? <1.21.11
                                     , i1

@@ -1,0 +1,27 @@
+package org.infpancakefactory.ccb.tweaks.field.keymapping;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import org.infpancakefactory.ccb.tweaks.auto.registry.keymapping.RegistryKeyMapping;
+import org.infpancakefactory.ccb.tweaks.field.languagekey.ModLanguageKey;
+import org.lwjgl.glfw.GLFW;
+
+public class ModKeyMappings {
+    public static RegistryKeyMapping registryKeyMapping = new RegistryKeyMapping();
+    public static final KeyMapping KEYMAPPING_RELEASE_MOUSE_KEY;
+    public static final KeyMapping KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN;
+    static {
+         KEYMAPPING_RELEASE_MOUSE_KEY = registryKeyMapping.add(new KeyMapping(
+                ModLanguageKey.HUD_ACTIONS,
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_LEFT_ALT,
+                ModKeyCategorys.CATEGORY_CCBTWEAKS.get()
+        ));
+         KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN = registryKeyMapping.add(new KeyMapping(
+                 ModLanguageKey.SQUAREFUL_HELPER_OPEN,
+                 InputConstants.Type.KEYSYM,
+                 GLFW.GLFW_KEY_F10,
+                 ModKeyCategorys.CATEGORY_CCBTWEAKS.get()
+        ));
+    }
+}
