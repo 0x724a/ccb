@@ -13,7 +13,6 @@ public class FabricClientEntrypoint implements ClientModInitializer {
     public void onInitializeClient() {
         CommonEntrypoint.LOG.info("Initializing {} Client", MOD_ID);
         CommonEntrypoint.clientInit();
-        SquarefulHelperScreenOpen.actionRegistry();
     }
 }
 *///? }

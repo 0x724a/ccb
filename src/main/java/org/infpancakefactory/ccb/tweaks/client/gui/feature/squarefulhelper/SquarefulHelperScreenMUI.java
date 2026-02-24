@@ -1,6 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.client.gui.feature.squarefulhelper;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 
 //? !(1.21.5 || 26.1 || 1.21.11 || 1.18.2) {
 import icyllis.arc3d.core.Color;
@@ -38,10 +39,10 @@ public class SquarefulHelperScreenMUI extends Fragment {
         System.gc();
     }
 
-    public static void open() {
+    public static void open(Screen screen2) {
         SquarefulHelperScreenMUI screen = new SquarefulHelperScreenMUI();
-        if (!(Minecraft.getInstance().screen instanceof MuiScreen muiScreen)) {
-            screen.last = Minecraft.getInstance().screen;
+        if (!(screen2 instanceof MuiScreen)) {
+            screen.last = screen2;
             icyllis.modernui.mc.
             //? legacyforge
             //forge.MuiForgeApi
@@ -199,8 +200,8 @@ public class SquarefulHelperScreenMUI extends Fragment {
 }
 //? } else {
 /*public class SquarefulHelperScreenMUI {
-    public static void open() {
-        Minecraft.getInstance().setScreen(new SquarefulHelperScreen(Minecraft.getInstance().screen));
+    public static void open(Screen screen) {
+        Minecraft.getInstance().setScreen(new SquarefulHelperScreen(screen));
     }
 }
 *///? }

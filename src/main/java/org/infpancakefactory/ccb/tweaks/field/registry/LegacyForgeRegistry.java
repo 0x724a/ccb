@@ -5,9 +5,8 @@ package org.infpancakefactory.ccb.tweaks.field.registry;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import org.infpancakefactory.ccb.tweaks.Platform;
-import org.infpancakefactory.ccb.tweaks.auto.registry.event.tick.RegistryClientTickEvent;
 import org.infpancakefactory.ccb.tweaks.field.command.ModCommands;
-import org.infpancakefactory.ccb.tweaks.field.event.ModClientTickEvents;
+import org.infpancakefactory.ccb.tweaks.field.event.*;
 import org.infpancakefactory.ccb.tweaks.field.keymapping.ModKeyMappings;
 
 public class LegacyForgeRegistry {
@@ -16,6 +15,7 @@ public class LegacyForgeRegistry {
             MinecraftForge.EVENT_BUS.register(ModCommands.clientRegister);
             bus.register(ModKeyMappings.registryKeyMapping);
             ModClientTickEvents.INSTANCE.registry(MinecraftForge.EVENT_BUS);
+            ModScreenEventKeyPressed.INSTANCE.registry(MinecraftForge.EVENT_BUS);
         }
     }
 }

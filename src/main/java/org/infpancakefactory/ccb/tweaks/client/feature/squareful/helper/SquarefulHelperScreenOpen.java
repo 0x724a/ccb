@@ -11,6 +11,7 @@ import net.fabricmc.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
 /*import net.minecraft.client.input.KeyEvent;
 import net.minecraft.resources.Identifier;
 *///? }
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 //? neoforge {
@@ -43,52 +44,13 @@ import org.infpancakefactory.ccb.tweaks.field.resourcelocation.ModResourceLocati
 import org.lwjgl.glfw.GLFW;
 
 public class SquarefulHelperScreenOpen {
-
-    //? neoforge
-    public static void actionRegistry (ScreenEvent.KeyPressed.Post event) {
-    //? legacyforge
-    //public static void actionRegistry (ScreenEvent.KeyPressed event) {
-
-        //? neoforge || legacyforge {
-        if (!ClientConfig.ALLOW_SQUAREFUL_HELPER_USES.get()) return;
-        var keyDown = ModKeyMappings.KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
-                //? < 1.21.11
-                .matches(event.getKeyCode(), event.getScanCode());
-        //? >= 1.21.11
-        //.matches(new KeyEvent(event.getKeyCode(), event.getScanCode(), event.getModifiers()));
-        openScreen(keyDown);
-    }
-    //? }
-
-    //? fabric {
-    /*public static void actionRegistry() {
-        ClientTickEvents.START_CLIENT_TICK.register(client -> {
-            if (!ClientConfig.ALLOW_SQUAREFUL_HELPER_USES.get()) return;
-            if (client.screen != null) {
-                ScreenKeyboardEvents.afterKeyPress(client.screen).register((//? < 1.21.11
-                        screen, i, i1, i2
-                        //? >= 1.21.11
-                        //screen, i
-                ) -> {
-                    var keyDown = ModKeyMappings.KEYMAPPING_OPEN_SQUAREFUL_HELPER_SCREEN
-                            .matches(
-                                    i//? <1.21.11
-                                    , i1
-                            );
-                    openScreen(keyDown);
-                });
-            }
-        });
-
-    }*///? }
-    public static void openScreen(boolean keyDown) {
-        var mc = Minecraft.getInstance();
-        if (keyDown && !(mc.screen instanceof SquarefulHelperScreen)) {
-            Tell.tell(mc, () -> {
+    public static void openScreen(boolean keyDown, Screen screen) {
+        if (keyDown && !(screen instanceof SquarefulHelperScreen)) {
+            Tell.tell(Minecraft.getInstance(), () -> {
                 if (Platform.INSTANCE.isModLoaded("modernui"))
-                    SquarefulHelperScreenMUI.open();
+                    SquarefulHelperScreenMUI.open(screen);
                 else
-                    mc.setScreen(new SquarefulHelperScreen(Minecraft.getInstance().screen));
+                    Minecraft.getInstance().setScreen(new SquarefulHelperScreen(screen));
             });
         }
     }
