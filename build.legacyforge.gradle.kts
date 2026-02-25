@@ -302,24 +302,27 @@ publishMods {
     changelog = /*provider { rootProject.file("CHANGELOG.md").readText() }*/""
     modLoaders.add("forge")
 
-    modrinth {
-        projectId = property("publish.modrinth") as String
-        if (providers.environmentVariable("MODRINTH_TOKEN").isPresent)
-            accessToken = providers.environmentVariable("MODRINTH_TOKEN")
-        else accessToken = env.MODRINTH_API_KEY.orNull()
-        minecraftVersions.add(stonecutter.current.version)
-        minecraftVersions.addAll(additionalVersions)
-        optional("modern-ui")
-    }
+    if (sc.eval(sc.current.version, "<26.1")) {
+        modrinth {
+            projectId = property("publish.modrinth") as String
+            if (providers.environmentVariable("MODRINTH_TOKEN").isPresent)
+                accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+            else accessToken = env.MODRINTH_API_KEY.orNull()
+            minecraftVersions.add(stonecutter.current.version)
+            minecraftVersions.addAll(additionalVersions)
+            optional("modern-ui")
+        }
 
-    curseforge {
-        projectId = property("publish.curseforge") as String
-        if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
-            accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
-        } else accessToken = env.CURSEFORGE_API_KEY.orNull()
-        minecraftVersions.add(stonecutter.current.version)
-        minecraftVersions.addAll(additionalVersions)
-        optional("modern-ui")
+        curseforge {
+            projectId = property("publish.curseforge") as String
+            if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
+                accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+            } else accessToken = env.CURSEFORGE_API_KEY.orNull()
+            minecraftVersions.add(stonecutter.current.version)
+            minecraftVersions.addAll(additionalVersions)
+            optional("modern-ui")
+        }
+
     }
     github {
         repository = "0x724a/ccb"
