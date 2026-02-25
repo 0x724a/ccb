@@ -1,6 +1,6 @@
 package org.infpancakefactory.ccb.tweaks.auto.registry.config;
 
-import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
+/*import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;*/
 
 public class CreateConfigValue {
     /*public <T> ConfigValueIn<T> create() {
