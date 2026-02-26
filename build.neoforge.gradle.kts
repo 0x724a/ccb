@@ -344,6 +344,7 @@ publishMods {
         }
 
     }
+
     github {
         repository = "0x724a/ccb"
         if (providers.environmentVariable("GITHUB_API_TOKEN").isPresent) {

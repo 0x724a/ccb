@@ -34,6 +34,7 @@ jobs:
           path: |
             **/*.gradle*
       - run: chmod +x ./gradlew
+      - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
       - run: ./gradlew build
       - run: ./gradlew publish
       - run: ./gradlew publishMods
