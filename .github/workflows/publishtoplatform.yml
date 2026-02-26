@@ -35,9 +35,48 @@ jobs:
             **/*.gradle*
       - run: chmod +x ./gradlew
       - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
+
       - run: ./gradlew build
-      - run: ./gradlew publish
-      - run: ./gradlew publishMods
+
+      - run: ./gradlew :1.18.2+fabric:publish
+      - run: ./gradlew :1.18.2+fabric:publishMods
+
+      - run: ./gradlew :1.20.1+fabric:publish
+      - run: ./gradlew :1.20.1+fabric:publishMods
+
+      - run: ./gradlew :1.21.1+fabric:publish
+      - run: ./gradlew :1.21.1+fabric:publishMods
+
+      - run: ./gradlew :1.21.4+fabric:publish
+      - run: ./gradlew :1.21.4+fabric:publishMods
+
+      - run: ./gradlew :1.21.5+fabric:publish
+      - run: ./gradlew :1.21.5+fabric:publishMods
+
+      - run: ./gradlew :1.21.11+fabric:publish
+      - run: ./gradlew :1.21.11+fabric:publishMods
+
+      - run: ./gradlew :1.20.1+legacyforge:publish
+      - run: ./gradlew :1.20.1+legacyforge:publishMods
+
+      - run: ./gradlew :1.21.1+neoforge:publish
+      - run: ./gradlew :1.21.1+neoforge:publishMods
+
+      - run: ./gradlew :1.21.3+neoforge:publish
+      - run: ./gradlew :1.21.3+neoforge:publishMods
+
+      - run: ./gradlew :1.21.4+neoforge:publish
+      - run: ./gradlew :1.21.4+neoforge:publishMods
+
+      - run: ./gradlew :1.21.5+neoforge:publish
+      - run: ./gradlew :1.21.5+neoforge:publishMods
+
+      - run: ./gradlew :1.21.11+neoforge:publish
+      - run: ./gradlew :1.21.11+neoforge:publishMods
+
+      - run: ./gradlew :26.1+neoforge:publish
+      #- run: ./gradlew :26.1+neoforge:publishMods
+
       - uses: actions/upload-artifact@v4
         with:
           # Name of the artifact to upload.
