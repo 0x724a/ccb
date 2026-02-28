@@ -33,10 +33,11 @@ jobs:
           key: jvm-${{ runner.os }}-gradle #-${{ hashFiles('**/*.gradle*') }}
           path: |
             **/*.gradle*
+
       - run: chmod +x ./gradlew
-      - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
-      - run: ./gradlew build
+
       - run: ./gradlew publish
+
       - uses: actions/upload-artifact@v4
         with:
           name: Artifacts

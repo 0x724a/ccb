@@ -34,9 +34,6 @@ jobs:
           path: |
             **/*.gradle*
       - run: chmod +x ./gradlew
-      - run: ./gradlew :stonecutterSwitchTo1.21.1+neoforge
-
-      - run: ./gradlew build
 
       - run: ./gradlew :1.18.2+fabric:publish
       - run: ./gradlew :1.18.2+fabric:publishMods
