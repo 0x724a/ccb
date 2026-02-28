@@ -69,6 +69,8 @@ else version = "${property("mod.version")}+${property("deps.minecraft")}-" + loa
 base.archivesName = property("mod.id") as String
 base.archivesName = property("mod.id") as String
 
+println("sc:" + sc.current.version + "mc:" + property("deps.minecraft") as String + loaderName)
+
 println("Is Release Stat: " + providers.environmentVariable("RELEASE_STAT").getOrElse("UNSTABLE"));
 println("Is Stable: $isStable")
 
@@ -315,34 +317,45 @@ publishMods {
     type = BETA
     displayName = "${property("mod.name")} ${property("mod.version")} for ${stonecutter.current.version} NeoForge"
     version = "${property("mod.version")}+${property("deps.minecraft")}-" + loaderName
-    if (sc.eval(sc.current.version, "1.21.1")) {
+    if (sc.eval(sc.current.version, "1.21.1"))
         changelog = provider { rootProject.file("CHANGELOG.md").readText() }
-    } else changelog = ""
+    else changelog = ""
 
 
-    modLoaders.add("neoforge")
+    modLoaders.add(loaderName)
 
     if (sc.eval(sc.current.version, "<26.1")) {
         modrinth {
+            println("sc:" + sc.current.version + "mc:" + property("deps.minecraft") as String + additionalVersions + "modrinth now.")
             projectId = property("publish.modrinth") as String
             if (providers.environmentVariable("MODRINTH_TOKEN").isPresent)
                 accessToken = providers.environmentVariable("MODRINTH_TOKEN")
             else accessToken = env.MODRINTH_API_KEY.orNull()
-            minecraftVersions.add(stonecutter.current.version)
+            minecraftVersions.add(property("deps.minecraft") as String)
             minecraftVersions.addAll(additionalVersions)
-            if (sc.eval(sc.current.version, "!=1.21.5 <1.21.11")) optional("modern-ui")
+            if (sc.eval(sc.current.version, "!=1.21.5 <1.21.11"))
+                optional("modern-ui")
         }
 
         curseforge {
+            println("sc:" + sc.current.version + "mc:" + property("deps.minecraft") as String + additionalVersions + "curseforge now.")
             projectId = property("publish.curseforge") as String
             if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
                 accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
             } else accessToken = env.CURSEFORGE_API_KEY.orNull()
-            minecraftVersions.add(stonecutter.current.version)
+            minecraftVersions.add(property("deps.minecraft") as String)
             minecraftVersions.addAll(additionalVersions)
-            if (sc.eval(sc.current.version, "!=1.21.5 <1.21.11")) optional("modern-ui")
+            if (sc.eval(sc.current.version, "!=1.21.5 <1.21.11"))
+                optional("modern-ui")
         }
 
+    } else {
+        modrinth{
+
+        }
+        curseforge {
+
+        }
     }
 
     github {

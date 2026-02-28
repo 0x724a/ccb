@@ -297,6 +297,13 @@ publishMods {
         }
 
 
+    } else {
+        modrinth{
+
+        }
+        curseforge {
+
+        }
     }
     github {
         repository = "0x724a/ccb"
