@@ -27,13 +27,10 @@ jobs:
           cache: 'gradle'
           cache-dependency-path: | # optional
             **/*.gradle*
-      - name: Cache Gradle packages
-        uses: actions/cache@v4
-        with:
-          key: jvm-${{ runner.os }}-gradle #-${{ hashFiles('**/*.gradle*') }}
-          path: |
-            **/*.gradle*
+
       - run: chmod +x ./gradlew
+
+      - run: ./gradlew clean
 
       - run: ./gradlew :1.18.2+fabric:publish
       - run: ./gradlew :1.18.2+fabric:publishMods
