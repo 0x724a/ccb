@@ -1,0 +1,108 @@
+name: Publish using MC Publish
+on: [workflow_dispatch] # Manual trigger
+
+permissions:
+  contents: write
+
+env:
+  MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
+  MAVEN_PWD: ${{ secrets.MAVEN_PWD }}
+  CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+  GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+  RELEASE_STAT: "NIGHTLY_BUILD"
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    container:
+      image: mcr.microsoft.com/openjdk/jdk:21-ubuntu
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: 'graalvm'
+          java-version: '25'
+          cache: 'gradle'
+          cache-dependency-path: | # optional
+            **/*.gradle*
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          key: jvm-${{ runner.os }}-gradle #-${{ hashFiles('**/*.gradle*') }}
+          path: |
+            **/*.gradle*
+
+
+
+      - run: chmod +x ./gradlew
+
+      - run: ./gradlew publish
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Artifacts
+          path: versions/*/build/libs/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 9
+          overwrite: false
+          include-hidden-files: false
+      - name: Read Properties
+        id: 'properties'
+        uses: christian-draeger/read-properties@1.1.1
+        with:
+          path: gradle.properties
+          properties: 'publish.modrinth publish.curseforge mod.version mod.id mod.name'
+      - uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ steps.properties.outputs.publish.modrinth }}
+          modrinth-featured: true
+          modrinth-unfeature-mode: subset
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+
+          curseforge-id:  ${{ steps.properties.outputs.publish.curseforge }}
+          curseforge-token: ${{ secrets.CURSEFORGE_API_KEY }}
+
+          github-tag: ${{ steps.properties.outputs.mod.version }}
+          github-generate-changelog: true
+          github-draft: false
+          github-prerelease: true
+          github-commitish: dev
+          github-discussion: Announcements
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+          files: |
+            build/libs/!(*-@(dev|sources|javadoc)).jar
+            build/libs/*-@(dev|sources|javadoc).jar
+
+          name: Sodium 0.3.2 for Minecraft 1.17.1
+          version: mc1.17.1-0.3.2
+          version-type: release
+          changelog-file: CHANGELOG.*
+
+          loaders: |
+            fabric
+            forge
+            quilt
+          game-versions: |
+            [1.16,1.16.5)
+            >=21w37a <1.18.2
+            1.19
+          game-version-filter: none
+          dependencies: |
+            required-dependency
+            optional-dependency@0.1.0(optional)
+            recommended-dependency@0.2.0(recommended)
+            embedded-dependency@0.3.0(embedded)
+            conflicting-dependency(conflicting)
+            incompatible-dependency(incompatible)
+            fabric@0.81.1+1.19.4(required){modrinth:P7dR8mSH}{curseforge:306612}#(ignore:github)
+          java: |
+            Java 1.8
+            17
+
+          retry-attempts: 2
+          retry-delay: 10000
+          fail-mode: fail
