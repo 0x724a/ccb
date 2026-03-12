@@ -1,6 +1,8 @@
 @file:Suppress("UnstableApiUsage")
 
+import net.darkhax.curseforgegradle.TaskPublishCurseForge
 import org.gradle.internal.impldep.com.google.api.client.util.Data.mapOf
+import org.gradle.kotlin.dsl.register
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -11,6 +13,8 @@ plugins {
     id("me.modmuss50.mod-publish-plugin")
     id("dev.kikugie.fletching-table.fabric")
     id("maven-publish")
+    id ("net.darkhax.curseforgegradle")
+    id("com.modrinth.minotaur")
 }
 
 tasks.named<ProcessResources>("processResources") {
@@ -272,39 +276,6 @@ publishMods {
     changelog = /*provider { rootProject.file("CHANGELOG.md").readText() }*/""
     modLoaders.add("fabric")
 
-    if (sc.eval(sc.current.version, "<26.1")) {
-        modrinth {
-            projectId = property("publish.modrinth") as String
-            if (providers.environmentVariable("MODRINTH_TOKEN").isPresent)
-                accessToken = providers.environmentVariable("MODRINTH_TOKEN")
-            else accessToken = env.MODRINTH_API_KEY.orNull()
-            minecraftVersions.add(stonecutter.current.version)
-            minecraftVersions.addAll(additionalVersions)
-            requires("fabric-api", "forge-config-api-port")
-            if (sc.eval(sc.current.version, "!=1.21.5 >1.20 <1.21.11"))
-                optional("modern-ui")
-        }
-
-        curseforge {
-            projectId = property("publish.curseforge") as String
-            if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
-                accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
-            } else accessToken = env.CURSEFORGE_API_KEY.orNull()
-            minecraftVersions.add(stonecutter.current.version)
-            minecraftVersions.addAll(additionalVersions)
-            requires("fabric-api", "forge-config-api-port")
-            if (sc.eval(sc.current.version, "!=1.21.5")) optional("modern-ui")
-        }
-
-
-    } else {
-        modrinth{
-
-        }
-        curseforge {
-
-        }
-    }
     github {
         repository = "0x724a/ccb"
         if (providers.environmentVariable("GITHUB_API_TOKEN").isPresent) {
@@ -312,4 +283,74 @@ publishMods {
         } else accessToken = env.GITHUB_API_TOKEN.orNull()
         commitish = "ccbtweaks/multi-dev"
     }
+}
+
+
+modrinth {
+    println("sc:" + sc.current.version + "mc:" + property("deps.minecraft") as String + additionalVersions + "modrinth now.")
+
+    projectId.set(property("publish.modrinth") as String)
+    file = tasks.jar.map { it.archiveFile.get() }
+
+    additionalFiles.add(tasks.named("sourcesJar"))
+
+    if (providers.environmentVariable("MODRINTH_TOKEN").isPresent)
+        token = providers.environmentVariable("MODRINTH_TOKEN")
+    else token = env.MODRINTH_API_KEY.orNull()
+
+    versionType.set("beta")
+    versionName.set("${property("mod.name")} ${property("mod.version")} for ${stonecutter.current.version} NeoForge")
+    versionNumber.set("${property("mod.version")}+${property("deps.minecraft")}-" + "fab")
+
+    if (sc.eval(sc.current.version, "1.21.1"))
+        changelog = provider { rootProject.file("CHANGELOG.md").readText() }
+    else changelog = ""
+
+    loaders.add(loaderName)
+
+
+    uploadFile.set(tasks.remapJar)
+
+    additionalFiles.add(tasks.named("remapSourcesJar"))
+
+    gameVersions.add(property("deps.minecraft") as String)
+    gameVersions.addAll(additionalVersions)
+
+    dependencies {
+        if (sc.eval(sc.current.version, "!=1.21.5 <1.21.11"))
+            optional.project("modern-ui")
+    }
+}
+
+tasks.register<TaskPublishCurseForge>("curseforge") {
+
+    group = "publishing"
+    var mainFile = upload(project.property("publish.curseforge"), tasks.remapJar)
+    if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
+        apiToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+    } else apiToken = env.CURSEFORGE_API_KEY.orNull()
+    mainFile.gameVersions.add(stonecutter.current.version)
+    mainFile.gameVersions.addAll(additionalVersions)
+
+    mainFile.releaseType = "beta"
+    mainFile.changelogType = "markdown"
+    //mainFile.addIncompatibility("")
+    mainFile.addOptional("modern-ui")
+
+    mainFile.displayName = "${project.property("mod.name")} ${project.property("mod.version")} for ${stonecutter.current.version} NeoForge"
+    version = "${project.property("mod.version")}+${project.property("deps.minecraft")}-" + loaderName
+    if (sc.eval(sc.current.version, "1.21.1"))
+        mainFile.changelog = provider { rootProject.file("CHANGELOG.md").readText() }
+    else mainFile.changelog = ""
+
+    mainFile.addModLoader(loaderName)
+
+    // The sources JAR
+    var sourcesFile = mainFile.withAdditionalFile(tasks.named("remapSourcesJar"))
+    //sourcesFile.changelog = file('changelog.md')
+
+    // The JavaDoc JAR
+    /*var javadocFile = mainFile.withAdditionalFile(javadocJar)
+    javadocFile.changelog = 'This is a test JavaDoc file!'
+    javadocFile.displayName = "JavaDoc - ${version}"*/
 }
