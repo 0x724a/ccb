@@ -32,16 +32,6 @@ jobs:
 
       - run: ./gradlew clean
 
-      - run: ./gradlew :1.21.11+fabric:modrinth
-      - run: ./gradlew :1.21.11+fabric:publishCurseforge
-
-      - run: ./gradlew :1.21.11+neoforge:modrinth
-      - run: ./gradlew :1.21.11+neoforge:publishCurseforge
-
-      - run: ./gradlew :26.1+neoforge:publishGitHub
-
-      - run: ./gradlew :publishGithub
-
       - uses: actions/upload-artifact@v4
         with:
           # Name of the artifact to upload.

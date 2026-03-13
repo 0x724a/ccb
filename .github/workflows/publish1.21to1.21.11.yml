@@ -1,4 +1,4 @@
-name: Publish Mod 1.21-1.21.3
+name: Publish Mod 1.21.4-1.21.5
 on: [workflow_dispatch] # Manual trigger
 
 permissions:
@@ -32,16 +32,32 @@ jobs:
 
       - run: ./gradlew clean
 
-      - run: ./gradlew :1.21.1+neoforge:modrinth
-      - run: ./gradlew :1.21.1+neoforge:publishCurseforge
-
       - run: ./gradlew :1.21.1+fabric:modrinth
       - run: ./gradlew :1.21.1+fabric:publishCurseforge
+
+      - run: ./gradlew :1.21.1+neoforge:modrinth
+      - run: ./gradlew :1.21.1+neoforge:publishCurseforge
 
       - run: ./gradlew :1.21.3+neoforge:modrinth
       - run: ./gradlew :1.21.3+neoforge:publishCurseforge
 
-      - run: ./gradlew :publishGithub
+      - run: ./gradlew :1.21.4+fabric:modrinth
+      - run: ./gradlew :1.21.4+fabric:publishCurseforge
+
+      - run: ./gradlew :1.21.4+neoforge:modrinth
+      - run: ./gradlew :1.21.4+neoforge:publishCurseforge
+
+      - run: ./gradlew :1.21.5+fabric:modrinth
+      - run: ./gradlew :1.21.5+fabric:publishCurseforge
+
+      - run: ./gradlew :1.21.5+neoforge:modrinth
+      - run: ./gradlew :1.21.5+neoforge:publishCurseforge
+
+      - run: ./gradlew :1.21.11+fabric:modrinth
+      - run: ./gradlew :1.21.11+fabric:publishCurseforge
+
+      - run: ./gradlew :1.21.11+neoforge:modrinth
+      - run: ./gradlew :1.21.11+neoforge:publishCurseforge
 
       - uses: actions/upload-artifact@v4
         with:

@@ -41,8 +41,6 @@ jobs:
       - run: ./gradlew :1.20.1+legacyforge:modrinth
       - run: ./gradlew :1.20.1+legacyforge:publishCurseforge
 
-      - run: ./gradlew :publishGithub
-
       - uses: actions/upload-artifact@v4
         with:
           # Name of the artifact to upload.

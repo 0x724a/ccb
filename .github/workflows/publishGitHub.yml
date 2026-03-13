@@ -32,7 +32,7 @@ jobs:
 
       - run: ./gradlew clean
 
-      - run: ./gradlew :publishGithub
+      - run: ./gradlew publishGithub
 
       - uses: actions/upload-artifact@v4
         with:
