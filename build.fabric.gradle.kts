@@ -329,8 +329,9 @@ tasks.register<TaskPublishCurseForge>("curseforge") {
     if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
         apiToken = providers.environmentVariable("CURSEFORGE_API_KEY")
     } else apiToken = env.CURSEFORGE_API_KEY.orNull()
-    mainFile.gameVersions.add(stonecutter.current.version)
-    mainFile.gameVersions.addAll(additionalVersions)
+
+    mainFile.addGameVersion(stonecutter.current.version)
+    mainFile.addGameVersion(additionalVersions)
 
     mainFile.releaseType = "beta"
     mainFile.changelogType = "markdown"
