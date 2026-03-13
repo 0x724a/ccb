@@ -377,12 +377,16 @@ tasks.register<TaskPublishCurseForge>("curseforge") {
 
     group = "publishing"
     var mainFile = upload(project.property("publish.curseforge"), tasks.jar)
+
     if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
         apiToken = providers.environmentVariable("CURSEFORGE_API_KEY")
     } else apiToken = env.CURSEFORGE_API_KEY.orNull()
 
     mainFile.addGameVersion(stonecutter.current.version)
-    mainFile.addGameVersion(additionalVersions)
+
+    additionalVersions.forEach {
+        v -> mainFile.addGameVersion(v)
+    }
 
     mainFile.releaseType = "beta"
     mainFile.changelogType = "markdown"
