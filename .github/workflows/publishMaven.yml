@@ -1,4 +1,4 @@
-name: Publish Mod
+name: Publish Mod Maven
 on: [workflow_dispatch] # Manual trigger
 
 permissions:

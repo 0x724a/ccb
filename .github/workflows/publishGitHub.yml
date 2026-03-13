@@ -1,4 +1,4 @@
-name: Publish Mod
+name: Publish Mod GitHub
 on: [workflow_dispatch] # Manual trigger
 
 permissions:
