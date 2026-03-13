@@ -1,4 +1,4 @@
-name: Publish Mod 1.21.11-26.1
+name: Publish Mod 26.1
 on: [workflow_dispatch] # Manual trigger
 
 permissions:
