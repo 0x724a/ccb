@@ -335,6 +335,18 @@ publishMods {
         } else accessToken = env.GITHUB_API_TOKEN.orNull()
         commitish = "ccbtweaks/multi-dev"
     }
+
+    curseforge {
+        projectId = property("publish.curseforge") as String
+        if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
+            accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+        } else accessToken = env.CURSEFORGE_API_KEY.orNull()
+        minecraftVersions.add(stonecutter.current.version)
+        minecraftVersions.addAll(additionalVersions)
+        if (sc.eval(sc.current.version, "!=1.21.5 <1.21.11"))
+            optional("modern-ui")
+    }
+
 }
 
 modrinth {
@@ -393,6 +405,8 @@ tasks.register<TaskPublishCurseForge>("curseforge") {
     }
 
     verList.forEach { v -> mainFile.addGameVersion(v) }
+
+    mainFile.addGameVersion()
 
     mainFile.releaseType = "beta"
     mainFile.changelogType = "markdown"

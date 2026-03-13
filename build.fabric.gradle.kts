@@ -283,6 +283,18 @@ publishMods {
         } else accessToken = env.GITHUB_API_TOKEN.orNull()
         commitish = "ccbtweaks/multi-dev"
     }
+
+    curseforge {
+        projectId = property("publish.curseforge") as String
+        if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
+            accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+        } else accessToken = env.CURSEFORGE_API_KEY.orNull()
+        minecraftVersions.add(stonecutter.current.version)
+        minecraftVersions.addAll(additionalVersions)
+        if (sc.eval(sc.current.version, ">=1.20 <1.21.5"))
+            optional("modern-ui")
+    }
+
 }
 
 
@@ -326,6 +338,7 @@ tasks.register<TaskPublishCurseForge>("curseforge") {
 
     group = "publishing"
     var mainFile = upload(project.property("publish.curseforge"), tasks.remapJar)
+
     if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
         apiToken = providers.environmentVariable("CURSEFORGE_API_KEY")
     } else apiToken = env.CURSEFORGE_API_KEY.orNull()

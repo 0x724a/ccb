@@ -313,6 +313,16 @@ publishMods {
         } else accessToken = env.GITHUB_API_TOKEN.orNull()
         commitish = "ccbtweaks/multi-dev"
     }
+
+    curseforge {
+        projectId = property("publish.curseforge") as String
+        if (providers.environmentVariable("CURSEFORGE_API_KEY").isPresent) {
+            accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+        } else accessToken = env.CURSEFORGE_API_KEY.orNull()
+        minecraftVersions.add(stonecutter.current.version)
+        minecraftVersions.addAll(additionalVersions)
+    }
+
 }
 
 

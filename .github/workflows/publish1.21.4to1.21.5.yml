@@ -33,16 +33,16 @@ jobs:
       - run: ./gradlew clean
 
       - run: ./gradlew :1.21.4+fabric:modrinth
-      - run: ./gradlew :1.21.4+fabric:curseforge
+      - run: ./gradlew :1.21.4+fabric:publishCurseforge
 
       - run: ./gradlew :1.21.4+neoforge:modrinth
-      - run: ./gradlew :1.21.4+neoforge:curseforge
+      - run: ./gradlew :1.21.4+neoforge:publishCurseforge
 
       - run: ./gradlew :1.21.5+fabric:modrinth
-      - run: ./gradlew :1.21.5+fabric:curseforge
+      - run: ./gradlew :1.21.5+fabric:publishCurseforge
 
       - run: ./gradlew :1.21.5+neoforge:modrinth
-      - run: ./gradlew :1.21.5+neoforge:curseforge
+      - run: ./gradlew :1.21.5+neoforge:publishCurseforge
 
       - uses: actions/upload-artifact@v4
         with:

@@ -33,13 +33,13 @@ jobs:
       - run: ./gradlew clean
 
       - run: ./gradlew :1.18.2+fabric:modrinth
-      - run: ./gradlew :1.18.2+fabric:curseforge
+      - run: ./gradlew :1.18.2+fabric:publishCurseforge
 
       - run: ./gradlew :1.20.1+fabric:modrinth
-      - run: ./gradlew :1.20.1+fabric:curseforge
+      - run: ./gradlew :1.20.1+fabric:publishCurseforge
 
       - run: ./gradlew :1.20.1+legacyforge:modrinth
-      - run: ./gradlew :1.20.1+legacyforge:curseforge
+      - run: ./gradlew :1.20.1+legacyforge:publishCurseforge
 
       - run: ./gradlew :publishGithub
 
