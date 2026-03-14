@@ -5,6 +5,8 @@ import net.minecraft.client.Minecraft;
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.infpancakefactory.ccb.tweaks.auto.registry.command.RegistryClientCommand;
 import org.infpancakefactory.ccb.tweaks.client.gui.config.ConfigScreen;
+import org.infpancakefactory.ccb.tweaks.client.gui.config.ConfigScreenCreator;
+import org.infpancakefactory.ccb.tweaks.client.gui.simple.SimpleScreen;
 import org.infpancakefactory.ccb.tweaks.compat.minecraft.Tell;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 
@@ -33,6 +35,15 @@ public class ModCommands {
                                 return 1;
                             })
                 )
+        );
+        clientRegister.add(RegistryClientCommand.createCommand("newcommandscreen")
+                .executes((context) -> {
+                    var mc = Minecraft.getInstance();
+                    Tell.tell(mc, () -> {
+                        mc.setScreen(ConfigScreenCreator.open());
+                    });
+                    return 0;
+                })
         );
     }
 }

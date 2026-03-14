@@ -35,11 +35,11 @@ jobs:
       - run: ./gradlew :1.18.2+fabric:modrinth
       - run: ./gradlew :1.18.2+fabric:publishCurseforge
 
-      - run: ./gradlew :1.20.1+fabric:modrinth
-      - run: ./gradlew :1.20.1+fabric:publishCurseforge
-
       - run: ./gradlew :1.20.1+legacyforge:modrinth
       - run: ./gradlew :1.20.1+legacyforge:publishCurseforge
+
+      - run: ./gradlew :1.20.1+fabric:modrinth
+      - run: ./gradlew :1.20.1+fabric:publishCurseforge
 
       - uses: actions/upload-artifact@v4
         with:
