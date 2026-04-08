@@ -80,12 +80,17 @@ loom {
     accessWidenerPath =
         rootProject.file("src/main/resources/${sc.current.version}-${property("mod.id")}.accesswidener")
     runs {
-        /*"clientLogin" {
-            "client"()
-            "ideConfigGenerated" = true
-            "programArgs"."addAll"("--launch_target", "net.fabricmc.loader.impl.launch.knot.KnotClient")
-            "mainClass"."set"("net.covers1624.devlogin.DevLogin")
-        }*/
+        create("clientLogin") {
+            client()
+            ideConfigGenerated(true)
+            programArgs("--launch_target", "net.fabricmc.loader.impl.launch.knot.KnotClient")
+            mainClass.set("net.covers1624.devlogin.DevLogin")
+        }
+        named("client") {
+            ideConfigGenerated(true)
+            programArgs("--launch_target", "net.fabricmc.loader.impl.launch.knot.KnotClient")
+            mainClass.set("net.covers1624.devlogin.DevLogin")
+        }
     }
 }
 
@@ -100,7 +105,8 @@ repositories {
         name = "ParchmentMC"
     }
     mavenLocal()
-    maven(url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/") {
+    //maven(url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/") {
+    maven(url = "https://gh.fhjhy.top/https://raw.github.com/Fuzss/modresources/main/maven/") {
         name = "Fuzs Mod Resources"
     }
     maven("https://cursemaven.com/") {
@@ -153,13 +159,14 @@ dependencies {
         implementation("icyllis.modernui:ModernUI-Core:${property("deps.modernui")}")
         // Modern UI core extensions
         // Markdown (<=3.11.1) / Markflow (>=3.12.0) is required, others are optional
-        implementation("icyllis.modernui:ModernUI-Markflow:${property("deps.modernui")}")
+        if (sc.eval(sc.current.version, "!=1.21.3"))
+            implementation("icyllis.modernui:ModernUI-Markflow:${property("deps.modernui")}")
+        else
+            implementation("icyllis.modernui:ModernUI-Markdown:${property("deps.modernui")}")
         // Choose one of Fabric or NeoForge
         modImplementation("icyllis.modernui:ModernUI-Fabric:${property("deps.minecraft")}-${property("deps.modernuimc")}")
     }
 
-    if (hasProperty("deps.configured"))
-        modRuntimeOnly("curse.maven:configured-457570:${property("deps.configured")}")
     if (hasProperty("deps.modmenu"))
         modImplementation("com.terraformersmc:modmenu:${property("deps.modmenu")}")
 
@@ -171,9 +178,16 @@ dependencies {
     })
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric-loader")}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric-api")}")
-
-    val modules = listOf("transitive-access-wideners-v1", "registry-sync-v0", "resource-loader-v0")
-    for (it in modules) modImplementation(fabricApi.module("fabric-$it", property("deps.fabric-api") as String))
+    val modules: List<String>
+    if (sc.eval(sc.current.version, ">1.18"))
+        modules = listOf("transitive-access-wideners-v1", "registry-sync-v0", "resource-loader-v0")
+    else
+        modules = listOf("registry-sync-v0", "resource-loader-v0")
+    for (it in modules)
+        modImplementation(fabricApi.module(
+            "fabric-$it",
+            property("deps.fabric-api") as String
+        ))
 }
 
 fabricApi {

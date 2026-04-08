@@ -1,7 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.field.registry;
 
 //? neoforge {
-import net.neoforged.bus.api.IEventBus;
+/*import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import org.infpancakefactory.ccb.tweaks.Platform;
 import org.infpancakefactory.ccb.tweaks.field.command.ModCommands;
@@ -18,4 +18,4 @@ public class NeoForgeRegistry {
         }
     }
 }
-//? }
+*///? }

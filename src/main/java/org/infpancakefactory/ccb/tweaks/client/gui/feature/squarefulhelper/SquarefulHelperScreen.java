@@ -1,9 +1,9 @@
 package org.infpancakefactory.ccb.tweaks.client.gui.feature.squarefulhelper;
 
 //? >= 1.20.1
-import net.minecraft.client.gui.GuiGraphics;
+//import net.minecraft.client.gui.GuiGraphics;
 //? <1.20.1
-//import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -130,16 +130,16 @@ public class SquarefulHelperScreen extends Screen {
     //? >= 1.21.11
     //public void render(@NonNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
     //? < 1.21.11 && >= 1.20.1
-    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    //public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
     //? <1.20.1
-    //public void render(PoseStack guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void render(PoseStack guiGraphics, int mouseX, int mouseY, float partialTick) {
     //? >=1.20.5 && <1.21.11
-        this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+        //this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
         //? >= 1.21.11
         //this.renderMenuBackground(guiGraphics);
 
         //? <1.20.5
-        //this.renderBackground(guiGraphics);
+        this.renderBackground(guiGraphics);
 
         for (Button button : buttons) {
             button.render(guiGraphics, mouseX, mouseY, partialTick);

@@ -10,10 +10,10 @@ import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 //? neoforge {
-import net.neoforged.bus.api.SubscribeEvent;
+/*import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-//? } else legacyforge {
+*///? } else legacyforge {
 /*import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 *///? }
@@ -28,7 +28,7 @@ public class RegistryCommand {
     public List<LiteralArgumentBuilder<CommandSourceStack>> builders = new ArrayList<>();
 
     //? neoforge || legacyforge {
-    @SubscribeEvent
+    /*@SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
         registry(event, CommonEntrypoint.MOD_ID, builders);
     }
@@ -42,7 +42,7 @@ public class RegistryCommand {
         }
     }
 
-    //? }
+    *///? }
 
     public void add(LiteralArgumentBuilder<CommandSourceStack> addCtx) {
         builders.add(addCtx);

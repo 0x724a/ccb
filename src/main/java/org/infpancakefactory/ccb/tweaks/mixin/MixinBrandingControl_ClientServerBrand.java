@@ -3,10 +3,10 @@ package org.infpancakefactory.ccb.tweaks.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 //? if neoforge {
-import net.minecraft.client.ClientBrandRetriever;
+/*import net.minecraft.client.ClientBrandRetriever;
 import net.minecraft.server.MinecraftServer;
 import net.neoforged.neoforge.internal.BrandingControl;
-//? } legacyforge {
+*///? } legacyforge {
 /*import net.minecraft.client.ClientBrandRetriever;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.internal.BrandingControl;
@@ -18,7 +18,7 @@ import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.spongepowered.asm.mixin.Mixin;
 //? if neoforge || legacyforge {
-@Mixin(BrandingControl.class)
+/*@Mixin(BrandingControl.class)
 public class MixinBrandingControl_ClientServerBrand {
     @WrapMethod(method = "getClientBranding")
     private static String ccbTweaks$client(Operation<String> original){
@@ -45,8 +45,8 @@ public class MixinBrandingControl_ClientServerBrand {
         return original.call();
     }
 }
-//? } else fabric {
-/*@Mixin(ClientBrandRetriever.class)
+*///? } else fabric {
+@Mixin(ClientBrandRetriever.class)
 public class MixinBrandingControl_ClientServerBrand {
     @WrapMethod(method = "getClientModName", require = 0)
     private static String ccbTweaks$a(Operation<String> original){
@@ -60,9 +60,9 @@ public class MixinBrandingControl_ClientServerBrand {
     public static class MCSMixin_ServerBrand {
         @WrapMethod(method = "getServerModName", require = 0)
         //? < 1.21.4
-        //private String ccbTweaks$a(Operation<String> original) {
-        //? >= 1.21.4
         private String ccbTweaks$a(Operation<String> original) {
+        //? >= 1.21.4
+        //private String ccbTweaks$a(Operation<String> original) {
             try {
                 return Config.SERVER_BRAND.get();
             } catch (Throwable t) {
@@ -73,4 +73,4 @@ public class MixinBrandingControl_ClientServerBrand {
 }
 
 
-*///? }
+//? }

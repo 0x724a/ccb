@@ -1,22 +1,22 @@
 package org.infpancakefactory.ccb.tweaks.auto.registry.event.screen;
 
 //? neoforge {
-import net.neoforged.bus.api.SubscribeEvent;
+/*import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
-//? } else legacyforge {
+*///? } else legacyforge {
 /*import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 *///? }
 
 //? legacyforge || neoforge
-import org.infpancakefactory.ccb.tweaks.auto.registry.event.TickAction;
+//import org.infpancakefactory.ccb.tweaks.auto.registry.event.TickAction;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class RegistryScreenEventKeyPressedNeoForge {
     //? neoforge {
-    public static class Post {
+    /*public static class Post {
         List<TickAction<ScreenEvent.KeyPressed.Post>> actions = new ArrayList<>();
 
         public void add(ScreenEventKeyPressedFabric a) {
@@ -49,7 +49,7 @@ public class RegistryScreenEventKeyPressedNeoForge {
             }
         }
     }
-    //? } else legacyforge {
+    *///? } else legacyforge {
     /*public static class Post {
         List<TickAction<ScreenEvent.KeyPressed.Post>> actions = new ArrayList<>();
 

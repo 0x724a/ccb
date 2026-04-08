@@ -1,6 +1,6 @@
 package org.infpancakefactory.ccb.tweaks.auto.registry.event;
 //? fabric {
-/*import com.llamalad7.mixinextras.lib.apache.commons.tuple.Pair;
+import com.llamalad7.mixinextras.lib.apache.commons.tuple.Pair;
 import net.fabricmc.fabric.api.event.Event;
 
 
@@ -24,4 +24,4 @@ public class RegistryFabricEvent <T> {
         });
     }
 }
-*///? }
+//? }

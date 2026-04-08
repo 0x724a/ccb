@@ -9,18 +9,18 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 *///? } else fabric {
-/*import net.fabricmc.fabric.api.client.command.v1.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v1.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v1.FabricClientCommandSource;
-*///? }
+//? }
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 //? neoforge {
-import net.neoforged.bus.api.SubscribeEvent;
+/*import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-//? } else legacyforge {
+*///? } else legacyforge {
 /*import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 *///? }
@@ -34,8 +34,8 @@ public class RegistryClientCommand {
 
     public List<LiteralArgumentBuilder<?>> builders = new ArrayList<>();
 
-    //? !fabric {
-    @SubscribeEvent
+    //? neoforge || legacyforge {
+    /*@SubscribeEvent
     public void registry(RegisterClientCommandsEvent event) {
         registry(event, CommonEntrypoint.MOD_ID, builders);
     }
@@ -66,11 +66,11 @@ public class RegistryClientCommand {
         return Commands.argument(name, type);
     }
 
-    //? } else {
+    *///? } fabric {
 
-    /*public void registry(String modId, List<LiteralArgumentBuilder<?>> value) {
+    public void registry(String modId, List<LiteralArgumentBuilder<?>> value) {
         //? >= 1.20 {
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
+        /*ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
             for (LiteralArgumentBuilder<?> c: value) {
                 dispatcher.register(
                         ClientCommandManager.literal(modId + "c").then((LiteralArgumentBuilder<FabricClientCommandSource>) c)
@@ -85,8 +85,8 @@ public class RegistryClientCommand {
                     })
             );
         });
-        //? } else <1.20 {
-        /^for (LiteralArgumentBuilder<?> c: value) {
+        *///? } else <1.20 {
+        for (LiteralArgumentBuilder<?> c: value) {
             ClientCommandManager.DISPATCHER.register(
                     ClientCommandManager.literal(modId + "c").then((LiteralArgumentBuilder<FabricClientCommandSource>) c)
             );
@@ -99,7 +99,7 @@ public class RegistryClientCommand {
                     return 0;
                 })
         );
-        ^///? }
+        //? }
 
     }
 
@@ -113,7 +113,7 @@ public class RegistryClientCommand {
     public void registryFabric() {
         registry(CommonEntrypoint.MOD_ID, builders);
     }
-    *///? }
+    //? }
 
     public void add(LiteralArgumentBuilder<?> addCtx) {
         builders.add(addCtx);

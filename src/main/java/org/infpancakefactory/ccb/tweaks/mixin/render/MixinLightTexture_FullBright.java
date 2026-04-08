@@ -11,7 +11,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
 //? >1.20
-import net.minecraft.client.OptionInstance;
+//import net.minecraft.client.OptionInstance;
 //? } else {
 /*import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -27,10 +27,10 @@ import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
 *///? }
 //? < 1.20 {
-/*import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.DynamicTexture;
 import com.mojang.math.Vector3f;
 import net.minecraft.world.level.Level;
-*///? }
+//? }
 
 import net.minecraft.client.Options;
 import net.minecraft.world.effect.MobEffects;
@@ -46,7 +46,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(LightTexture.class)
 public abstract class MixinLightTexture_FullBright {
     //? >= 1.20.1 {
-    @Unique
+    /*@Unique
     private static final OptionInstance<Double> ccbTweaks$lightOption = new OptionInstance<>("options.gamma", OptionInstance.noTooltip(), (p_231913_, p_231914_) -> Options.genericValueLabel(p_231913_, (int)(15 * (double)100.0F)), OptionInstance.UnitDouble.INSTANCE, (double)15F, (p_325913_) -> {});
     @WrapOperation(method = "updateLightTexture", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Options;gamma()Lnet/minecraft/client/OptionInstance;"))
     private OptionInstance<Double> ccbTweaks$full(Options instance, Operation<OptionInstance<Double>> original) {
@@ -55,8 +55,8 @@ public abstract class MixinLightTexture_FullBright {
         }
         return original.call(instance);
     }
-    //? } else {
-    /*@Shadow private boolean updateLightTexture;
+    *///? } else {
+    @Shadow private boolean updateLightTexture;
     @Shadow @Final private Minecraft minecraft;
     @Shadow private float blockLightRedFlicker;
     @Shadow protected abstract float getBrightness(Level par1, int par2);
@@ -147,7 +147,7 @@ public abstract class MixinLightTexture_FullBright {
             }
         }
     }
-    *///? }
+    //? }
 }
 //? } else {
 /*@Mixin(LightmapRenderStateExtractor.class)

@@ -7,11 +7,11 @@ import org.infpancakefactory.ccb.tweaks.field.keymapping.*;
 
 public class FabricRegistry {
     public static void registry() {//? fabric {
-        /*if (Platform.INSTANCE.isClientSide()) {
+        if (Platform.INSTANCE.isClientSide()) {
             ModCommands.clientRegister.registryFabric();
             ModKeyMappings.registryKeyMapping.registry();
             ModClientTickEvents.INSTANCE.registry();
             ModScreenEventKeyPressed.INSTANCE.registry();
-        }*///? }
+        }//? }
     }
 }

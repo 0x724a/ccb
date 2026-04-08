@@ -5,21 +5,22 @@ pluginManagement {
         mavenLocal()
         mavenCentral()
         gradlePluginPortal()
-        maven("https://files.minecraftforge.net/maven/") { name = "Forge" }
-        maven("https://maven.fabricmc.net/") { name = "Fabric" }
-        maven("https://maven.neoforged.net/releases/") { name = "NeoForged" }
-        maven("https://maven.kikugie.dev/snapshots") { name = "KikuGie" }
-        maven("https://maven.kikugie.dev/releases") { name = "KikuGie Releases" }
-        maven("https://maven.parchmentmc.org") { name = "ParchmentMC" }
-        maven("https://maven.wagyourtail.xyz/snapshots") { name = "Unimined" }
-        maven("https://repo.spongepowered.org/maven/") { name = "Mixin" }
-        maven("https://maven.architectury.dev/") { name = "Architectury" }
+        maven(url = "https://files.minecraftforge.net/maven/") { name = "Forge" }
+        maven(url = "https://maven.fabricmc.net/") { name = "Fabric" }
+        maven(url = "https://maven.neoforged.net/releases/") { name = "NeoForged" }
+        maven(url = "https://maven.kikugie.dev/snapshots") { name = "KikuGie" }
+        maven(url = "https://maven.kikugie.dev/releases") { name = "KikuGie Releases" }
+        maven(url = "https://maven.parchmentmc.org") { name = "ParchmentMC" }
+        maven(url = "https://maven.wagyourtail.xyz/snapshots") { name = "Unimined" }
+        maven(url = "https://repo.spongepowered.org/maven/") { name = "Mixin" }
+        maven(url = "https://maven.architectury.dev/") { name = "Architectury" }
+        maven (url = "https://mcentral.firstdark.dev/releases")
     }
 }
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "+"/*"0.9.0"*/
-    id("dev.kikugie.stonecutter") version "0.9-beta.2"/*"0.8-alpha.12"*/
+    id("dev.kikugie.stonecutter") version "0.9"/*"0.8-alpha.12"*/
 }
 
 stonecutter {
@@ -38,20 +39,24 @@ stonecutter {
             }*/
         }
 
-        fun matchExtra(version: String, arg: String, vararg loaders: String) = loaders.forEach {
+        fun matchExtra(version: String, buildscript: String, vararg loaders: String) = loaders.forEach {
             version(
-                "${version}$${arg}+$it",
+                "${version}$${buildscript}+$it",
                 version
-            ).buildscript = "build.$it.gradle.kts"
+            ).buildscript = "build.$buildscript.gradle.kts"
         }
 
-        match("1.18.2", "fabric")
+        //match("1.16.5", "fabric")
+        //matchExtra("1.16.5", "legacyforge", "unimined")
+        match("1.18.2", "fabric"/*, "legacyforge"*/)
+        //match("1.19.2", "fabric", "legacyforge")
         match("1.20.1", "legacyforge", "fabric")
         match("1.21.1", "fabric", "neoforge")
-        match("1.21.3", "neoforge")
-        match("1.21.4", "fabric", "neoforge")
-        match("1.21.5", "fabric", "neoforge")
-        match("1.21.11", "neoforge", "fabric")
+//        match("1.21.3", "neoforge", "fabric")
+//        match("1.21.4", "fabric", "neoforge")
+//        match("1.21.5", "fabric", "neoforge")
+//        match("1.21.11", "neoforge", "fabric")
+        matchExtra("26.1", "fabric261", "fabric")
         match("26.1", "neoforge")
         vcsVersion = "1.21.1+neoforge"
     }

@@ -1,7 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.platform.fabric;
 //? if fabric {
 
-/*import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
+import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
         import org.infpancakefactory.ccb.tweaks.client.feature.squareful.helper.SquarefulHelperScreenOpen;
 
 import static org.infpancakefactory.ccb.tweaks.CommonEntrypoint.MOD_ID;
@@ -15,4 +15,4 @@ public class FabricClientEntrypoint implements ClientModInitializer {
         CommonEntrypoint.clientInit();
     }
 }
-*///? }
+//? }

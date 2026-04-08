@@ -1,5 +1,5 @@
 //? fabric {
-/*package org.infpancakefactory.ccb.tweaks.platform.fabric;
+package org.infpancakefactory.ccb.tweaks.platform.fabric;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -24,4 +24,4 @@ public class FabricPlatformImpl implements Platform {
     }
 
 }
-*///? }
+//? }

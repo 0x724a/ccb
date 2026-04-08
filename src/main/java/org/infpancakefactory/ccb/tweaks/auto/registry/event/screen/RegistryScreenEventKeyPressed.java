@@ -1,23 +1,23 @@
 package org.infpancakefactory.ccb.tweaks.auto.registry.event.screen;
 
 //? neoforge {
-import net.neoforged.bus.api.IEventBus;
+/*import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ScreenEvent;
-//? } else legacyforge {
+*///? } else legacyforge {
 /*import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 *///? } else fabric {
-/*import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import org.infpancakefactory.ccb.tweaks.auto.registry.event.RegistryFabricEvent;
-*///? }
-//? legacyforge || neoforge {
-import org.infpancakefactory.ccb.tweaks.auto.registry.event.TickAction;
 //? }
+//? legacyforge || neoforge {
+/*import org.infpancakefactory.ccb.tweaks.auto.registry.event.TickAction;
+*///? }
 public class RegistryScreenEventKeyPressed {
     //? fabric {
-    /*public RegistryFabricEvent<ScreenEvents.BeforeInit> screenEvents = new RegistryFabricEvent<>();
+    public RegistryFabricEvent<ScreenEvents.BeforeInit> screenEvents = new RegistryFabricEvent<>();
     public RegistryFabricEvent<ScreenKeyboardEvents.BeforeKeyPress> start = new RegistryFabricEvent<>();
     public RegistryFabricEvent<ScreenKeyboardEvents.AfterKeyPress> end = new RegistryFabricEvent<>();
 
@@ -31,12 +31,12 @@ public class RegistryScreenEventKeyPressed {
         ) -> {
             start.add(ScreenKeyboardEvents.beforeKeyPress(screen), (
                     s, p1 //? <1.21.11
-                    //, p2, p3
+                    , p2, p3
             ) -> {
                 //? <1.21.11
-                //c.action(s, p1, p2, p3);
+                c.action(s, p1, p2, p3);
                 //? >=1.21.11
-                c.action(s, p1.key(), p1.scancode(), p1.modifiers());
+                //c.action(s, p1.key(), p1.scancode(), p1.modifiers());
             });
             start.registry();
         });
@@ -47,12 +47,12 @@ public class RegistryScreenEventKeyPressed {
         ) -> {
             end.add(ScreenKeyboardEvents.afterKeyPress(screen), (
                     s, p1//? <1.21.11
-                    //, p2, p3
+                    , p2, p3
             ) -> {
                 //? <1.21.11
-                //c.action(s, p1, p2, p3);
+                c.action(s, p1, p2, p3);
                 //? >=1.21.11
-                c.action(s, p1.key(), p1.scancode(), p1.modifiers());
+                //c.action(s, p1.key(), p1.scancode(), p1.modifiers());
             });
             end.registry();
         });
@@ -61,9 +61,9 @@ public class RegistryScreenEventKeyPressed {
     public void registry() {
         screenEvents.registry();
     }
-    *///? }
+    //? }
     //? neoforge {
-    public RegistryScreenEventKeyPressedNeoForge.Pre pre = new RegistryScreenEventKeyPressedNeoForge.Pre();
+    /*public RegistryScreenEventKeyPressedNeoForge.Pre pre = new RegistryScreenEventKeyPressedNeoForge.Pre();
     public RegistryScreenEventKeyPressedNeoForge.Post post = new RegistryScreenEventKeyPressedNeoForge.Post();
 
     public void addPre(ScreenEventKeyPressedFabric action) {
@@ -73,7 +73,7 @@ public class RegistryScreenEventKeyPressed {
         post.add(action);
     }
 
-    //? } else legacyforge {
+    *///? } else legacyforge {
     /*public RegistryScreenEventKeyPressedNeoForge.Pre pre = new RegistryScreenEventKeyPressedNeoForge.Pre();
     public RegistryScreenEventKeyPressedNeoForge.Post post = new RegistryScreenEventKeyPressedNeoForge.Post();
 
@@ -90,10 +90,10 @@ public class RegistryScreenEventKeyPressed {
     *///? }
 
     //? legacyforge || neoforge {
-    public void registry(IEventBus bus) {
+    /*public void registry(IEventBus bus) {
         bus.register(pre);
         bus.register(post);
     }
-    //? }
+    *///? }
 
 }

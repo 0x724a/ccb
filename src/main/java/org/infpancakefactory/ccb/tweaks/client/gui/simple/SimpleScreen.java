@@ -1,277 +1,148 @@
 package org.infpancakefactory.ccb.tweaks.client.gui.simple;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractButton;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.Renderable;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.util.Mth;
+import org.infpancakefactory.ccb.tweaks.compat.minecraft.GuiGraphicsIn;
+import org.infpancakefactory.ccb.tweaks.compat.neoforge.ConfigValueIn;
+import org.infpancakefactory.ccb.tweaks.client.gui.simple.inputstruct.InputStruct;
+import org.infpancakefactory.ccb.tweaks.client.gui.simple.widget.CustomButton;
+import org.infpancakefactory.ccb.tweaks.client.gui.simple.widget.CustomEditBox;
+import org.infpancakefactory.ccb.tweaks.client.gui.simple.widget.CustomOptionDisplay;
+import org.infpancakefactory.ccb.tweaks.client.gui.simple.widget.OptionSetterDisplay;
 
-import javax.annotation.Nullable;
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
 
-public class SimpleScreen extends Screen {
+public class SimpleScreen extends AbstractSimpleScreen {
 
-    public static class CustomButton extends AbstractButton {
-
-        /*public CustomButton(int x, int y, int width, int height, Component message) {
-            super(x, y, width, height, message);
-        }*/
-
-        OnPress onPress;
-        CreateNarration createNarration;
-
-        public CustomButton(
-                int x, int y, int width, int height, Component message, OnPress onPress, CreateNarration createNarration
-        ) {
-            super(x, y, width, height, message);
-            this.onPress = onPress;
-            this.createNarration = createNarration;
-        }
-
-        @Override
-        public void onPress() {
-            this.onPress.onPress(this);
-        }
-
-        @Override
-        protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
-            this.defaultButtonNarrationText(narrationElementOutput);
-        }
-
-        @Override
-        protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-            Minecraft minecraft = Minecraft.getInstance();
-            guiGraphics.setColor(1.0F, 1.0F, 1.0F, this.alpha);
-            RenderSystem.enableBlend();
-            RenderSystem.enableDepthTest();
-            //guiGraphics.blitSprite(SPRITES_THIS.get(this.active, this.isHoveredOrFocused()), this.getX(), this.getY(), this.getWidth(), this.getHeight());
-            guiGraphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
-
-            guiGraphics.fill(
-                    this.getX() + 3, this.getY() + 3,
-                    this.getX() + this.getWidth() - 3,
-                    this.getY() + this.getHeight() - 3,
-                    0,
-                    Color.GRAY.getRGB()
-            );
-
-            guiGraphics.fill(
-                    this.getX(), this.getY(),
-                    this.getX() + this.getWidth(),
-                    this.getY() + 3, 0,
-                    Color.WHITE.getRGB()
-            );
-            guiGraphics.fill(
-                    this.getX(),
-                    this.getY() + this.getHeight() - 3,
-                    this.getX() + this.getWidth(),
-                    this.getY() + this.getHeight(), 0,
-                    Color.WHITE.getRGB()
-            );
-
-            guiGraphics.fill(
-                    this.getX(), this.getY(),
-                    this.getX() + 3,
-                    this.getY() + this.getHeight(), 0,
-                    Color.WHITE.getRGB()
-            );
-            guiGraphics.fill(
-                    this.getX() + this.getWidth() - 3,
-                    this.getY(),
-                    this.getX() + this.getWidth(),
-                    this.getY() + this.getHeight(), 0,
-                    Color.WHITE.getRGB()
-            );
-
-
-            int i = getFGColor();
-            this.renderString(guiGraphics, minecraft.font, i | Mth.ceil(this.alpha * 255.0F) << 24);
-        }
-    }
-
-    public static class ConfigOptionClick extends AbstractButton {
-
-        /*public CustomButton(int x, int y, int width, int height, Component message) {
-            super(x, y, width, height, message);
-        }*/
-
-        OnPress onPress;
-        CreateNarration createNarration;
-
-        public ConfigOptionClick(
-                int x, int y, int width, int height, Component message, OnPress onPress, CreateNarration createNarration
-        ) {
-            super(x, y, width, height, message);
-            this.onPress = onPress;
-            this.createNarration = createNarration;
-        }
-
-        @Override
-        public void onPress() {
-            this.onPress.onPress(this);
-        }
-
-        @Override
-        protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
-            this.defaultButtonNarrationText(narrationElementOutput);
-        }
-
-        @Override
-        protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-            Minecraft minecraft = Minecraft.getInstance();
-            guiGraphics.setColor(1.0F, 1.0F, 1.0F, this.alpha);
-            RenderSystem.enableBlend();
-            RenderSystem.enableDepthTest();
-            //guiGraphics.blitSprite(SPRITES_THIS.get(this.active, this.isHoveredOrFocused()), this.getX(), this.getY(), this.getWidth(), this.getHeight());
-            guiGraphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
-
-            guiGraphics.fill(
-                    this.getX() + 3, this.getY() + 3,
-                    this.getX() + this.getWidth() - 3,
-                    this.getY() + this.getHeight() - 3,
-                    0,
-                    Color.GRAY.getRGB()
-            );
-
-            guiGraphics.fill(
-                    this.getX(), this.getY(),
-                    this.getX() + this.getWidth(),
-                    this.getY() + 3, 0,
-                    Color.WHITE.getRGB()
-            );
-            guiGraphics.fill(
-                    this.getX(),
-                    this.getY() + this.getHeight() - 3,
-                    this.getX() + this.getWidth(),
-                    this.getY() + this.getHeight(), 0,
-                    Color.WHITE.getRGB()
-            );
-
-            guiGraphics.fill(
-                    this.getX(), this.getY(),
-                    this.getX() + 3,
-                    this.getY() + this.getHeight(), 0,
-                    Color.WHITE.getRGB()
-            );
-            guiGraphics.fill(
-                    this.getX() + this.getWidth() - 3,
-                    this.getY(),
-                    this.getX() + this.getWidth(),
-                    this.getY() + this.getHeight(), 0,
-                    Color.WHITE.getRGB()
-            );
-
-
-            int i = getFGColor();
-            this.renderString(guiGraphics, minecraft.font, i | Mth.ceil(this.alpha * 255.0F) << 24);
-        }
-    }
-
-    public static class CustomEditBox extends EditBox {
-
-        public CustomEditBox(Font font, int width, int height, Component message) {
-            super(font, width, height, message);
-        }
-
-        public CustomEditBox(Font font, int x, int y, int width, int height, Component message) {
-            super(font, x, y, width, height, null, message);
-        }
-
-        public CustomEditBox(Font font, int x, int y, int width, int height, @Nullable EditBox editBox, Component message) {
-            this(font, x, y, width, height, message);
-            if (editBox != null) {
-                this.setValue(editBox.getValue());
-            }
-        }
-
-
-        @Override
-        public void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-            super.renderWidget(guiGraphics, mouseX, mouseY, partialTick);
-        }
-    }
-
-    public static class InputStruct<T> {
-        T configValue;
-        String id;
-        Component translateName;
-        public InputStruct(T configValue) {
-            this.configValue = configValue;
-        }
-    }
-
-    public static class InputSturctString extends InputStruct<String> {
-        public InputSturctString(String configValue) {
-            super(configValue);
-        }
-    }
-
-
-    public static class InputSturctBool extends InputStruct<Boolean> {
-        public InputSturctBool(Boolean configValue) {
-            super(configValue);
-        }
+    public SimpleScreen(Component title, Screen last) {
+        super(title);
+        this.last = last;
     }
 
     ArrayList<InputStruct> list = new ArrayList<>();
 
-    ArrayList<Renderable> allConfigOption = new ArrayList<>();
+    Screen last;
 
-    public SimpleScreen(Component title, Screen last) {
-        super(title);
-    }
+    ArrayList<CustomOptionDisplay> customOptionDisplays = new ArrayList<>();
 
     CustomButton exit;
-
     CustomEditBox edit;
+
+    OptionSetterDisplay setterDisplay;
+
+    Pattern pattern;
 
     public void add(InputStruct struct) {
         list.add(struct);
     }
 
     public int getUnit() {
-        return this.width / 64;
+        return (this.width / 64);
     }
+
+    public int getUnitX(int i) {
+        return i * (this.width / 64);
+    }
+
+    public int getUnitY(int i) {
+        return i * (this.height / 64);
+    }
+
+
 
     @Override
     protected void init() {
 
-        exit = new CustomButton(
-                3 * getUnit(), 3 * getUnit(), 5 * getUnit(),5 * getUnit(),
-                Component.nullToEmpty("x"), x -> { onClose(); removed(); }, Supplier::get
+        customOptionDisplays.clear();
+
+        String[] tmpTag = {"null"};
+
+        setterDisplay = OptionSetterDisplay.create(
+                InputStruct.of("null", "null",
+                        Component
+                                .translatable("tweaks.ccb.org.infpancakefactory.settings.null"),
+                        Component
+                                .translatable("tweaks.ccb.org.infpancakefactory.settings.null.tooltip"),
+                        tmpTag, (UpdateLogic<Object, ConfigValueIn>) (input, o) -> {
+                            o.get().set(input);
+                            o.get().save();
+                        }
+                ), x -> {}
         );
 
-        edit = new CustomEditBox(
-                Minecraft.getInstance().font,10 * getUnit(), 3 * getUnit(),
-                15 * getUnit(), 5 * getUnit(), Component.nullToEmpty("🔍 Search for anything.")
-        );
+        exit = CustomButton.of(Component.nullToEmpty("x"),
+                x -> { onClose(); removed(); } );
 
-        addRenderableWidget(exit);
-        addRenderableWidget(edit);
-    }
+        edit = CustomEditBox.of(Minecraft.getInstance().font,
+                Component.nullToEmpty("🔍 Search for anything."));
 
-    @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        for (var i : list) {
+            var c = CustomOptionDisplay.create(
+                    i, x -> setterDisplay
+                            .setStruct(x.getStruct())
+            );
+            addRenderableWidget(c);
+            customOptionDisplays.add(c);
+        }
 
-        Pattern pattern = Pattern.compile(
+        pattern = Pattern.compile(
                 ".*" + Pattern.quote(edit.getValue()) + ".*",
                 Pattern.CASE_INSENSITIVE
         );
 
-        this.renderMenuBackground(guiGraphics);
+        addRenderableWidget(exit);
+        addRenderableWidget(edit);
+        addRenderableWidget(setterDisplay);
+    }
 
-        exit.render(guiGraphics, mouseX, mouseY, partialTick);
-        edit.render(guiGraphics, mouseX, mouseY, partialTick);
+    @Override
+    public void ccbtweaks$render(GuiGraphicsIn guiGraphics, int mouseX, int mouseY, float partialTick) {
+        this.renderTransparentBackground(guiGraphics.getGraphics());
+
+        {
+            pattern = Pattern.compile(
+                    ".*" + Pattern.quote(edit.getValue()) + ".*",
+                    Pattern.CASE_INSENSITIVE
+            );
+        }
+
+
+
+        exit.setXYWH(
+                getUnitX(1), getUnitY(1),
+                getUnitY(4), getUnitY(4)
+        );
+
+        edit.setXYWH(
+                getUnitX(2) + getUnitY(4),getUnitY(1),
+                getUnitX(16), getUnitY(4)
+        );
+
+        setterDisplay.setXYWH(
+                getUnitX(36), getUnitY(4),
+                getUnitX(26), getUnitY(56)
+        );
+
+        int now = 0;
+        for (CustomOptionDisplay c : customOptionDisplays) {
+
+            c.setWidth(getUnitX(24));
+            c.setHeight(getUnitY(6));
+
+            c.setX(now * getUnitX(1) + getUnitX(4));
+            c.setY(now * getUnitY(7) + getUnitY(16));
+
+            c.render(guiGraphics.getGraphics(), mouseX, mouseY, partialTick);
+
+            now++;
+        }
+
+        exit.render(guiGraphics.getGraphics(), mouseX, mouseY, partialTick);
+        edit.render(guiGraphics.getGraphics(), mouseX, mouseY, partialTick);
+        setterDisplay.render(guiGraphics.getGraphics(), mouseX, mouseY, partialTick);
     }
 
     @Override
@@ -284,23 +155,9 @@ public class SimpleScreen extends Screen {
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
-
-
-    @Override
-    public void removed() {
-        super.removed();
-    }
-
     @Override
     public void onClose() {
-        super.onClose();
+        Minecraft.getInstance().setScreen(last);
     }
 
-    public interface CreateNarration {
-        MutableComponent createNarrationMessage(Supplier<MutableComponent> messageSupplier);
-    }
-
-    public interface OnPress {
-        void onPress(AbstractButton button);
-    }
 }

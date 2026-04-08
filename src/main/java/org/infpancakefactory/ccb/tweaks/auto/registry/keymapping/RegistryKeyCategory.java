@@ -1,7 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.auto.registry.keymapping;
 
 //? fabric
-//import net.fabricmc.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
+import net.fabricmc.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
 import net.minecraft.client.KeyMapping;
 import org.infpancakefactory.ccb.tweaks.client.feature.hudactions.ReleaseMouse;
 import org.infpancakefactory.ccb.tweaks.compat.minecraft.ResourceLocationIn;
@@ -42,7 +42,7 @@ public class RegistryKeyCategory {
 
     public CategoryIn add(String str) {
         //? fabric && <1.21.11
-        //KeyBindingRegistryImpl.addCategory(str);
+        KeyBindingRegistryImpl.addCategory(str);
         return CategoryIn.create(str);
     }
 

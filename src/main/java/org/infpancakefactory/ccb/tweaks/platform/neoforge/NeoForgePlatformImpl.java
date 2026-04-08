@@ -1,5 +1,5 @@
 //? if neoforge {
-package org.infpancakefactory.ccb.tweaks.platform.neoforge;
+/*package org.infpancakefactory.ccb.tweaks.platform.neoforge;
 
 
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -27,4 +27,4 @@ public class NeoForgePlatformImpl implements Platform {
     }
 
 }
-//? }
+*///? }

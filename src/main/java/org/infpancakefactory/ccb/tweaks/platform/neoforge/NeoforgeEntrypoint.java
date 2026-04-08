@@ -1,7 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.platform.neoforge;
 
 //? neoforge {
-import net.neoforged.api.distmarker.Dist;
+/*import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.config.ModConfig;
@@ -13,6 +13,7 @@ import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import net.neoforged.fml.common.Mod;
 import org.infpancakefactory.ccb.tweaks.auto.registry.command.RegistryClientCommand;
 import org.infpancakefactory.ccb.tweaks.auto.registry.command.RegistryCommand;
+import org.infpancakefactory.ccb.tweaks.client.gui.config.ConfigScreenCreator;
 import org.infpancakefactory.ccb.tweaks.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.config.Config;
 import org.infpancakefactory.ccb.tweaks.config.SquarefulHelperConfig;
@@ -25,7 +26,6 @@ import java.util.jar.Manifest;
 
 @Mod(CommonEntrypoint.MOD_ID)
 public class NeoforgeEntrypoint {
-
     public NeoforgeEntrypoint(ModContainer container) {
         CommonEntrypoint.init();
         //? < 1.21.11
@@ -33,7 +33,8 @@ public class NeoforgeEntrypoint {
         //? >= 1.21.11
         //if (FMLEnvironment.getDist() == Dist.CLIENT)
         {
-            container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+            //container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+            container.registerExtensionPoint(IConfigScreenFactory.class, (x, y) -> ConfigScreenCreator.open());
         }
         NeoForgeRegistry.registry(container.getEventBus());
         container.registerConfig(ModConfig.Type.COMMON, Config.CONFIG.CONFIG, CommonEntrypoint.MOD_ID + "-common.toml");
@@ -42,4 +43,4 @@ public class NeoforgeEntrypoint {
         //CommonEntrypoint.LOG.warn(ModList.get().getModFileById(CommonEntrypoint.MOD_ID).getFile().getFilePath().toString());
     }
 }
-//?}
+*///?}

@@ -1,22 +1,22 @@
 package org.infpancakefactory.ccb.tweaks.auto.registry.event.tick;
 
 //? neoforge {
-import net.neoforged.bus.api.Event;
+/*import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-//? } else legacyforge {
+*///? } else legacyforge {
 /*import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 *///? }
 //? legacyforge || neoforge {
-import org.infpancakefactory.ccb.tweaks.auto.registry.event.TickAction;
-//? }
+/*import org.infpancakefactory.ccb.tweaks.auto.registry.event.TickAction;
+*///? }
 import java.util.ArrayList;
 import java.util.List;
 
 public class RegistryClientTickEventNeoForge {
     //? neoforge {
-    public static class Post {
+    /*public static class Post {
         List<TickAction<ClientTickEvent.Post>> actions = new ArrayList<>();
 
         public void add(TickAction<ClientTickEvent.Post> a) {
@@ -44,7 +44,7 @@ public class RegistryClientTickEventNeoForge {
             }
         }
     }
-    //? } else legacyforge {
+    *///? } else legacyforge {
     /*public static class Post {
         List<TickAction<TickEvent.ClientTickEvent>> actions = new ArrayList<>();
 

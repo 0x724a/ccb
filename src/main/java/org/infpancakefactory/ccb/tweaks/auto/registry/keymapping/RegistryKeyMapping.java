@@ -2,13 +2,13 @@ package org.infpancakefactory.ccb.tweaks.auto.registry.keymapping;
 
 import net.minecraft.client.KeyMapping;
 //? neoforge {
-import net.neoforged.bus.api.SubscribeEvent;
+/*import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-//? }
+*///? }
 
 //? fabric {
-/*import net.fabricmc.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
-*///? }
+import net.fabricmc.fabric.impl.client.keybinding.KeyBindingRegistryImpl;
+//? }
 //? legacyforge {
 /*import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
@@ -28,20 +28,20 @@ public class RegistryKeyMapping {
     }
 
     //? legacyforge || neoforge {
-    @SubscribeEvent
+    /*@SubscribeEvent
     public void registry(RegisterKeyMappingsEvent event) {
         for (KeyMapping keyMapping : keyMappings) {
             event.register(keyMapping);
         }
     }
-    //? }
+    *///? }
 
     //? fabric {
-    /*public void registry() {
+    public void registry() {
         for (KeyMapping keyMapping : keyMappings) {
             KeyBindingRegistryImpl.registerKeyBinding(keyMapping);
         }
     }
     
-    *///? }
+    //? }
 }

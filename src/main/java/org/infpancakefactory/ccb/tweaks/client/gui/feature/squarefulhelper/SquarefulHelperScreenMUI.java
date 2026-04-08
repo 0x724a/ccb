@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
 //? !(1.21.5 || 26.1 || 1.21.11 || 1.18.2) {
-import icyllis.arc3d.core.Color;
+/*import icyllis.arc3d.core.Color;
 import icyllis.modernui.ModernUI;
 import icyllis.modernui.audio.AudioManager;
 import icyllis.modernui.fragment.Fragment;
@@ -47,7 +47,7 @@ public class SquarefulHelperScreenMUI extends Fragment {
             //? legacyforge
             //forge.MuiForgeApi
             //? neoforge
-            neoforge.MuiForgeApi
+            //neoforge.MuiForgeApi
             //? fabric
             //fabric.MuiFabricApi
                     .openScreen(screen);
@@ -162,7 +162,7 @@ public class SquarefulHelperScreenMUI extends Fragment {
                 ToggleButton btn2;
                 btn2 = new ToggleButton(requireContext());
                 //? } else {
-                /*CCBTweaksToggleButton btn2;
+                /^CCBTweaksToggleButton btn2;
                 btn2 = new CCBTweaksToggleButton(requireContext());
                 btn2.setBackground(new Drawable() {
                     @Override
@@ -177,7 +177,7 @@ public class SquarefulHelperScreenMUI extends Fragment {
                         canvas.drawRoundRect(new RectF(getBounds()), 50, paint);
                     }
                 });
-                *///? }
+                ^///? }
 
                 btn2.setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
 
@@ -191,17 +191,17 @@ public class SquarefulHelperScreenMUI extends Fragment {
                     //? 1.21.3
                     //((CCBTweaksToggleButton) button).setText(b.getPath().get(b.getPath().size() - 1) + ": " + b.get());
                 });
-                view.addView(btn2/*, j + 4*/);//addView(btn2);
+                view.addView(btn2/^, j + 4^/);//addView(btn2);
             }
         }
 
         return view;
     }
 }
-//? } else {
-/*public class SquarefulHelperScreenMUI {
+*///? } else {
+public class SquarefulHelperScreenMUI {
     public static void open(Screen screen) {
         Minecraft.getInstance().setScreen(new SquarefulHelperScreen(screen));
     }
 }
-*///? }
+//? }

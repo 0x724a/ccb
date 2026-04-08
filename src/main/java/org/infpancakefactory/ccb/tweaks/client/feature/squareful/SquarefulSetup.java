@@ -15,7 +15,7 @@ public class SquarefulSetup {
     private static final Marker MARKER = org.slf4j.MarkerFactory.getMarker( "SquarefulHelper");
     public static String dir = "/squareful/";
 
-    public static String mainPack_DownloadLink = "https://cdn.modrinth.com/data/rq4lDGdf/versions/8ZptoSaE/Squareful%E6%96%B9%E7%BA%B9v26.0.5.zip";
+    public static String mainPack_DownloadLink = "https://cdn.modrinth.com/data/rq4lDGdf/versions/Oh5pG42o/Squareful%E6%96%B9%E7%BA%B9v26.0.6.zip";
     public static String mainPack_zipFileName = "main_pack.zip";
     public static String mainPack_unzipDir = "/squareful/main_pack_files/";
 
@@ -84,7 +84,7 @@ public class SquarefulSetup {
         //? 1.19.2
         //feature.add(10011902);
         //? 1.18.2
-        //feature.add(10011802);
+        feature.add(10011802);
 
         CommonEntrypoint.LOG.info(MARKER, "Squareful Helper: Unzip mainPack");
         Zip.unzip(dir + mainPack_zipFileName, mainPack_unzipDir);
