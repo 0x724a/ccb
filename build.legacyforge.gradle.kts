@@ -155,59 +155,6 @@ dependencies {
 
     modImplementation ("me.fallenbreath:conditional-mixin-forge:0.6.4")
     jarJar ("me.fallenbreath:conditional-mixin-forge:0.6.4")
-
-    /*implementation("com.moulberry:mixinconstraints:1.0.9") {
-        exclude(group = "org.slf4j", module = "slf4j-api")
-        exclude(group = "org.apache.logging.log4j", module = "log4j-core")
-        exclude(group = "org.apache.logging.log4j", module = "log4j-api")
-        exclude(group = "com.google.code.findbugs", module = "jsr305")
-        exclude(group = "org.jetbrains", module = "annotations")
-        exclude(group = "com.ibm.icu", module = "icu4j")
-        exclude(group = "it.unimi.dsi", module = "fastutil")
-    }.let { jarJar(it) }*/
-
-    if (hasProperty("deps.modernui")){
-
-        modImplementation("icyllis.modernui:ModernUI-Forge:${property("deps.minecraft")}-${property("deps.modernuimc")}")
-        compileOnly("icyllis.modernui:ModernUI-Core:${property("deps.modernui")}") {
-            exclude(group = "org.slf4j", module = "slf4j-api")
-            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
-            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
-            exclude(group = "com.google.code.findbugs", module = "jsr305")
-            exclude(group = "org.jetbrains", module = "annotations")
-            exclude(group = "com.ibm.icu", module = "icu4j")
-            exclude(group = "it.unimi.dsi", module = "fastutil")
-        }
-        "additionalRuntimeClasspath"(api("icyllis.modernui:ModernUI-Core:${property("deps.modernui")}") {
-            exclude(group = "org.slf4j", module = "slf4j-api")
-            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
-            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
-            exclude(group = "com.google.code.findbugs", module = "jsr305")
-            exclude(group = "org.jetbrains", module = "annotations")
-            exclude(group = "com.ibm.icu", module = "icu4j")
-            exclude(group = "it.unimi.dsi", module = "fastutil")
-        })
-        // Modern UI core extensions
-        // Markdown (<=3.11.1) / Markflow (>=3.12.0) is required, others are optional
-        compileOnly("icyllis.modernui:ModernUI-Markflow:${property("deps.modernui")}") {
-            exclude(group = "org.slf4j", module = "slf4j-api")
-            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
-            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
-            exclude(group = "com.google.code.findbugs", module = "jsr305")
-            exclude(group = "org.jetbrains", module = "annotations")
-            exclude(group = "com.ibm.icu", module = "icu4j")
-            exclude(group = "it.unimi.dsi", module = "fastutil")
-        }
-        "additionalRuntimeClasspath"(api("icyllis.modernui:ModernUI-Markflow:${property("deps.modernui")}") {
-            exclude(group = "org.slf4j", module = "slf4j-api")
-            exclude(group = "org.apache.logging.log4j", module = "log4j-core")
-            exclude(group = "org.apache.logging.log4j", module = "log4j-api")
-            exclude(group = "com.google.code.findbugs", module = "jsr305")
-            exclude(group = "org.jetbrains", module = "annotations")
-            exclude(group = "com.ibm.icu", module = "icu4j")
-            exclude(group = "it.unimi.dsi", module = "fastutil")
-        })
-    }
 }
 
 tasks {
@@ -229,7 +176,7 @@ tasks {
 
 java {
     withSourcesJar()
-    val javaCompat = if (stonecutter.eval(stonecutter.current.version, ">=1.20.5 <26.1")) {
+    val javaCompat = if (sc.eval(stonecutter.current.version, ">=1.20.5 <26.1")) {
         JavaVersion.VERSION_21
     } else if (sc.eval(sc.current.version, ">=26.1")) {
         JavaVersion.VERSION_25

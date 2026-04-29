@@ -1,21 +1,21 @@
 package org.infpancakefactory.ccb.tweaks;
 
 //? fabric
-import org.infpancakefactory.ccb.tweaks.platform.fabric.FabricPlatformImpl;
+//import org.infpancakefactory.ccb.tweaks.entry.fabric.FabricPlatformImpl;
 //? neoforge
 //import org.infpancakefactory.ccb.tweaks.platform.neoforge.NeoForgePlatformImpl;
 //? legacyforge
-//import org.infpancakefactory.ccb.tweaks.platform.legacyforge.LegacyForgePlatformImpl;
+import org.infpancakefactory.ccb.tweaks.platform.legacyforge.LegacyForgePlatformImpl;
 
 public interface Platform {
     //? if fabric
-    Platform INSTANCE = new FabricPlatformImpl();
+    //Platform INSTANCE = new FabricPlatformImpl();
 
     //? if neoforge
     //Platform INSTANCE = new NeoForgePlatformImpl();
 
     //? if legacyforge
-    //Platform INSTANCE = new LegacyForgePlatformImpl();
+    Platform INSTANCE = new LegacyForgePlatformImpl();
 
     boolean isModLoaded(String modid);
     String loader();

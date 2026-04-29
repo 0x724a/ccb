@@ -18,7 +18,7 @@ plugins {
     //id ("dev.architectury.loom") version "1.3-SNAPSHOT" apply false
 }
 
-stonecutter active "1.18.2+fabric"
+stonecutter active "1.18.2+legacyforge"
 
 stonecutter parameters {
     constants.match(node.metadata.project.substringAfterLast('+'), "fabric", "neoforge", "legacyforge")

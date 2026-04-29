@@ -1,3 +1,15 @@
+simple ver. 20260409
+anything at title able
+feat > for change
+fix > for fix
+ver > for publish
+anything at title able
+doc > for doc
+break > for breaking
+min > for minimize
+
+old.
+
 / formatted of commit
 feat YOU_FEATURE_AS > COMMENT < (OPTIONAL) FOR_ANY_VERSION <ENTER> <ANY>
 / FOR_NEW_FEATURE_CHANGE 

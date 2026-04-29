@@ -46,18 +46,8 @@ stonecutter {
             ).buildscript = "build.$buildscript.gradle.kts"
         }
 
-        //match("1.16.5", "fabric")
-        //matchExtra("1.16.5", "legacyforge", "unimined")
-        match("1.18.2", "fabric"/*, "legacyforge"*/)
-        //match("1.19.2", "fabric", "legacyforge")
-        match("1.20.1", "legacyforge", "fabric")
+        match("1.18.2", "fabric", "legacyforge")
         match("1.21.1", "fabric", "neoforge")
-//        match("1.21.3", "neoforge", "fabric")
-//        match("1.21.4", "fabric", "neoforge")
-//        match("1.21.5", "fabric", "neoforge")
-//        match("1.21.11", "neoforge", "fabric")
-        matchExtra("26.1", "fabric261", "fabric")
-        match("26.1", "neoforge")
         vcsVersion = "1.21.1+neoforge"
     }
 }
