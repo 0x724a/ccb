@@ -304,8 +304,7 @@ modrinth {
     gameVersions.addAll(additionalVersions)
 
     dependencies {
-        if (sc.eval(sc.current.version, "!=1.21.5 <1.21.11"))
-            optional.project("modern-ui")
+
     }
 }
 

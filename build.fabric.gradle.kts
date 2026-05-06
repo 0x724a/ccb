@@ -82,13 +82,13 @@ loom {
     runs {
         create("clientLogin") {
             client()
-            ideConfigGenerated(true)
-            programArgs("--launch_target", "net.fabricmc.loader.impl.launch.knot.KnotClient")
+            //ideConfigGenerated(true)
+            programArguments.addAll("--launch_target", "net.fabricmc.loader.impl.launch.knot.KnotClient")
             mainClass.set("net.covers1624.devlogin.DevLogin")
         }
         named("client") {
-            ideConfigGenerated(true)
-            programArgs("--launch_target", "net.fabricmc.loader.impl.launch.knot.KnotClient")
+            //ideConfigGenerated(true)
+            programArguments.addAll("--launch_target", "net.fabricmc.loader.impl.launch.knot.KnotClient")
             mainClass.set("net.covers1624.devlogin.DevLogin")
         }
     }
@@ -282,8 +282,7 @@ publishMods {
         } else accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(stonecutter.current.version)
         minecraftVersions.addAll(additionalVersions)
-        if (sc.eval(sc.current.version, ">=1.20 <1.21.5"))
-            optional("modern-ui")
+
     }
 
 }
@@ -320,8 +319,7 @@ modrinth {
     gameVersions.addAll(additionalVersions)
 
     dependencies {
-        if (sc.eval(sc.current.version, "!=1.21.5 <1.21.11"))
-            optional.project("modern-ui")
+
     }
 }
 

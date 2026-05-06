@@ -11,6 +11,7 @@ Now feature:
 - Change Client Brand
 - Release Mouse on key press
 - Full Bright
+- Squareful Helper
 
 除了绊线钩修复，其他特性均均默认禁止（类似地毯、Masa 系），使用 NeoForge 配置 API。
 当前特性：
@@ -19,7 +20,8 @@ Now feature:
 - 修改服务器标牌（服务端名字）
 - 修改客户端标牌（客户端名字）
 - 按下按键释放鼠标
-- 全局满亮度
+- 全局最高亮度
+- 方纹助手
 
 Mod have lzh translate, just for fun, no professor lzh translate.
 Mod have large count chinese meme (Chinese: geng (4)) (but now is not), if you dont understand, that is normal.
@@ -27,18 +29,8 @@ Mod have large count chinese meme (Chinese: geng (4)) (but now is not), if you d
 模组自带 lzh 翻译，仅用娱乐，非专业 / 非正经（？）翻译。
 模组有很多中文模因（梗）（但是现在并不是），如果你不知道那很正常。（这段其实不需要翻译）
 
-|Support Version|Support Status|Neo/Forge|Fabric|Support Plan|
-|-|-|-|-|-|
-|1.16.5|Temp No| Plan | / |Planned Forge (in far-far future)|
-|1.17.1|No| / | / | Not Planned |
-|1.18.2|Temp No| Plan | Plan |Planned Fabric/Forge (far)|
-|1.19.2|Temp No| / | Plan |Planned Fabric (far)|
-|1.19.4|No| / | / |No, is out-of-date version|
-|1.20.1|Temp No| Plan | / |Planned NeoForge|
-|1.20.4|Temp No| Plan | / |Planned NeoForge / Fabric|
-|1.21/.1|Support it| Now |In Future |Fabric in future|
-|1.21.3|Temp No| / | / |Planned NeoForge|
-|1.21.4|Temp No| / | / |Planned NeoForge / Fabric|
-|1.21.5|Temp No| / | / |Planned NeoForge / Fabric|
-|1.21.10|Temp No| / | / |Planned NeoForge|
-|1.21.11+|Temp No| / | / |Planned NeoForge / Fabric|
+| Support Version | Support Status    | Neo/Forge | Fabric | Support Plan   |
+|-----------------|-------------------|-----------|--------|----------------|
+| 1.18.2          | Now               | Yes       | Yes    |                |
+| 1.21.1          | Now               | Yes       | Yes    | In Maintain    |
+| Other           | In Furutre Update | LTS       | LTS    | Low Importance |
