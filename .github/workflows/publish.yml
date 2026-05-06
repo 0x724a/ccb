@@ -30,6 +30,12 @@ jobs:
 
       - run: chmod +x ./gradlew
 
+      - run: ./gradlew publishGithub
+      - run: ./gradlew modrinth
+      - run: ./gradlew publishCurseforge
+
+      - run: ./gradlew publish
+
       - run: ./gradlew clean
 
       - uses: actions/upload-artifact@v4
