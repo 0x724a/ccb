@@ -12,7 +12,7 @@ import org.infpancakefactory.ccb.tweaks.statics.config.ClientConfig;
 public class ModCommands {
     public static RegistryClientCommand clientRegister;
     static {
-        clientRegister = new RegistryClientCommand();
+        clientRegister = RegistryClientCommand.join("ccbtweaks");
         clientRegister.add(RegistryClientCommand.createCommand("clientconfig")
                 .executes((context) -> {
                     Minecraft mc = Minecraft.getInstance();

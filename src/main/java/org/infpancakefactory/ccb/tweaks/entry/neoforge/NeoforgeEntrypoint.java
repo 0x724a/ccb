@@ -42,5 +42,5 @@ public class NeoforgeEntrypoint {
         container.registerConfig(ModConfig.Type.CLIENT, SquarefulHelperConfig.CONFIG.CONFIG, CommonEntrypoint.MOD_ID + "_squareful-client.toml");
         //CommonEntrypoint.LOG.warn(ModList.get().getModFileById(CommonEntrypoint.MOD_ID).getFile().getFilePath().toString());
     }
-}*/
-//?}
+}
+*///?}

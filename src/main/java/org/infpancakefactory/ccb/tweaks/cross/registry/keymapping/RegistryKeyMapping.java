@@ -38,8 +38,8 @@ public class RegistryKeyMapping {
         for (KeyMapping keyMapping : keyMappings) {
             event.register(keyMapping);
         }
-    }*/
-    //? } elif legacyforge && <1.19 {
+    }
+    *///? } elif legacyforge && <1.19 {
     @SubscribeEvent
     public void registry(RegisterGameTestsEvent event) {
         for (KeyMapping keyMapping : keyMappings) {

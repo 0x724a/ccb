@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.fog.FogRenderer;
 import net.minecraft.client.renderer.fog.environment.*;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 *///? } else
+import com.mojang.blaze3d.shaders.FogShape;
 import net.minecraft.client.renderer.FogRenderer;
 
 //? >= 1.21.2 && <1.21.11
@@ -56,6 +57,8 @@ public class MixinFogRenderer_NoFog {
         if (ClientConfig.NO_FOG_ENABLED.get()) {
             //? < 1.21.2
             RenderSystem.setShaderFogStart(Float.MAX_VALUE);
+            RenderSystem.setShaderFogEnd(Float.MAX_VALUE);
+            RenderSystem.setShaderFogShape(FogShape.CYLINDER);
             //? >= 1.21.2 && < 1.21.11
             //RenderSystem.setShaderFog(FogParameters.NO_FOG);
             //? >= 1.21.11 {
@@ -97,6 +100,8 @@ public class MixinFogRenderer_NoFog {
             if (ClientConfig.NO_FOG_ENABLED.get()) {
                 //? < 1.21.2
                 RenderSystem.setShaderFogStart(Float.MAX_VALUE);
+                RenderSystem.setShaderFogEnd(Float.MAX_VALUE);
+                RenderSystem.setShaderFogShape(FogShape.CYLINDER);
                 //? >= 1.21.2 && < 1.21.11
                 //RenderSystem.setShaderFog(FogParameters.NO_FOG);
             } else {
@@ -124,6 +129,8 @@ public class MixinFogRenderer_NoFog {
             if (ClientConfig.NO_FOG_ENABLED.get()) {
                 //? < 1.21.2
                 RenderSystem.setShaderFogStart(Float.MAX_VALUE);
+                RenderSystem.setShaderFogEnd(Float.MAX_VALUE);
+                RenderSystem.setShaderFogShape(FogShape.CYLINDER);
                 //? >= 1.21.2 && < 1.21.11
                 //RenderSystem.setShaderFog(FogParameters.NO_FOG);
             } else {

@@ -23,6 +23,8 @@ import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.loading.FMLPaths;
 
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
+import org.infpancakefactory.ccb.tweaks.cross.united.minecraft.GuiGraphicsIn;
+import org.infpancakefactory.ccb.tweaks.cross.united.minecraft.ModAbstractScreen;
 import org.infpancakefactory.ccb.tweaks.statics.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.dyn.client.squarefulhelper.SquarefulSetup;
 import org.infpancakefactory.ccb.tweaks.dyn.client.gui.button.ModCommonButton;
@@ -30,7 +32,7 @@ import org.infpancakefactory.ccb.tweaks.dyn.client.gui.button.ModCommonButton;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ConfigScreen extends Screen {
+public class ConfigScreen extends ModAbstractScreen {
     Screen lastScreen;
 
 
@@ -89,8 +91,8 @@ public class ConfigScreen extends Screen {
                 }
         );
 
-        //? (neoforge || legacyforge) {
-        var openConfig = Button.builder(Component.literal("openConfigFile"), button -> {
+        //? (neoforge) {
+        /*var openConfig = Button.builder(Component.literal("openConfigFile"), button -> {
                     Util.getPlatform().openFile(
                             FMLPaths.CONFIGDIR.get().resolve(CommonEntrypoint.MOD_ID + "-client.toml").toFile());
                 })
@@ -99,7 +101,7 @@ public class ConfigScreen extends Screen {
 
         constBtn.add(openConfig);
         addRenderableWidget(openConfig);
-        //? }
+        *///? }
         constBtn.add(exit);
         constBtn.add(clear);
 
@@ -115,36 +117,19 @@ public class ConfigScreen extends Screen {
         }
 
     }
-    //? >= 1.20.1 {
-    /*@Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
 
-        //? >=1.20.5
-        //this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
-        //? <1.20.5
-        this.renderBackground(guiGraphics);
-
-        for (Button button : btn) {
-            button.render(guiGraphics, mouseX, mouseY, partialTick);
-        }
-
-        for (Button button : constBtn) {
-            button.render(guiGraphics, mouseX, mouseY, partialTick);
-        }
-
-    }
-    *///? } else {
     @Override
-    public void render(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
-        super.render(poseStack, mouseX, mouseY, partialTick);
-
-        this.renderBackground(poseStack);
+    public void renderIn(GuiGraphicsIn poseStack, int mouseX, int mouseY, float partialTick) {
+        this.renderBackgroundIn(poseStack, mouseX, mouseY, partialTick);
 
         for (Button button : btn) {
-            button.render(poseStack, mouseX, mouseY, partialTick);
+            button.render(poseStack.getGraphics(), mouseX, mouseY, partialTick);
+        }
+        for (Button button : constBtn) {
+            button.render(poseStack.getGraphics(), mouseX, mouseY, partialTick);
         }
     }
-    //? }
+
     @Override
     public void onClose() {
         super.onClose();

@@ -8,6 +8,8 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
+import org.infpancakefactory.ccb.tweaks.cross.united.minecraft.GuiGraphicsIn;
+import org.infpancakefactory.ccb.tweaks.cross.united.minecraft.ModAbstractScreen;
 import org.infpancakefactory.ccb.tweaks.statics.config.SquarefulHelperConfig;
 import org.infpancakefactory.ccb.tweaks.dyn.client.squarefulhelper.SquarefulSetup;
 //? < 1.21.11
@@ -18,7 +20,7 @@ import org.infpancakefactory.ccb.tweaks.dyn.client.gui.button.ModCommonButton;
 import java.util.ArrayList;
 
 
-public class SquarefulHelperScreen extends Screen {
+public class SquarefulHelperScreen extends ModAbstractScreen {
     Screen lastScreen;
 
     ArrayList<Button> buttons = new ArrayList<>();
@@ -124,25 +126,14 @@ public class SquarefulHelperScreen extends Screen {
         }
     }
     @Override
-    //? >= 1.21.11
-    //public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-    //? < 1.21.11 && >= 1.20.1
-    //public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-    //? <1.20.1
-    public void render(PoseStack guiGraphics, int mouseX, int mouseY, float partialTick) {
-    //? >=1.20.5 && <1.21.11
-        //this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
-        //? >= 1.21.11
-        //this.renderMenuBackground(guiGraphics);
-
-        //? <1.20.5
-        this.renderBackground(guiGraphics);
+    public void renderIn(GuiGraphicsIn guiGraphics, int mouseX, int mouseY, float partialTick) {
+        this.renderBackgroundIn(guiGraphics, mouseX, mouseY, partialTick);
 
         for (Button button : buttons) {
-            button.render(guiGraphics, mouseX, mouseY, partialTick);
+            button.render(guiGraphics.getGraphics(), mouseX, mouseY, partialTick);
         }
 
-        exit.render(guiGraphics, mouseX, mouseY, partialTick);
+        exit.render(guiGraphics.getGraphics(), mouseX, mouseY, partialTick);
 
     }
 

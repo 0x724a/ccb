@@ -6,6 +6,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import me.fallenbreath.conditionalmixin.api.annotation.Condition;
+import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.client.renderer.debug.ChunkBorderRenderer;
 //? neoforge {
 /*import net.neoforged.fml.ModList;
@@ -23,9 +25,18 @@ import org.spongepowered.asm.mixin.injection.Slice;
 import java.util.Objects;
 import java.util.Optional;// IN IRIS 0.7, FIX CHUNK BORDER BUG
 
+@Restriction(
+    require = {
+            @Condition(type = Condition.Type.MOD, value = "iris"),
+            @Condition(type = Condition.Type.MOD, value = "oculus")
+    }
+    , conflict = {
+            @Condition(type = Condition.Type.MOD, value = "minecraft", versionPredicates = {"<=1.19.3",">=1.21"})
+    }
+)
 @Mixin(ChunkBorderRenderer.class)
 public class MixinChunkBorderRenderer {
-    //? if neoforge && !(26.1 || 1.21.11) {
+    //? if >=1.19.3 && <1.21 {
     /*private VertexConsumer fakeConsumer = new VertexConsumer() {
         @Override
         public VertexConsumer addVertex(float x, float y, float z) {

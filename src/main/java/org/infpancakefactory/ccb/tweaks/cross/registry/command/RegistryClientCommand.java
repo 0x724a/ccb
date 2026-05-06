@@ -36,7 +36,17 @@ public class RegistryClientCommand {
 
     public List<LiteralArgumentBuilder<?>> builders = new ArrayList<>();
 
-    //? neoforge || (legacyforge && >=1.19) {
+    private RegistryClientCommand() {}
+
+    public static RegistryClientCommand join(String id) {
+        RegistryClientCommand commands = new RegistryClientCommand();
+        commands.id = id;
+        return commands;
+    }
+
+    String id;
+
+    //? neoforge || (legacyforge && >=1.18) {
     @SubscribeEvent
     public void registry(RegisterClientCommandsEvent event) {
         registry(event, CommonEntrypoint.MOD_ID, builders);
@@ -47,21 +57,21 @@ public class RegistryClientCommand {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
         for (LiteralArgumentBuilder<?> c: value) {
             LiteralCommandNode<CommandSourceStack> cmd = dispatcher.register(
-                    createCommand(modId + "c").then((LiteralArgumentBuilder) c)
+                    createCommand(id).then((LiteralArgumentBuilder) c)
             );
         }
         LiteralCommandNode<CommandSourceStack> mainCommand = dispatcher.register(
-                createCommand(modId + "c")
+                createCommand(id)
                         .executes((x) -> {
                             //? <1.19 {
                             Minecraft.getInstance().player.sendMessage(Component.nullToEmpty("Welcome to use CCB Tweaks!"), Util.NIL_UUID);
                             Minecraft.getInstance().player.sendMessage(Component.nullToEmpty("Let's Change Client Boom!"), Util.NIL_UUID);
                             Minecraft.getInstance().player.sendMessage(Component.nullToEmpty("Use command /ccbtweaksc clientconfig!"), Util.NIL_UUID);
                             //? } else {
-/*                            x.getSource().sendSystemMessage(Component.nullToEmpty("Welcome to use CCB Tweaks!"));
+                            /*x.getSource().sendSystemMessage(Component.nullToEmpty("Welcome to use CCB Tweaks!"));
                             x.getSource().sendSystemMessage(Component.nullToEmpty("Let's Change Client Boom!"));
-                            x.getSource().sendSystemMessage(Component.nullToEmpty("Use command /ccbtweaksc clientconfig!"));*/
-                            //? }
+                            x.getSource().sendSystemMessage(Component.nullToEmpty("Use command /ccbtweaksc clientconfig!"));
+                            *///? }
                             return 0;
                         })
         );
@@ -81,7 +91,7 @@ public class RegistryClientCommand {
         /^ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
             for (LiteralArgumentBuilder<?> c: value) {
                 dispatcher.register(
-                        ClientCommandManager.literal(modId + "c").then((LiteralArgumentBuilder<FabricClientCommandSource>) c)
+                        ClientCommandManager.literal(id).then((LiteralArgumentBuilder<FabricClientCommandSource>) c)
                 );
             }
             dispatcher.register(ClientCommandManager.literal(modId + "c")
@@ -96,10 +106,10 @@ public class RegistryClientCommand {
         ^///? } else <1.20 {
         for (LiteralArgumentBuilder<?> c: value) {
             ClientCommandManager.DISPATCHER.register(
-                    ClientCommandManager.literal(modId + "c").then((LiteralArgumentBuilder<FabricClientCommandSource>) c)
+                    ClientCommandManager.literal(id).then((LiteralArgumentBuilder<FabricClientCommandSource>) c)
             );
         }
-        ClientCommandManager.DISPATCHER.register(ClientCommandManager.literal(modId + "c")
+        ClientCommandManager.DISPATCHER.register(ClientCommandManager.literal(id)
                 .executes(x -> {
                     x.getSource().sendFeedback(Component.nullToEmpty("Welcome to use CCB Tweaks!"));
                     x.getSource().sendFeedback(Component.nullToEmpty("Let's Change Client Boom!"));
