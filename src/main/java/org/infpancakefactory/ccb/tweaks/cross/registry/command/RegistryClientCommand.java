@@ -20,12 +20,12 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 //? neoforge {
-/*import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-*///? } else legacyforge {
-import net.minecraftforge.client.event.RegisterClientCommandsEvent;
+//? } else legacyforge {
+/*import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-//? }
+*///? }
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.jetbrains.annotations.UnknownNullability;
 
@@ -64,14 +64,14 @@ public class RegistryClientCommand {
                 createCommand(id)
                         .executes((x) -> {
                             //? <1.19 {
-                            Minecraft.getInstance().player.sendMessage(Component.nullToEmpty("Welcome to use CCB Tweaks!"), Util.NIL_UUID);
+                            /*Minecraft.getInstance().player.sendMessage(Component.nullToEmpty("Welcome to use CCB Tweaks!"), Util.NIL_UUID);
                             Minecraft.getInstance().player.sendMessage(Component.nullToEmpty("Let's Change Client Boom!"), Util.NIL_UUID);
                             Minecraft.getInstance().player.sendMessage(Component.nullToEmpty("Use command /ccbtweaksc clientconfig!"), Util.NIL_UUID);
-                            //? } else {
-                            /*x.getSource().sendSystemMessage(Component.nullToEmpty("Welcome to use CCB Tweaks!"));
+                            *///? } else {
+                            x.getSource().sendSystemMessage(Component.nullToEmpty("Welcome to use CCB Tweaks!"));
                             x.getSource().sendSystemMessage(Component.nullToEmpty("Let's Change Client Boom!"));
                             x.getSource().sendSystemMessage(Component.nullToEmpty("Use command /ccbtweaksc clientconfig!"));
-                            *///? }
+                            //? }
                             return 0;
                         })
         );

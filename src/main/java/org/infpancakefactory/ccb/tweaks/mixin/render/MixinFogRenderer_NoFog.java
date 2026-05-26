@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.FogRenderer;
 //import net.minecraft.client.renderer.FogParameters;
 //? < 1.21.11
 //? >= 1.20.1
-//import org.joml.Vector4f;
+import org.joml.Vector4f;
 
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -47,9 +47,9 @@ public class MixinFogRenderer_NoFog {
     *///? }
     @WrapMethod(method = {"setupFog"})
     //? <1.20.1
-    private static void ccbTweaks$noFog(Camera activeRenderInfo, FogRenderer.FogMode fogType, float farPlaneDistance, boolean nearFog, Operation<Void> original) {
+    //private static void ccbTweaks$noFog(Camera activeRenderInfo, FogRenderer.FogMode fogType, float farPlaneDistance, boolean nearFog, Operation<Void> original) {
     //? >= 1.20.1 && <1.21.2
-    //private static void ccbTweaks$noFog(Camera camera, FogRenderer.FogMode fogMode, float farPlaneDistance, boolean shouldCreateFog, float partialTick, Operation<Void> original) {
+    private static void ccbTweaks$noFog(Camera camera, FogRenderer.FogMode fogMode, float farPlaneDistance, boolean shouldCreateFog, float partialTick, Operation<Void> original) {
     //? >= 1.21.2 && < 1.21.11
     //private static FogParameters ccbTweaks$noFog(Camera camera, FogRenderer.FogMode fogMode, Vector4f fogColor, float renderDistance, boolean isFoggy, float partialTick, Operation<FogParameters> original) {
     //? >= 1.21.11
@@ -68,9 +68,9 @@ public class MixinFogRenderer_NoFog {
 
         } else {
             //? <1.20.1
-            original.call(activeRenderInfo, fogType, farPlaneDistance, nearFog);
+            //original.call(activeRenderInfo, fogType, farPlaneDistance, nearFog);
             //? >= 1.20.1 && < 1.21.2
-            //original.call(camera, fogMode, farPlaneDistance, shouldCreateFog, partialTick);
+            original.call(camera, fogMode, farPlaneDistance, shouldCreateFog, partialTick);
             //? >= 1.21.2 && < 1.21.11
             //original.call(camera, fogMode, fogColor, renderDistance, isFoggy, partialTick);
             //? >1.21.11 {
@@ -85,14 +85,14 @@ public class MixinFogRenderer_NoFog {
     }
 
     //? <1.21.11 && >=1.20
-    //@Mixin(FogRenderer.DarknessFogFunction.class)
+    @Mixin(FogRenderer.DarknessFogFunction.class)
     //? >=1.21.11
     //@Mixin(DarknessFogEnvironment.class)
     //? <1.20
-    @Mixin(CommonEntrypoint.class)
+    //@Mixin(CommonEntrypoint.class)
     public static class NoDarknessFog {
         //? >= 1.20.1 {
-        /*@WrapMethod(method = {"setupFog"})
+        @WrapMethod(method = {"setupFog"})
         //? <1.21.11
         private void noFog(FogRenderer.FogData p_234194_, LivingEntity p_234195_, MobEffectInstance p_234196_, float p_234197_, float p_234198_, Operation<Void> original) {
         //? >=1.21.11
@@ -111,17 +111,17 @@ public class MixinFogRenderer_NoFog {
                 //original.call(fog, camera, level, renderDistance, deltaTracker);
             }
         }
-        *///? }
+        //? }
     }
     //? < 1.21.11 && >= 1.20
-    //@Mixin(FogRenderer.BlindnessFogFunction.class)
+    @Mixin(FogRenderer.BlindnessFogFunction.class)
     //? >= 1.21.11
     //@Mixin(BlindnessFogEnvironment.class)
     //? < 1.20
-    @Mixin(CommonEntrypoint.class)
+    //@Mixin(CommonEntrypoint.class)
     public static class NoBlindnessFog {
         //? >= 1.20.1 {
-        /*@WrapMethod(method = {"setupFog"})
+        @WrapMethod(method = {"setupFog"})
         //? < 1.21.11
         private void ccbTweaks$noFog(FogRenderer.FogData p_234194_, LivingEntity p_234195_, MobEffectInstance p_234196_, float p_234197_, float p_234198_, Operation<Void> original) {
         //? >= 1.21.11
@@ -140,7 +140,7 @@ public class MixinFogRenderer_NoFog {
                 //original.call(fog, camera, level, renderDistance, deltaTracker);
             }
         }
-        *///? }
+        //? }
     }
     //? >= 1.21.11 {
     /*@Mixin(WaterFogEnvironment.class)

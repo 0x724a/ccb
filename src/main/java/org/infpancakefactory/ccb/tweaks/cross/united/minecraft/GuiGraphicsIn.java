@@ -1,12 +1,12 @@
 package org.infpancakefactory.ccb.tweaks.cross.united.minecraft;
 
 //? >=1.20
-//import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphics;
 
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.gui.Font;
 //? <1.20
-import net.minecraft.client.gui.GuiComponent;
+//import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -14,7 +14,7 @@ import net.minecraft.util.FormattedCharSequence;
 public class GuiGraphicsIn {
 
     //? >=1.20 {
-    /*GuiGraphics v;
+    GuiGraphics v;
 
     private GuiGraphicsIn(GuiGraphics v) {
         this.v = v;
@@ -23,8 +23,8 @@ public class GuiGraphicsIn {
     public static GuiGraphicsIn of(GuiGraphics v) {
         return new GuiGraphicsIn(v);
     }
-    *///? } <1.20 {
-    PoseStack v;
+    //? } <1.20 {
+    /*PoseStack v;
 
     private GuiGraphicsIn(PoseStack v) {
         this.v = v;
@@ -33,12 +33,12 @@ public class GuiGraphicsIn {
     public static GuiGraphicsIn of(PoseStack v) {
         return new GuiGraphicsIn(v);
     }
-    //? }
+    *///? }
 
     //? >=1.20
-    //public GuiGraphics getGraphics() {
+    public GuiGraphics getGraphics() {
     //? <=1.20
-    public PoseStack getGraphics() {
+    //public PoseStack getGraphics() {
         return v;
     }
 
@@ -48,14 +48,14 @@ public class GuiGraphicsIn {
 
     public PoseStack pose() {
         //? >=1.20
-        //return v.pose();
+        return v.pose();
         //? <1.20
-        return v;
+        //return v;
     }
     //? <1.20 {
 
 
-    public void fill(PoseStack poseStack, int minX, int minY, int maxX, int maxY, int color) {
+    /*public void fill(PoseStack poseStack, int minX, int minY, int maxX, int maxY, int color) {
         GuiComponent.fill(poseStack, minX, minY, maxX, maxY, color);
     }
 
@@ -99,5 +99,5 @@ public class GuiGraphicsIn {
     }
 
 
-    //? }
+    *///? }
 }

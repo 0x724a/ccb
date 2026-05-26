@@ -1,14 +1,14 @@
 package org.infpancakefactory.ccb.tweaks;
 
 //? fabric || legacyforge {
-import org.infpancakefactory.ccb.tweaks.statics.config.ClientConfig;
+/*import org.infpancakefactory.ccb.tweaks.statics.config.ClientConfig;
 import org.infpancakefactory.ccb.tweaks.statics.config.Config;
 import org.infpancakefactory.ccb.tweaks.statics.config.SquarefulHelperConfig;
 //? >= 1.20.2 && <1.21.5
-//import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry;
 //? >=1.21.5
 //import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-//? }
+*///? }
 
 //? fabric && >=1.20.2 {
 
@@ -20,9 +20,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 //? fabric && >= 1.19.3 && <1.20.2
 //import fuzs.forgeconfigapiport.api.config.v2.ForgeConfigRegistry;
 //? legacyforge || (fabric && <1.20.2) {
-import net.minecraftforge.common.ForgeConfigSpec;
+/*import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.config.ModConfig;
-//? } else if fabric && >= 1.20.2 {
+*///? } else if fabric && >= 1.20.2 {
 /*import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.fml.config.ModConfig;
 *///? }
@@ -36,7 +36,7 @@ public class CommonEntrypoint {
     public static final Logger LOG = LoggerFactory.getLogger(MOD_ID);
 
     public static void init() {
-        LOG.info("Initializing {} on {} Platform", MOD_ID, Platform.INSTANCE.loader());
+        LOG.info("Initializing {} on {} Platform, Client side: {}", MOD_ID, Platform.INSTANCE.loader(), Platform.INSTANCE.isClientSide());
     }
     //? fabric {
     /*public static void clientInit() {

@@ -1,9 +1,9 @@
 package org.infpancakefactory.ccb.tweaks.cross.united.neoforge;
 
 //? neoforge || (fabric && >=1.20.2)
-//import net.neoforged.neoforge.common.ModConfigSpec.IntValue;
+import net.neoforged.neoforge.common.ModConfigSpec.IntValue;
 //? legacyforge || (fabric && <1.20.2)
-import net.minecraftforge.common.ForgeConfigSpec.IntValue;
+//import net.minecraftforge.common.ForgeConfigSpec.IntValue;
 
 public class IntValueIn {
     IntValue intValue;

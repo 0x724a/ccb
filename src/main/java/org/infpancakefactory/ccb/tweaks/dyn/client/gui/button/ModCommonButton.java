@@ -8,26 +8,26 @@ public class ModCommonButton extends Button {
 //? >=1.21.9
 //public class ModCommonButton extends Button.Plain {
     //? >=1.20 {
-    /*public ModCommonButton(int x, int y, int width, int height, Component message, Button.OnPress onPress, Button.CreateNarration createNarration) {
+    public ModCommonButton(int x, int y, int width, int height, Component message, Button.OnPress onPress, Button.CreateNarration createNarration) {
         super(x, y, width, height, message, onPress, createNarration);
-    }*///? } elif < 1.20 {
-    public ModCommonButton(int x, int y, int width, int height, Component message, OnPress onPress) {
+    }//? } elif < 1.20 {
+    /*public ModCommonButton(int x, int y, int width, int height, Component message, OnPress onPress) {
         super(x, y, width, height, message, onPress);
-    }//? }
+    }*///? }
     public static Button buildFromInit(
             int x, int y, int width, int height,
             Component message, Button.OnPress onPress
             //? >= 1.20
-            //, Button.CreateNarration createNarration
+            , Button.CreateNarration createNarration
     ) {
         return new ModCommonButton(
                 x, y, width, height, message, onPress
                 //? >= 1.20
-                //, createNarration
+                , createNarration
         );
     }
     //? >=1.20 {
-    /*public static Button buildFromInit(
+    public static Button buildFromInit(
             int x, int y, int width, int height,
             Component message, Button.OnPress onPress
     ) {
@@ -36,5 +36,5 @@ public class ModCommonButton extends Button {
                 , a -> message.copy()
         );
     }
-    *///? }
+    //? }
 }

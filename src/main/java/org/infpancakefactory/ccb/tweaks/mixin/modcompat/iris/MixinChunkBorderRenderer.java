@@ -10,14 +10,14 @@ import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.minecraft.client.renderer.debug.ChunkBorderRenderer;
 //? neoforge {
-/*import net.neoforged.fml.ModList;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforgespi.language.IModInfo;
-*///? } legacyforge {
-import net.minecraftforge.fml.ModList;
+//? } legacyforge {
+/*import net.minecraftforge.fml.ModList;
 import net.minecraftforge.forgespi.language.IModInfo;
-//? }
+*///? }
 //? >= 1.20.1
-//import org.joml.Matrix4f;
+import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Slice;

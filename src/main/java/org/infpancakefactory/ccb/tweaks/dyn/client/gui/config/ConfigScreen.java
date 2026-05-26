@@ -4,23 +4,23 @@ package org.infpancakefactory.ccb.tweaks.dyn.client.gui.config;
 //? } else
 //import net.minecraft.util.Util;
 //? >= 1.20.1
-//import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphics;
 //? <1.20.1
-import com.mojang.blaze3d.vertex.PoseStack;
+//import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.Util;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 //? neoforge
-//import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.fml.loading.FMLPaths;
 //? neoforge || (>= 1.20.2 && fabric) {
-/*import net.neoforged.neoforge.common.ModConfigSpec;
-*///? } else {
-import net.minecraftforge.common.ForgeConfigSpec;
-//? }
+import net.neoforged.neoforge.common.ModConfigSpec;
+//? } else {
+/*import net.minecraftforge.common.ForgeConfigSpec;
+*///? }
 //? legacyforge
-import net.minecraftforge.fml.loading.FMLPaths;
+//import net.minecraftforge.fml.loading.FMLPaths;
 
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 import org.infpancakefactory.ccb.tweaks.cross.united.minecraft.GuiGraphicsIn;
@@ -47,9 +47,9 @@ public class ConfigScreen extends ModAbstractScreen {
     /*int renderIndex = 0;
     int renderMax = 10;*/
     //? neoforge || (>= 1.20.2 && fabric) {
-    /*public void createButton(String name, ModConfigSpec.BooleanValue value) {
-    *///? } else
-    public void createButton(String name, ForgeConfigSpec.BooleanValue value) {
+    public void createButton(String name, ModConfigSpec.BooleanValue value) {
+    //? } else
+    //public void createButton(String name, ForgeConfigSpec.BooleanValue value) {
         var size = btn.size();
         var xPos = size % 2 == 0 ? width / 2 - width / 3 - 20 : width / 2 + 20;
         var yPos = 25 + (size / 2) * 25;
@@ -92,7 +92,7 @@ public class ConfigScreen extends ModAbstractScreen {
         );
 
         //? (neoforge) {
-        /*var openConfig = Button.builder(Component.literal("openConfigFile"), button -> {
+        var openConfig = Button.builder(Component.literal("openConfigFile"), button -> {
                     Util.getPlatform().openFile(
                             FMLPaths.CONFIGDIR.get().resolve(CommonEntrypoint.MOD_ID + "-client.toml").toFile());
                 })
@@ -101,7 +101,7 @@ public class ConfigScreen extends ModAbstractScreen {
 
         constBtn.add(openConfig);
         addRenderableWidget(openConfig);
-        *///? }
+        //? }
         constBtn.add(exit);
         constBtn.add(clear);
 

@@ -1,5 +1,5 @@
 plugins {
-    id("dev.kikugie.stonecutter") version "0.9"//
+    id("dev.kikugie.stonecutter") version "0.9.3"//
     id("dev.kikugie.fletching-table") version "+" apply false //
     id("dev.kikugie.fletching-table.fabric") version "+" apply false //
     id("dev.kikugie.fletching-table.neoforge") version "+" apply false //
@@ -18,7 +18,7 @@ plugins {
     //id ("dev.architectury.loom") version "1.3-SNAPSHOT" apply false
 }
 
-stonecutter active "1.18.2+legacyforge"
+stonecutter active "1.21.1+neoforge"
 
 stonecutter parameters {
     constants.match(node.metadata.project.substringAfterLast('+'), "fabric", "neoforge", "legacyforge")

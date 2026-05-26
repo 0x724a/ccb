@@ -1,11 +1,11 @@
 package org.infpancakefactory.ccb.tweaks.statics.config;
 //? neoforge || (>= 1.20.2 && fabric) {
-/*import net.neoforged.neoforge.common.ModConfigSpec.BooleanValue;
+import net.neoforged.neoforge.common.ModConfigSpec.BooleanValue;
 import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
-*///? } else {
-import net.minecraftforge.common.ForgeConfigSpec.BooleanValue;
+//? } else {
+/*import net.minecraftforge.common.ForgeConfigSpec.BooleanValue;
 import net.minecraftforge.common.ForgeConfigSpec.ConfigValue;
-//? }
+*///? }
 import org.infpancakefactory.ccb.tweaks.Platform;
 
 public class ClientConfig {

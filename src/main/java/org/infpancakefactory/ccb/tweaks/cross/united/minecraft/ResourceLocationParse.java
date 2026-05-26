@@ -11,9 +11,9 @@ public class ResourceLocationParse {
     //? >=1.21.11
     //public static Identifier fromNamespaceAndPath(String namespace, String path) {
         //? >= 1.21 && < 1.21.11
-        //return ResourceLocation.fromNamespaceAndPath(namespace, path);
+        return ResourceLocation.fromNamespaceAndPath(namespace, path);
         //? <1.21
-        return new ResourceLocation(namespace, path);
+        //return new ResourceLocation(namespace, path);
         //? >=1.21.11
         //return Identifier.fromNamespaceAndPath(namespace, path);
     }
@@ -22,9 +22,9 @@ public class ResourceLocationParse {
     //? >= 1.21.11
     //public static Identifier parse(String path) {
         //? >= 1.21 && < 1.21.11
-        //return ResourceLocation.parse(path);
+        return ResourceLocation.parse(path);
         //? < 1.21
-        return new ResourceLocation(path);
+        //return new ResourceLocation(path);
         //? >=1.21.11
         //return Identifier.parse(path);
     }

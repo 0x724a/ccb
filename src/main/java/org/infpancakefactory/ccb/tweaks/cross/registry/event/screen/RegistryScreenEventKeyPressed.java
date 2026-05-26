@@ -1,13 +1,13 @@
 package org.infpancakefactory.ccb.tweaks.cross.registry.event.screen;
 
 //? neoforge {
-/*import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ScreenEvent;
-*///? } else legacyforge {
-import net.minecraftforge.client.event.ScreenEvent;
+//? } else legacyforge {
+/*import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-//? } else fabric {
+*///? } else fabric {
 /*import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import org.infpancakefactory.ccb.tweaks.cross.registry.event.RegistryFabricEvent;
@@ -63,7 +63,7 @@ public class RegistryScreenEventKeyPressed {
     }
     *///? }
     //? neoforge {
-    /*public RegistryScreenEventKeyPressedNeoForge.Pre pre = new RegistryScreenEventKeyPressedNeoForge.Pre();
+    public RegistryScreenEventKeyPressedNeoForge.Pre pre = new RegistryScreenEventKeyPressedNeoForge.Pre();
     public RegistryScreenEventKeyPressedNeoForge.Post post = new RegistryScreenEventKeyPressedNeoForge.Post();
 
     public void addPre(ScreenEventKeyPressedFabric action) {
@@ -73,8 +73,8 @@ public class RegistryScreenEventKeyPressed {
         post.add(action);
     }
 
-    *///? } else legacyforge {
-    public RegistryScreenEventKeyPressedNeoForge.Pre pre = new RegistryScreenEventKeyPressedNeoForge.Pre();
+    //? } else legacyforge {
+    /*public RegistryScreenEventKeyPressedNeoForge.Pre pre = new RegistryScreenEventKeyPressedNeoForge.Pre();
     public RegistryScreenEventKeyPressedNeoForge.Post post = new RegistryScreenEventKeyPressedNeoForge.Post();
 
     public void addPre(ScreenEventKeyPressedFabric action) {
@@ -87,7 +87,7 @@ public class RegistryScreenEventKeyPressed {
             action.action(x.getScreen(), x.getKeyCode(), x.getScanCode(), x.getModifiers());
         });
     }
-    //? }
+    *///? }
 
     //? legacyforge || neoforge {
     public void registry(IEventBus bus) {

@@ -1,6 +1,6 @@
 ["1.21.1+neoforge"]
 deps.minecraft="1.21.1"
-deps.neoforge="21.1.219"
+deps.neoforge="21.1.231"
 
 deps.parchment="1.21.1:2024.11.17"
 

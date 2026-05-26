@@ -1,7 +1,7 @@
 package org.infpancakefactory.ccb.tweaks.statics.loader;
 //? legacyforge {
 
-import net.minecraftforge.common.MinecraftForge;
+/*import net.minecraftforge.common.MinecraftForge;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import org.infpancakefactory.ccb.tweaks.Platform;
@@ -19,4 +19,4 @@ public class LegacyForgeRegistry {
         }
     }
 }
-//? }
+*///? }

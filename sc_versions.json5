@@ -1,4 +1,3 @@
 {
-  "$schema": "https://codeberg.org/stonecutter/stonecutter/src/branch/0.8/tools/settings-schema.json",
-  versions: {}
+  "$schema": "https://stonecutter.kikugie.dev/settings-schema/latest.json"
 }

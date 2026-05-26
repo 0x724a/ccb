@@ -106,7 +106,8 @@ repositories {
     }
     mavenLocal()
     //maven(url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/") {
-    maven(url = "https://gh.fhjhy.top/https://raw.github.com/Fuzss/modresources/main/maven/") {
+    maven(url = "https://hubp.llkk.cc/https://raw.githubusercontent.com/Fuzss/modresources/main/maven/") {
+    //maven(url = "https://gh.fhjhy.top/https://raw.github.com/Fuzss/modresources/main/maven/") {
         name = "Fuzs Mod Resources"
     }
     maven("https://cursemaven.com/") {

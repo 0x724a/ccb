@@ -7,13 +7,13 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import org.infpancakefactory.ccb.tweaks.CommonEntrypoint;
 //? neoforge {
-/*import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-*///? } else legacyforge {
-import net.minecraftforge.event.server.ServerStartingEvent;
+//? } else legacyforge {
+/*import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-//? }
+*///? }
 
 import java.util.ArrayList;
 import java.util.List;

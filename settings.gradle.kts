@@ -20,12 +20,13 @@ pluginManagement {
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "+"/*"0.9.0"*/
-    id("dev.kikugie.stonecutter") version "0.9"/*"0.8-alpha.12"*/
+    id("dev.kikugie.stonecutter") version "0.9.3"/*"0.8-alpha.12"*/
 }
 
 stonecutter {
 
     create(rootProject) {
+        //load(file("sc_version.json5"))
         fun match(version: String, vararg loaders: String) = loaders.forEach {
             version(
                 "$version+$it",

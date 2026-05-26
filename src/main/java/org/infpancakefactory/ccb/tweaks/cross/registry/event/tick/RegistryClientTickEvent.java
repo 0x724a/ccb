@@ -4,14 +4,14 @@ package org.infpancakefactory.ccb.tweaks.cross.registry.event.tick;
 import org.infpancakefactory.ccb.tweaks.cross.registry.event.RegistryFabricEvent;
 *///? }
 //? neoforge {
-/*import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.infpancakefactory.ccb.tweaks.cross.registry.event.TickAction;
-*///? } else legacyforge {
-import net.minecraftforge.event.TickEvent;
+//? } else legacyforge {
+/*import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import org.infpancakefactory.ccb.tweaks.cross.registry.event.TickAction;
-//? }
+*///? }
 
 public class RegistryClientTickEvent {
     //? fabric {
@@ -35,7 +35,7 @@ public class RegistryClientTickEvent {
     }
     *///? }
     //? neoforge {
-    /*public RegistryClientTickEventNeoForge.Pre pre = new RegistryClientTickEventNeoForge.Pre();
+    public RegistryClientTickEventNeoForge.Pre pre = new RegistryClientTickEventNeoForge.Pre();
     public RegistryClientTickEventNeoForge.Post post = new RegistryClientTickEventNeoForge.Post();
 
     public void addPre(TickAction<ClientTickEvent.Pre> action) {
@@ -49,8 +49,8 @@ public class RegistryClientTickEvent {
         });
     }
     
-    *///? } else legacyforge {
-    public RegistryClientTickEventNeoForge.Pre pre = new RegistryClientTickEventNeoForge.Pre();
+    //? } else legacyforge {
+    /*public RegistryClientTickEventNeoForge.Pre pre = new RegistryClientTickEventNeoForge.Pre();
     public RegistryClientTickEventNeoForge.Post post = new RegistryClientTickEventNeoForge.Post();
 
     public void addPre(TickAction<TickEvent.ClientTickEvent> action) {
@@ -65,7 +65,7 @@ public class RegistryClientTickEvent {
                 action.action(x);
         });
     }
-    //? }
+    *///? }
 
     //? legacyforge || neoforge {
     public void registry(IEventBus bus) {

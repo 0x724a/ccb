@@ -3,15 +3,15 @@ package org.infpancakefactory.ccb.tweaks.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 //? if neoforge {
-/*import net.minecraft.client.ClientBrandRetriever;
+import net.minecraft.client.ClientBrandRetriever;
 import net.minecraft.server.MinecraftServer;
 import net.neoforged.neoforge.internal.BrandingControl;
-*///? } legacyforge {
-import net.minecraft.client.ClientBrandRetriever;
+//? } legacyforge {
+/*import net.minecraft.client.ClientBrandRetriever;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.internal.BrandingControl;
 
-//? }
+*///? }
 import net.minecraft.client.ClientBrandRetriever;
 import net.minecraft.server.MinecraftServer;
 import org.infpancakefactory.ccb.tweaks.statics.config.ClientConfig;

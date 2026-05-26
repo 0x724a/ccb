@@ -1,13 +1,13 @@
 //? legacyforge {
-package org.infpancakefactory.ccb.tweaks.entry.legacyforge;
+/*package org.infpancakefactory.ccb.tweaks.entry.legacyforge;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraftforge.api.distmarker.Dist;
 //? >=1.19.2
-//import net.minecraftforge.client.ConfigScreenHandler;
+import net.minecraftforge.client.ConfigScreenHandler;
 //? <1.19
-import net.minecraftforge.client.ConfigGuiHandler;
+//import net.minecraftforge.client.ConfigGuiHandler;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -27,9 +27,9 @@ import org.infpancakefactory.ccb.tweaks.statics.loader.LegacyForgeRegistry;
 public class LegacyForgeEntrypoint {
 
     //? >=1.19
-    //public static final ConfigScreenHandler.ConfigScreenFactory FACTORY = new ConfigScreenHandler.ConfigScreenFactory(LegacyForgeEntrypoint::openScreen);
+    public static final ConfigScreenHandler.ConfigScreenFactory FACTORY = new ConfigScreenHandler.ConfigScreenFactory(LegacyForgeEntrypoint::openScreen);
     //? <1.19
-    public static final ConfigGuiHandler.ConfigGuiFactory FACTORY = new ConfigGuiHandler.ConfigGuiFactory(LegacyForgeEntrypoint::openScreen);
+    //public static final ConfigGuiHandler.ConfigGuiFactory FACTORY = new ConfigGuiHandler.ConfigGuiFactory(LegacyForgeEntrypoint::openScreen);
     public LegacyForgeEntrypoint() {
         CommonEntrypoint.init();
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.CONFIG.CONFIG, "ccbtweaks-common.toml");
@@ -47,4 +47,4 @@ public class LegacyForgeEntrypoint {
         return new ConfigScreen(now);
     }
 }
-//?}
+*///?}

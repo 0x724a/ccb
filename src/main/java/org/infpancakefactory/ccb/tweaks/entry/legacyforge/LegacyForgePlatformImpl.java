@@ -1,6 +1,6 @@
 //? if legacyforge {
 
-package org.infpancakefactory.ccb.tweaks.platform.legacyforge;
+/*package org.infpancakefactory.ccb.tweaks.platform.legacyforge;
 
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -27,4 +27,4 @@ public class LegacyForgePlatformImpl implements Platform {
 
 }
 
-//? }
+*///? }
