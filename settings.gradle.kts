@@ -17,10 +17,9 @@ pluginManagement {
         maven (url = "https://mcentral.firstdark.dev/releases")
     }
 }
-
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "+"/*"0.9.0"*/
-    id("dev.kikugie.stonecutter") version "0.9"/*"0.8-alpha.12"*/
+    id("dev.kikugie.stonecutter") version "0.10"/*"0.8-alpha.12"*/
 }
 
 stonecutter {

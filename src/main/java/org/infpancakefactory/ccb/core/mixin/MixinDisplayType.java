@@ -23,14 +23,11 @@ public class MixinDisplayType {
     private static void clinit (CallbackInfo ci) {
         final AdvancedDisplaysRegistry.DisplayTypeResourceKey PASSENGER_INFORMATION_MAP = AdvancedDisplaysRegistry.register(
                 EDisplayType.PASSENGER_INFORMATION, "detailed_map",
-                PassengerInformationDetailedSettings::new, org.infpancakefactory.create.train.moderndisplay.displays.BERPassengerInformationMap::new, new AdvancedDisplaysRegistry.DisplayProperties(false, null));
-        final AdvancedDisplaysRegistry.DisplayTypeResourceKey PASSENGER_INFORMATION_MAP_NEXT = AdvancedDisplaysRegistry.register(
-                EDisplayType.PASSENGER_INFORMATION, "detailed_map_next",
-                PassengerInformationDetailedSettings::new, org.infpancakefactory.create.train.moderndisplay.displays.BERPassengerInformationMapNext::new, new AdvancedDisplaysRegistry.DisplayProperties(false, null));
-
-        final AdvancedDisplaysRegistry.DisplayTypeResourceKey PASSENGER_INFORMATION_MAP_RELOAD = AdvancedDisplaysRegistry.register(
-                EDisplayType.PASSENGER_INFORMATION, "detailed_map_reload",
-                PassengerInformationDetailedSettings::new, org.infpancakefactory.create.train.moderndisplay.displays.BERPassengerInformationMapReload::new, new AdvancedDisplaysRegistry.DisplayProperties(false, null));
+                PassengerInformationDetailedSettings::new, org.infpancakefactory.ccb.core.dyn.crn.displays.InfoMap::new, new AdvancedDisplaysRegistry.DisplayProperties(false, null));
+        final AdvancedDisplaysRegistry.DisplayTypeResourceKey SUBWAY_INFORMATION_MAP = AdvancedDisplaysRegistry.register(
+                EDisplayType.PASSENGER_INFORMATION, "subway_map",
+                PassengerInformationDetailedSettings::new, org.infpancakefactory.ccb.core.dyn.crn.displays.SubwayMap::new, new AdvancedDisplaysRegistry.DisplayProperties(false, null));
     }
+
 }
 

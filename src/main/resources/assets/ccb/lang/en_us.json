@@ -1,0 +1,26 @@
+{
+
+  "map.je.mods.ecrn.show_this_station": "%s is Arrived",
+
+  "map.org.rj.mcm.ecrn.next_station": "下一站：%s，%s侧车门将会打开。 Next Station: %s, door's will open on the %s",
+  "map.org.rj.mcm.ecrn.next_station_no_exit_side": "下一站：%s，请根据车门上方的指示方向从车门一侧下车。 Next Station: %s, please exit in the direction show on above the train doors.",
+  "map.org.rj.mcm.ecrn.next_station_transfer": "下一站：%s，%s侧车门将会打开。 Next Station: %s, door's will open on the %s 前往 Passenger to %s 的乘客请在该站下车 please exit from train.",
+  "map.org.rj.mcm.ecrn.next_station_transfer_no_exit_side": "下一站：%s，请根据车门上方的指示方向从车门一侧下车。 Next Station: %s, please exit in the direction show on above the train doors. 前往 Passenger to %s 的乘客请在该站下车 please exit from train.",
+
+  "map.org.rj.mcm.ecrn.next_station.next_zh": "下一站：%s",
+  "map.org.rj.mcm.ecrn.next_station.exit_zh": "%s侧车门将会打开。",
+  "map.org.rj.mcm.ecrn.next_station.no_exit_zh": "请根据车门上方的指示方向从车门一侧下车。",
+
+  "map.org.rj.mcm.ecrn.next_station.next_en": "Next Station: %s",
+  "map.org.rj.mcm.ecrn.next_station.exit_en": "Door's will open on the %s",
+  "map.org.rj.mcm.ecrn.next_station.no_exit_en": "Please exit in the direction show on above the train doors.",
+
+  "map.org.rj.mcm.ecrn.next_station_transfer_zh": "前往 %s 的乘客请在该站下车",
+  "map.org.rj.mcm.ecrn.next_station_transfer_en": "Passenger to %s, please exit from train.",
+
+  "map.org.rj.mcm.ecrn.transfer_zh": "可前往",
+  "map.org.rj.mcm.ecrn.transfer_en": "To",
+
+  "map.org.rj.mcm.ecrn.this_station.arrival": "Arrival"
+
+}

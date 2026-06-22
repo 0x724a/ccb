@@ -1,13 +1,13 @@
 plugins {
-    id("dev.kikugie.stonecutter") version "0.9"//
-    id("dev.kikugie.fletching-table") version "+" apply false //
-    id("dev.kikugie.fletching-table.fabric") version "+" apply false //
-    id("dev.kikugie.fletching-table.neoforge") version "+" apply false //
+    id("dev.kikugie.stonecutter") version "0.10"//
+    //id("dev.kikugie.fletching-table-two") version "+" apply false //
+    //id("dev.kikugie.fletching-table-two.fletching-table.platform.fabric") version "+" apply false //
+    //id("dev.kikugie.fletching-table-two.fletching-table.platform.neoforge") version "+" apply false //
     id("co.uzzu.dotenv.gradle") version "+" //
     id("fabric-loom") version "+" apply false //
     id("net.fabricmc.fabric-loom") version "+" apply false //
-    id("net.neoforged.moddev") version "+" apply false //
-    id("net.neoforged.moddev.legacyforge") version "+" apply false //
+    id("net.neoforged.moddev") version "2.0.149" apply false //
+    id("net.neoforged.moddev.legacyforge") version "2.0.149" apply false //
     id ("dev.kikugie.postprocess.jsonlang") version "2.1-beta.4" apply false //
     id("me.modmuss50.mod-publish-plugin") version "+" apply false //
     id("com.modrinth.minotaur") version "2.+" apply false

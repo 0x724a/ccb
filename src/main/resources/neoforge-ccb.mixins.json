@@ -8,8 +8,6 @@
     "defaultRequire": 1
   },
   "mixins": [
-    "modcompat.iris.MixinChunkBorderRenderer",
-    "server.MixinTripWireHookBlock_StringUnpatched"
   ],
   "client": [
   ]

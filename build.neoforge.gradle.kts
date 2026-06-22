@@ -1,4 +1,4 @@
-import kotlinx.coroutines.withTimeout
+
 import net.darkhax.curseforgegradle.TaskPublishCurseForge
 import org.gradle.kotlin.dsl.assign
 import java.time.LocalDateTime
@@ -7,7 +7,7 @@ plugins {
     id("net.neoforged.moddev")
     id ("dev.kikugie.postprocess.jsonlang")
     id("me.modmuss50.mod-publish-plugin")
-    id("dev.kikugie.fletching-table.neoforge")
+    //id("dev.kikugie.fletching-table-two.fletching-table.platform.neoforge")
     id("maven-publish")
     id ("net.darkhax.curseforgegradle")
     id("com.modrinth.minotaur")
@@ -40,14 +40,15 @@ tasks.named<ProcessResources>("processResources") {
     )) {
         expand(props)
     }
-}
-
+}/*System.setProperty("systemProp.socks.proxyHost", "127.0.0.1")
+System.setProperty("systemProp.socks.proxyPort", "10809")*/
+/*
 fletchingTable {
     accessConverter.register(sourceSets["main"]) {
         // Access widener file relative to `src/main/resources`
         if (sc.eval(sc.current.version, ">= 1.20.1")){
             add(
-                "${property("deps.minecraft")}-ccbtweaks.accesswidener",
+                "${property("deps.minecraft")}-ccb.accesswidener",
                 "META-INF/${property("deps.minecraft")}-accesstransformer.cfg"
             )
         }
@@ -56,7 +57,7 @@ fletchingTable {
         extension("json", "assets/**/*.json5")
         extension("mcmeta", "pack.json5")
     }
-}
+}*/
 var loaderName = "neoforge"
 
 val localTimeNow: LocalDateTime? = LocalDateTime.now()
@@ -79,8 +80,7 @@ println("sc:" + sc.current.version + "mc:" + property("deps.minecraft") as Strin
 println("Is Release Stat: " + providers.environmentVariable("RELEASE_STAT").getOrElse("UNSTABLE"));
 println("Is Stable: $isStable")
 
-/*System.setProperty("systemProp.socks.proxyHost", "127.0.0.1")
-System.setProperty("systemProp.socks.proxyPort", "10808")*/
+
 
 jsonlang {
     languageDirectories = listOf("assets/${property("mod.id")}/lang")
@@ -141,6 +141,7 @@ repositories {
     maven(url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/") {
         name = "Fuzs Mod Resources"
     }
+    maven ( url = "https://maven.mrjulsen.net" ) // DragonLib
     maven { url = uri("https://maven.bawnorton.com/releases") }
 
     // Mirror
@@ -156,7 +157,7 @@ repositories {
     maven ( url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" )
     maven ( url = "https://maven.createmod.net" ) // Create, Ponder, Flywheel
     maven ( url = "https://maven.ithundxr.dev/snapshots" ) // Registrate
-    maven ( url = "https://maven.mrjulsen.net" ) // DragonLib
+
     maven ( url = "https://maven.architectury.dev/")
 }
 
@@ -167,7 +168,7 @@ dependencies {
     implementation ("me.fallenbreath:conditional-mixin-neoforge:${property("deps.conditional")}")
     jarJar ("me.fallenbreath:conditional-mixin-neoforge:${property("deps.conditional")}")
 
-    implementation("maven.modrinth:create-railways-navigator:${property("deps.createrailwaynagivator")}")
+    implementation("de.mrjulsen.crn:createrailwaysnavigator-neoforge-1.21.1:${property("deps.createrailwaynagivator")}")
 
     implementation("com.simibubi.create:create-${property("deps.minecraft")}:${property("deps.create")}:slim") { isTransitive = false }
     implementation("net.createmod.ponder:ponder-neoforge:${property("deps.ponder")}+mc${property("deps.minecraft")}")
@@ -175,7 +176,7 @@ dependencies {
     runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${property("deps.minecraft")}:${property("deps.flywheel")}")
     implementation("com.tterrag.registrate:Registrate:${property("deps.registrate")}")
 
-    implementation("de.mrjulsen.mcdragonlib:dragonlib-neoforge:${property("deps.minecraft")}-${property("deps.dragonlib")}") {
+    implementation("de.mrjulsen.mcdragonlib:dragonlib-neoforge-1.21.1:${property("deps.dragonlib")}") {
         exclude(group = "fuzs.forgeconfigapiport")
     }
 }
@@ -284,7 +285,7 @@ publishMods {
         if (providers.environmentVariable("GITHUB_API_TOKEN").isPresent) {
             accessToken = providers.environmentVariable("GITHUB_API_TOKEN")
         } else accessToken = env.GITHUB_API_TOKEN.orNull()
-        commitish = "ccbtweaks/multi-dev"
+        commitish = "ccb/multi-dev"
     }
 
     curseforge {

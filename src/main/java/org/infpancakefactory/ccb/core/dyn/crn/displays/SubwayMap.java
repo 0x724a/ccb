@@ -1,0 +1,474 @@
+package org.infpancakefactory.ccb.core.dyn.crn.displays;
+
+import de.mrjulsen.crn.CreateRailwaysNavigator;
+import de.mrjulsen.crn.api.core.snapshot.StopSnapshot;
+import de.mrjulsen.crn.block.blockentity.AdvancedDisplayBlockEntity;
+import de.mrjulsen.crn.block.display.properties.PassengerInformationDetailedSettings;
+import de.mrjulsen.crn.client.ber.AdvancedDisplayRenderInstance;
+import de.mrjulsen.crn.client.ber.variants.AbstractAdvancedDisplayRenderer;
+import de.mrjulsen.crn.config.ModClientConfig;
+import de.mrjulsen.crn.util.ModUtils;
+import de.mrjulsen.mcdragonlib.client.ber.BERGraphics;
+import de.mrjulsen.mcdragonlib.client.ber.BERLabel;
+import de.mrjulsen.mcdragonlib.client.util.DLGraphics;
+import de.mrjulsen.mcdragonlib.client.util.RenderUtils;
+import de.mrjulsen.mcdragonlib.data.ETextAlignment;
+import de.mrjulsen.mcdragonlib.util.DLColor;
+import de.mrjulsen.mcdragonlib.util.TextUtils;
+import de.mrjulsen.mcdragonlib.util.math.Point;
+import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import org.infpancakefactory.ccb.core.dyn.crn.apis.Resources;
+import org.infpancakefactory.ccb.core.dyn.crn.apis.Station;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInformationDetailedSettings> {
+
+    public static ResourceLocation COLOR_ORGGRY = Resources.fromNamespaceAndPath(CreateRailwaysNavigator.MOD_ID, "textures/gui/map/orgw.png");
+    public static ResourceLocation INLP = Resources.fromNamespaceAndPath(CreateRailwaysNavigator.MOD_ID, "textures/gui/map/inl4.png");
+
+    ArrayList<Station> stations = new ArrayList<>();
+
+    ArrayList<BERLabel> speedLabels = new ArrayList<>();
+    ArrayList<BERLabel> exitSideLabels = new ArrayList<>();
+    ArrayList<BERLabel> nextStationTextLabels = new ArrayList<>();
+
+    ArrayList<BERLabel> stationLabels = new ArrayList<>();
+    ArrayList<BERLabel> waitingAtStationLabels = new ArrayList<>();
+    ArrayList<BERLabel> timeLabels = new ArrayList<>();
+
+    float uv256 = 1f / 256f;
+
+    public static class BERLabelIn {
+        BERLabel label;
+        public BERLabelIn(BERLabel label) {
+            this.label = label;
+        }
+        public static BERLabelIn create() {
+            return new BERLabelIn(new BERLabel());
+        }
+
+        public void render(DLGraphics graphics) {
+            label.render(graphics);
+        }
+
+        public BERLabel getLabel() {
+            return label;
+        }
+    }
+
+    long lastGameTime = 0;
+    int stat = 0;
+
+    @Override
+    public void update(Level level, BlockPos pos, BlockState state, AdvancedDisplayBlockEntity blockEntity, AdvancedDisplayRenderInstance parent, AdvancedDisplayBlockEntity.EUpdateReason data) {
+        stations.clear();
+        stationLabels.clear();
+        waitingAtStationLabels.clear();
+        timeLabels.clear();
+        speedLabels.clear();
+        exitSideLabels.clear();
+        nextStationTextLabels.clear();
+        try {
+            addStations(blockEntity);
+            renderStationText(blockEntity);
+            renderWaitingAtStationText(blockEntity);
+            renderSpeedLabel(blockEntity);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+
+    }
+
+    public void addStations(AdvancedDisplayBlockEntity blockEntity) {
+        List<StopSnapshot> allStops = blockEntity.getServiceStops();
+
+        for (int renderIndex = 0, realIndex = 0, allStopsSize = allStops.size(); renderIndex < allStopsSize; renderIndex++, realIndex++) {
+            var x = allStops.get(realIndex);
+            stations.add(new Station(x.station().tagName(), "real_time_station", realIndex, renderIndex));
+        }
+    }
+
+    public void renderSpeedLabel(AdvancedDisplayBlockEntity blockEntity) {
+        var l1 = new BERLabel();
+        l1.text.set(TextUtils.text((int) Math.abs(Math.round((ModUtils.calcSpeed(blockEntity.getTrainSpeed(), ModClientConfig.SPEED_UNIT.get())))) + "").withStyle(ChatFormatting.BOLD));
+        l1.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 14f - 9f, 3f)));
+        l1.verticalMaxScale.set(0.09f);
+        l1.verticalMinScale.set(0.06f);
+        l1.horizontalMaxScale.set(0.09f);
+        l1.horizontalMinScale.set(0.09f);
+        l1.horizontalAlign.set(ETextAlignment.CENTER);
+
+        var l2 = new BERLabel();
+        l2.text.set(TextUtils.text("Speed (km / s)"));
+        l2.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 14f - 9f, 2.55f)));
+        l2.verticalMaxScale.set(0.07f);
+        l2.verticalMinScale.set(0.05f);
+        l2.horizontalMaxScale.set(0.07f);
+        l2.horizontalMinScale.set(0.07f);
+        l2.horizontalAlign.set(ETextAlignment.CENTER);
+
+        speedLabels.add(l1);
+        speedLabels.add(l2);
+
+        int doorOpenSide = blockEntity.relativeExitDirection.get().getAsByte();
+
+        var l3 = new BERLabel();
+        l3.text.set(TextUtils.text(doorOpenSide == 1 ? "右" : doorOpenSide == -1 ? "左" : "_"));
+        l3.verticalMaxScale.set(0.12f);
+        l3.verticalMinScale.set(0.12f);
+        l3.horizontalMaxScale.set(0.12f);
+        l3.horizontalMinScale.set(0.04f);
+        l3.horizontalAlign.set(ETextAlignment.CENTER);
+        l3.preferredWidth.set(blockEntity.getXSizeScaled() * 6f);
+        l3.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 10F, 4.2f)));
+
+        var l4 = new BERLabel();
+        l4.text.set(TextUtils.text(doorOpenSide == 1 ? "Right" : doorOpenSide == -1 ? "Left" : ""));
+        l4.horizontalMaxScale.set(0.06f);
+        l4.horizontalMinScale.set(0.04f);
+        l4.verticalMinScale.set(0.04f);
+        l4.verticalMaxScale.set(0.06f);
+        l4.horizontalAlign.set(ETextAlignment.CENTER);
+        l4.preferredWidth.set(blockEntity.getXSizeScaled() * 6f);
+        l4.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+        l4.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 10F, 5f)));
+
+        exitSideLabels.add(l3);
+        exitSideLabels.add(l4);
+    }
+
+    public void renderWaitingAtStationText(BERGraphics<AdvancedDisplayBlockEntity> graphics, int light) {
+        AdvancedDisplayBlockEntity blockEntity = graphics.blockEntity();
+        RenderUtils.renderTexture(
+                COLOR_ORGGRY,
+                graphics,
+                new Vector3f(blockEntity.getXSizeScaled() * 2f,
+                        graphics.blockEntity().getYSizeScaled() * 8f - 1.5F,
+                        0.001f)
+                ,
+                3f,
+                3F,
+                uv256 * 0,
+                uv256 * 0,
+                uv256 * (256),
+                uv256 * (256),
+                graphics.blockEntity().getBlockState().getValue(HorizontalDirectionalBlock.FACING),
+                DLColor.fromABGR((0xFF << 24) | (getDisplaySettings(graphics.blockEntity()).getFontColor().getAsABGR() & 0x00FFFFFF)),
+                false
+        );
+    }
+
+    public void renderWaitingAtStationText(AdvancedDisplayBlockEntity blockEntity) {
+        if (stations.isEmpty() || blockEntity.getCurrentStop().isEmpty()) return;
+        Station station = stations.get(0);
+        ArrayList<String> stationTexts = station.getStationTexts();
+
+        var art = new BERLabel();
+        art.text.set(TextUtils.translate("map.org.rj.mcm.ecrn.this_station.arrival"));
+        art.horizontalMaxScale.set(0.12f);
+        art.horizontalMinScale.set(0.08f);
+        art.verticalMinScale.set(0.08f);
+        art.verticalMaxScale.set(0.12f);
+        art.horizontalAlign.set(ETextAlignment.CENTER);
+        art.preferredWidth.set(blockEntity.getXSizeScaled() * 3 + 0.5f);
+        art.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+        art.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 4f, blockEntity.getYSizeScaled() * 5f)));
+        waitingAtStationLabels.add(art);
+
+        var w1 = new BERLabel();
+        w1.text.set(TextUtils.text(stationTexts.get(0)));
+        w1.horizontalMaxScale.set(0.30f);
+        w1.horizontalMinScale.set(0.08f);
+        w1.verticalMinScale.set(0.08f);
+        w1.verticalMaxScale.set(0.30f);
+        w1.horizontalAlign.set(ETextAlignment.CENTER);
+        w1.preferredWidth.set(blockEntity.getXSizeScaled() * 8 + 0.5f);
+        w1.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+        w1.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 3.5f, blockEntity.getYSizeScaled() * 6.8f)));
+        waitingAtStationLabels.add(w1);
+
+        if (stationTexts.size() > 1) {
+            var w2 = new BERLabel();
+            w2.text.set(TextUtils.text(stationTexts.get(1)));
+            w2.horizontalMaxScale.set(0.1f);
+            w2.horizontalMinScale.set(0.05f);
+            w2.verticalMinScale.set(0.05f);
+            w2.verticalMaxScale.set(0.1f);
+            w2.horizontalAlign.set(ETextAlignment.CENTER);
+            w2.preferredWidth.set(blockEntity.getXSizeScaled() * 8 + 0.5f);
+            w2.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+            w2.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 4f, blockEntity.getYSizeScaled() * 8f - 0.5F)));
+            waitingAtStationLabels.add(w2);
+        }
+    }
+
+    public void renderStationText(AdvancedDisplayBlockEntity blockEntity) {
+
+        float objectStart = 4F;
+        float oneObject = (blockEntity.getXSizeScaled() * 16F - 8F) / (stations.size() - 1);
+        float yPosBase = (blockEntity.getYSizeScaled() * 16) - 4f;
+
+        stations.forEach(station -> {
+            ArrayList<String> stationTexts = station.getStationTexts();
+            if (stationTexts.isEmpty() || blockEntity.getCurrentStop().isEmpty()) return;
+            float yPos;
+            if (station.getRenderIndex() % 2 == 0) {
+                yPos = yPosBase + 0.4f;
+            } else {
+                yPos = yPosBase - 1f;
+            }
+            String color = "gry";
+            if (station.getStatus().equals("real_time_station"))
+                color = getColor(blockEntity.isWaitingAtStation(), blockEntity.getCurrentStop().get().stopIndex(), station.getRealIndex());
+
+            if (Objects.equals(color, "gld")) {
+                var s0 = new BERLabel();
+                s0.text.set(TextUtils.translate("map.org.rj.mcm.ecrn.next_station.next_zh", stationTexts.get(0)));
+                s0.horizontalMaxScale.set(0.1f);
+                s0.horizontalMinScale.set(0.04f);
+                s0.verticalMinScale.set(0.04f);
+                s0.verticalMaxScale.set(0.1f);
+                s0.preferredWidth.set(blockEntity.getXSizeScaled() * 6f);
+                s0.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+                s0.position.set(Point.of(3f, 2.5f));
+                stationLabels.add(s0);
+            }
+
+            var s1 = new BERLabel();
+            s1.text.set(TextUtils.text(stationTexts.get(0)));
+            s1.horizontalMaxScale.set(0.07f);
+            s1.horizontalMinScale.set(0.03f);
+            s1.verticalMinScale.set(0.03f);
+            s1.verticalMaxScale.set(0.07f);
+            s1.horizontalAlign.set(ETextAlignment.CENTER);
+            s1.preferredWidth.set(blockEntity.getXSizeScaled() + 0.5f);
+            s1.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+            s1.position.set(Point.center(Point.of(objectStart + oneObject * station.getRenderIndex() - (blockEntity.getXSizeScaled()) / 2f, yPos)));
+            stationLabels.add(s1);
+
+            if (stationTexts.size() > 1) {
+                var s2 = new BERLabel();
+                s2.text.set(TextUtils.text(stationTexts.get(1)));
+                s2.horizontalMaxScale.set(0.04f);
+                s2.horizontalMinScale.set(0.01f);
+                s2.verticalMinScale.set(0.01f);
+                s2.verticalMaxScale.set(0.04f);
+                s2.horizontalAlign.set(ETextAlignment.CENTER);
+                s2.preferredWidth.set(blockEntity.getXSizeScaled() + 0.5f);
+                s2.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+                s2.position.set(Point.center(Point.of(objectStart + oneObject * station.getRenderIndex() - (blockEntity.getXSizeScaled()) / 2f, yPos + 0.5f)));
+                stationLabels.add(s2);
+
+                if (stationTexts.size() <= 1) {
+                    stationTexts.add(stationTexts.get(0));
+                }
+                if (Objects.equals(color, "gld")) {
+                    var s3 = new BERLabel();
+                    s3.text.set(TextUtils.translate("map.org.rj.mcm.ecrn.next_station.next_en", stationTexts.get(1)));
+                    s3.horizontalMaxScale.set(0.06f);
+                    s3.horizontalMinScale.set(0.01f);
+                    s3.verticalMinScale.set(0.01f);
+                    s3.verticalMaxScale.set(0.06f);
+                    s3.preferredWidth.set(blockEntity.getXSizeScaled() * 6f);
+                    s3.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+                    s3.position.set(Point.of(3f, 3.5f));
+                    stationLabels.add(s3);
+                }
+            }
+        });
+    }
+
+    @Override
+    public void renderTick(float deltaTime) {
+
+    }
+
+    @Override
+    public void render(BERGraphics<AdvancedDisplayBlockEntity> graphics, float partialTick, AdvancedDisplayRenderInstance parent, int light, boolean backSide) {
+        try {
+            if (!(graphics.blockEntity().isWaitingAtStation() && getDisplaySettings(graphics.blockEntity()).showStats())){
+                renderLine(graphics, light);
+                for (BERLabel stationLabel : stationLabels) {
+                    graphics.poseStack().pushPose();
+                    stationLabel.render(graphics, light);
+                    graphics.poseStack().popPose();
+                }
+                for (BERLabel speedLabel : speedLabels) {
+                    speedLabel.render(graphics, light);
+                }
+                for (BERLabel x : exitSideLabels) {
+                    x.render(graphics, light);
+                }
+            } else if (graphics.blockEntity().isWaitingAtStation() && getDisplaySettings(graphics.blockEntity()).showStats()) {
+                renderWaitingAtStationText(graphics, light);
+                for (BERLabel x : waitingAtStationLabels) {
+                    x.render(graphics, light);
+                }
+            }
+        } catch (Throwable throwable) {
+            throwable.printStackTrace();
+        }
+
+    }
+
+    public void renderLine(BERGraphics<AdvancedDisplayBlockEntity> graphics, int light) {
+        var be = graphics.blockEntity();
+        if(be == null || be.getCurrentStop().isEmpty()) return;
+        var current = be.getCurrentStop().get();
+        var pose = graphics.poseStack();
+
+        pose.pushPose();
+        pose.translate(0d, 0d, 0.001d);
+
+        float objectStart = 4F;
+        float oneObject =  (be.getXSizeScaled() * 16F - 8F) / (stations.size() - 1);
+        for (int i = 0, stationsSize = stations.size(); i < stationsSize; i++) {
+            Station station = stations.get(i);
+            String color = getColor(be.isWaitingAtStation(), current.stopIndex() ,station.getRealIndex());
+            String color2 = "gry";
+            if (i + 1 < stationsSize) {
+                color2 = getColor(false, current.stopIndex() + 1, station.getRealIndex() + 1);
+            }
+
+            ResourceLocation inlstation;
+            if (color.equals("gld")) {
+                inlstation = COLOR_ORGGRY;
+            } else if (color.equals("grn")) {
+                inlstation = Resources.COLOR_GRN;
+            } else {
+                inlstation = Resources.COLOR_GRY;
+            }
+
+            if (i != 0) {
+                RenderUtils.renderTexture(
+                        !Objects.equals(color, "gry") ? Resources.LINE : Resources.LINEU,
+                        graphics,
+                        new Vector3f(0.25F + objectStart + (i - 1F) * oneObject,
+                                (be.getYSizeScaled() * 16) - 4f,
+                                0.0f),
+                        oneObject,
+                        0.35F,
+                        uv256 * 0,
+                        uv256 * 0,
+                        uv256 * 256,
+                        uv256 * 256,
+                        be.getBlockState().getValue(HorizontalDirectionalBlock.FACING),
+                        DLColor.fromABGR((0xFF << 24) | (getDisplaySettings(be).getFontColor().getAsABGR() & 0x00FFFFFF)),
+                        light, false
+                );
+                RenderUtils.renderTexture(
+                        Objects.equals(color, "gld") ? INLP : Objects.equals(color, "grn") ? Resources.INLGRN : Resources.INL0,
+                        graphics,
+                        new Vector3f(objectStart + oneObject / 2 + (i - 1F) * (oneObject),
+                                (graphics.blockEntity().getYSizeScaled() * 16) - 4f,
+                                0.001f),
+                        0.3f,
+                        0.3F,
+                        uv256 * 0,
+                        uv256 * 0,
+                        uv256 * 256,
+                        uv256 * 256,
+                        graphics.blockEntity().getBlockState().getValue(HorizontalDirectionalBlock.FACING),
+                        DLColor.fromABGR((0xFF << 24) | (getDisplaySettings(graphics.blockEntity()).getFontColor().getAsABGR() & 0x00FFFFFF)
+                        ),
+                        light,false
+                );
+            }
+
+            RenderUtils.renderTexture(
+                    inlstation,
+                    graphics,
+                    new Vector3f(
+                            objectStart + i * oneObject,
+                            (be.getYSizeScaled() * 16) - 4.15f,
+                            0.001f
+                    ),
+                    0.5f,
+                    0.5F,
+                    uv256 * 0f,
+                    uv256 * 0f,
+                    uv256 * (256f),
+                    uv256 * (256f),
+                    be.getBlockState().getValue(HorizontalDirectionalBlock.FACING),
+                    DLColor.fromInt((0xFF << 24) | (getDisplaySettings(be).getFontColor().getAsARGB() & 0x00FFFFFF)),
+                    light,
+                    false
+            );
+        }
+        pose.popPose();
+    }
+
+    @Override
+    public void tick(Level level, BlockPos pos, BlockState state, AdvancedDisplayBlockEntity pBlockEntity, AdvancedDisplayRenderInstance parent) {
+        changeIcon(level, pos, state, pBlockEntity, parent);
+    }
+
+    public String getColor(AdvancedDisplayBlockEntity be, int currentStopIndex, int currentRenderIndex) {
+        if (currentRenderIndex < currentStopIndex || (currentRenderIndex == currentStopIndex && be.isWaitingAtStation())) {
+            return "gry";
+        } else if (currentRenderIndex == currentStopIndex) {
+            return "gld";
+        }
+        return "grn";
+    }
+
+    public String getColor(boolean isWaitingAtStation, int currentStopIndex, int currentRenderIndex) {
+        if (currentRenderIndex < currentStopIndex || (currentRenderIndex == currentStopIndex && isWaitingAtStation)) {
+            return "gry";
+        } else if (currentRenderIndex == currentStopIndex) {
+            return "gld";
+        }
+        return "grn";
+    }
+
+    public void changeIcon(Level level, BlockPos pos, BlockState state, AdvancedDisplayBlockEntity be, AdvancedDisplayRenderInstance parent) {
+        long cTime = Util.getMillis() / 50L;
+        long cGameTime = cTime;//level.getGameTime();
+
+        if (lastGameTime - cGameTime == 10 || cGameTime % 10f == 0f) {
+            stat += 1;
+        } else if (lastGameTime - cGameTime > 10) {
+            lastGameTime = level.getGameTime();
+            stat += 1;
+        }
+        switch (stat) {
+            case 0:
+                INLP = Resources.INL0;
+                COLOR_ORGGRY = Resources.COLOR_GRY;
+                break;
+            case 1:
+                INLP = Resources.INL1;
+                COLOR_ORGGRY = Resources.COLOR_ORG;
+                break;
+            case 2:
+                INLP = Resources.INL2;
+                COLOR_ORGGRY = Resources.COLOR_GRY;
+                break;
+            case 3:
+                INLP = Resources.INL3;
+                COLOR_ORGGRY = Resources.COLOR_ORG;
+                break;
+            case 4:
+                INLP = Resources.INL4;
+                COLOR_ORGGRY = Resources.COLOR_GRY;
+                break;
+            case 5:
+                INLP = Resources.INL0;
+                COLOR_ORGGRY = Resources.COLOR_ORG;
+                break;
+            default:
+                stat = 0;
+        }
+    }
+}
