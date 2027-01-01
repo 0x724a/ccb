@@ -4,6 +4,7 @@ import de.mrjulsen.crn.CreateRailwaysNavigator;
 import de.mrjulsen.crn.api.core.snapshot.StopSnapshot;
 import de.mrjulsen.crn.block.blockentity.AdvancedDisplayBlockEntity;
 import de.mrjulsen.crn.block.display.properties.PassengerInformationDetailedSettings;
+import de.mrjulsen.crn.block.properties.ETimeDisplay;
 import de.mrjulsen.crn.client.ber.AdvancedDisplayRenderInstance;
 import de.mrjulsen.crn.client.ber.variants.AbstractAdvancedDisplayRenderer;
 import de.mrjulsen.crn.config.ModClientConfig;
@@ -19,7 +20,7 @@ import de.mrjulsen.mcdragonlib.util.math.Point;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -95,7 +96,7 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
 
         for (int renderIndex = 0, realIndex = 0, allStopsSize = allStops.size(); renderIndex < allStopsSize; renderIndex++, realIndex++) {
             var x = allStops.get(realIndex);
-            stations.add(new Station(x.station().tagName(), "real_time_station", realIndex, renderIndex));
+            stations.add(new Station(x.station().displayName(), "real_time_station", realIndex, renderIndex));
         }
     }
 
@@ -185,18 +186,32 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
         art.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
         art.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 4f, blockEntity.getYSizeScaled() * 5f)));
         waitingAtStationLabels.add(art);
+        var departure = new BERLabel();
 
-        var w1 = new BERLabel();
-        w1.text.set(TextUtils.text(stationTexts.get(0)));
-        w1.horizontalMaxScale.set(0.30f);
-        w1.horizontalMinScale.set(0.08f);
-        w1.verticalMinScale.set(0.08f);
-        w1.verticalMaxScale.set(0.30f);
-        w1.horizontalAlign.set(ETextAlignment.CENTER);
-        w1.preferredWidth.set(blockEntity.getXSizeScaled() * 8 + 0.5f);
-        w1.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
-        w1.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 3.5f, blockEntity.getYSizeScaled() * 6.8f)));
-        waitingAtStationLabels.add(w1);
+        departure.text.set(Component.literal(ModUtils.formatTime(blockEntity.getCurrentStop().get().scheduled().departure(), true)));
+        departure.horizontalMaxScale.set(0.12f);
+        departure.horizontalMinScale.set(0.08f);
+        departure.verticalMinScale.set(0.08f);
+        departure.verticalMaxScale.set(0.12f);
+        departure.horizontalAlign.set(ETextAlignment.CENTER);
+        departure.preferredWidth.set(blockEntity.getXSizeScaled() * 3 + 0.5f);
+        departure.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+        departure.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 4f, blockEntity.getYSizeScaled() * 7f)));
+        waitingAtStationLabels.add(departure);
+
+        if (!stationTexts.isEmpty()) {
+            var w1 = new BERLabel();
+            w1.text.set(TextUtils.text(stationTexts.get(0)));
+            w1.horizontalMaxScale.set(0.30f);
+            w1.horizontalMinScale.set(0.08f);
+            w1.verticalMinScale.set(0.08f);
+            w1.verticalMaxScale.set(0.30f);
+            w1.horizontalAlign.set(ETextAlignment.CENTER);
+            w1.preferredWidth.set(blockEntity.getXSizeScaled() * 8 + 0.5f);
+            w1.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+            w1.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 3.5f, blockEntity.getYSizeScaled() * 6.8f)));
+            waitingAtStationLabels.add(w1);
+        }
 
         if (stationTexts.size() > 1) {
             var w2 = new BERLabel();
@@ -222,11 +237,13 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
         stations.forEach(station -> {
             ArrayList<String> stationTexts = station.getStationTexts();
             if (stationTexts.isEmpty() || blockEntity.getCurrentStop().isEmpty()) return;
-            float yPos;
+            float yPos, yP2;
             if (station.getRenderIndex() % 2 == 0) {
                 yPos = yPosBase + 0.4f;
+                yP2 = yPosBase - 1f;
             } else {
                 yPos = yPosBase - 1f;
+                yP2 = yPosBase + 0.4f;
             }
             String color = "gry";
             if (station.getStatus().equals("real_time_station"))
@@ -256,6 +273,18 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
             s1.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
             s1.position.set(Point.center(Point.of(objectStart + oneObject * station.getRenderIndex() - (blockEntity.getXSizeScaled()) / 2f, yPos)));
             stationLabels.add(s1);
+
+            var art = new BERLabel();
+            art.text.set(TextUtils.text(ModUtils.formatTime(blockEntity.getServiceStops().get(station.getRealIndex()).scheduled().arrival(), getDisplaySettings(blockEntity).getTimeDisplay() == ETimeDisplay.ETA)));
+             art.horizontalMaxScale.set(0.07f);
+            art.horizontalMinScale.set(0.03f);
+            art.verticalMinScale.set(0.03f);
+            art.verticalMaxScale.set(0.07f);
+            art.horizontalAlign.set(ETextAlignment.CENTER);
+            art.preferredWidth.set(blockEntity.getXSizeScaled() + 0.5f);
+            art.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+            art.position.set(Point.center(Point.of(objectStart + oneObject * station.getRenderIndex() - (blockEntity.getXSizeScaled()) / 2f, yP2)));
+            timeLabels.add(art);
 
             if (stationTexts.size() > 1) {
                 var s2 = new BERLabel();
@@ -308,6 +337,9 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
                     speedLabel.render(graphics, light);
                 }
                 for (BERLabel x : exitSideLabels) {
+                    x.render(graphics, light);
+                }
+                for (BERLabel x : timeLabels) {
                     x.render(graphics, light);
                 }
             } else if (graphics.blockEntity().isWaitingAtStation() && getDisplaySettings(graphics.blockEntity()).showStats()) {

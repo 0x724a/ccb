@@ -17,6 +17,7 @@ import de.mrjulsen.mcdragonlib.util.DLColor;
 import de.mrjulsen.mcdragonlib.util.TextUtils;
 import de.mrjulsen.mcdragonlib.util.math.Point;
 import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -95,7 +96,7 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
         for (int renderIndex = 0, realIndex = 0, allStopsSize = allStops.size(); renderIndex < allStopsSize; renderIndex++, realIndex++) {
             var x = allStops.get(realIndex);
             ArrayList<Station> fakeStations = Apis.getFakeStations(x.station().tagName());
-            stations.add(new Station(x.station().tagName(), "real_time_station", realIndex, renderIndex));
+            stations.add(new Station(x.station().displayName(), "real_time_station", realIndex, renderIndex));
             for (int tempIndex = 1, getIndex = 0, fakeStationsSize = fakeStations.size(); tempIndex <= fakeStationsSize; tempIndex++, getIndex++) {
                 Station station = fakeStations.get(getIndex);
                 allStopsSize += 1;
@@ -134,14 +135,14 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
         int doorOpenSide = blockEntity.relativeExitDirection.get().getAsByte();
 
         var l3 = new BERLabel();
-        l3.text.set(TextUtils.text(doorOpenSide == 1 ? "右" : doorOpenSide == -1 ? "左" : ""));
+        l3.text.set(TextUtils.text(doorOpenSide == 1 ? "右" : doorOpenSide == -1 ? "左" : "_"));
         l3.verticalMaxScale.set(0.12f);
         l3.verticalMinScale.set(0.12f);
         l3.horizontalMaxScale.set(0.12f);
         l3.horizontalMinScale.set(0.04f);
         l3.horizontalAlign.set(ETextAlignment.CENTER);
         l3.preferredWidth.set(blockEntity.getXSizeScaled() * 6f);
-        l3.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 11.4F, 4.2f)));
+        l3.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 10F, 4.2f)));
 
         var l4 = new BERLabel();
         l4.text.set(TextUtils.text(doorOpenSide == 1 ? "Right" : doorOpenSide == -1 ? "Left" : ""));
@@ -152,7 +153,7 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
         l4.horizontalAlign.set(ETextAlignment.CENTER);
         l4.preferredWidth.set(blockEntity.getXSizeScaled() * 6f);
         l4.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
-        l4.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 11.4F, 5f)));
+        l4.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 10F, 5f)));
 
         exitSideLabels.add(l3);
         exitSideLabels.add(l4);
@@ -173,7 +174,7 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
                 uv256 * 0,
                 uv256 * (256),
                 uv256 * (256),
-                (Direction) graphics.blockEntity().getBlockState().getValue(HorizontalDirectionalBlock.FACING),
+                graphics.blockEntity().getBlockState().getValue(HorizontalDirectionalBlock.FACING),
                 DLColor.fromABGR((0xFF << 24) | (getDisplaySettings(graphics.blockEntity()).getFontColor().getAsABGR() & 0x00FFFFFF)),
                 false
         );
@@ -189,17 +190,30 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
             }
         }
         ArrayList<String> stationTexts = station.getStationTexts();
-        if(!stationTexts.isEmpty()) {
+
+        var art = new BERLabel();
+        art.text.set(TextUtils.translate("map.org.rj.mcm.ecrn.this_station.arrival"));
+        art.horizontalMaxScale.set(0.12f);
+        art.horizontalMinScale.set(0.08f);
+        art.verticalMinScale.set(0.08f);
+        art.verticalMaxScale.set(0.12f);
+        art.horizontalAlign.set(ETextAlignment.CENTER);
+        art.preferredWidth.set(blockEntity.getXSizeScaled() * 3 + 0.5f);
+        art.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+        art.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 4f, blockEntity.getYSizeScaled() * 5f)));
+        waitingAtStationLabels.add(art);
+
+        if (!stationTexts.isEmpty()) {
             var w1 = new BERLabel();
             w1.text.set(TextUtils.text(stationTexts.get(0)));
-            w1.horizontalMaxScale.set(0.15f);
-            w1.horizontalMinScale.set(0.03f);
-            w1.verticalMinScale.set(0.03f);
-            w1.verticalMaxScale.set(0.15f);
+            w1.horizontalMaxScale.set(0.30f);
+            w1.horizontalMinScale.set(0.08f);
+            w1.verticalMinScale.set(0.08f);
+            w1.verticalMaxScale.set(0.30f);
             w1.horizontalAlign.set(ETextAlignment.CENTER);
             w1.preferredWidth.set(blockEntity.getXSizeScaled() * 8 + 0.5f);
             w1.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
-            w1.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 4f, blockEntity.getYSizeScaled() * 8f)));
+            w1.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 3.5f, blockEntity.getYSizeScaled() * 6.8f)));
             waitingAtStationLabels.add(w1);
         }
 
@@ -355,7 +369,9 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
     }
 
     @Override
-    public void renderTick(float deltaTime) {}
+    public void renderTick(float deltaTime) {
+
+    }
 
     @Override
     public void render(BERGraphics<AdvancedDisplayBlockEntity> graphics, float partialTick, AdvancedDisplayRenderInstance parent, int light, boolean backSide) {
@@ -382,25 +398,29 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
         } catch (Throwable throwable) {
             throwable.printStackTrace();
         }
-        //getDisplaySettings(graphics.blockEntity()).showDoNotBoardText();
+
     }
 
     public void renderLine(BERGraphics<AdvancedDisplayBlockEntity> graphics, int light) {
-        if (graphics.blockEntity().getCurrentStop().isEmpty()) return;
-        graphics.poseStack().pushPose();
-        graphics.poseStack().translate(0d, 0d, 0.001d);
+        var be = graphics.blockEntity();
+        if(be == null || be.getCurrentStop().isEmpty()) return;
+        var current = be.getCurrentStop().get();
+        var pose = graphics.poseStack();
+
+        pose.pushPose();
+        pose.translate(0d, 0d, 0.001d);
 
         float objectStart = 4F;
-        float oneObject =  (graphics.blockEntity().getXSizeScaled() * 16F - 8F) / (stations.size() - 1);
+        float oneObject =  (be.getXSizeScaled() * 16F - 8F) / (stations.size() - 1);
         var stationsSize = stations.size();
         var stationss = stations;
         for (int i = 0; i < stationsSize; i++) {
             Station station = stationss.get(i);
             boolean isFakeStation = false;
-            String color = getColor(graphics.blockEntity().isWaitingAtStation(), graphics.blockEntity().getCurrentStop().get().stopIndex() ,station.getRealIndex());
+            String color = getColor(be.isWaitingAtStation(), graphics.blockEntity().getCurrentStop().get().stopIndex() ,station.getRealIndex());
             String color2 = "gry";
             if (i + 1 < stationsSize) {
-                color2 = getColor(false, graphics.blockEntity().getCurrentStop().get().stopIndex() + 1, station.getRealIndex() + 1);
+                color2 = getColor(false, current.stopIndex() + 1, station.getRealIndex() + 1);
             }
 
             ResourceLocation inlstation;
@@ -428,8 +448,8 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
                         uv256 * 0,
                         uv256 * 256,
                         uv256 * 256,
-                        graphics.blockEntity().getBlockState().getValue(HorizontalDirectionalBlock.FACING),
-                        DLColor.fromABGR((0xFF << 24) | (getDisplaySettings(graphics.blockEntity()).getFontColor().getAsABGR() & 0x00FFFFFF)),
+                        be.getBlockState().getValue(HorizontalDirectionalBlock.FACING),
+                        DLColor.fromABGR((0xFF << 24) | (getDisplaySettings(be).getFontColor().getAsABGR() & 0x00FFFFFF)),
                         light, false
                 );
                 RenderUtils.renderTexture(
@@ -456,7 +476,7 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
                     graphics,
                     new Vector3f(
                             objectStart + i * oneObject,
-                            (graphics.blockEntity().getYSizeScaled() * 16) - 4.15f,
+                            (be.getYSizeScaled() * 16) - 4.15f,
                             0.001f
                     ),
                     0.5f,
@@ -465,18 +485,18 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
                     uv256 * 0f,
                     uv256 * (256f),
                     uv256 * (256f),
-                    graphics.blockEntity().getBlockState().getValue(HorizontalDirectionalBlock.FACING),
-                    DLColor.fromInt((0xFF << 24) | (getDisplaySettings(graphics.blockEntity()).getFontColor().getAsARGB() & 0x00FFFFFF)),
+                    be.getBlockState().getValue(HorizontalDirectionalBlock.FACING),
+                    DLColor.fromInt((0xFF << 24) | (getDisplaySettings(be).getFontColor().getAsARGB() & 0x00FFFFFF)),
                     light,
                     false
             );
         }
-        graphics.poseStack().popPose();
+        pose.popPose();
     }
 
     @Override
     public void tick(Level level, BlockPos pos, BlockState state, AdvancedDisplayBlockEntity pBlockEntity, AdvancedDisplayRenderInstance parent) {
-        changeIcon(level);
+        changeIcon(level, pos, state, pBlockEntity, parent);
     }
 
     public String getColor(AdvancedDisplayBlockEntity be, int currentStopIndex, int currentRenderIndex) {
@@ -497,8 +517,10 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
         return "grn";
     }
 
-    public void changeIcon(Level level) {
-        long cGameTime = level.getGameTime();
+    public void changeIcon(Level level, BlockPos pos, BlockState state, AdvancedDisplayBlockEntity be, AdvancedDisplayRenderInstance parent) {
+        long cTime = Util.getMillis() / 50L;
+        long cGameTime = cTime;//level.getGameTime();
+
         if (lastGameTime - cGameTime == 10 || cGameTime % 10f == 0f) {
             stat += 1;
         } else if (lastGameTime - cGameTime > 10) {
