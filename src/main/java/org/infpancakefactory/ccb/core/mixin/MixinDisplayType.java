@@ -2,9 +2,12 @@ package org.infpancakefactory.ccb.core.mixin;
 
 import de.mrjulsen.crn.block.display.properties.PassengerInformationDetailedSettings;
 import de.mrjulsen.crn.block.display.properties.PassengerInformationScrollingTextSettings;
+import de.mrjulsen.crn.block.display.properties.PlatformDisplayFocusSettings;
+import de.mrjulsen.crn.block.display.properties.PlatformDisplayTableSettings;
 import de.mrjulsen.crn.block.properties.EDisplayType;
 import de.mrjulsen.crn.client.AdvancedDisplaysRegistry;
 import de.mrjulsen.crn.client.ber.variants.BERPassengerInfoSimple;
+import de.mrjulsen.crn.client.ber.variants.BERPlatformInformative;
 import de.mrjulsen.crn.registry.ModDisplayTypes;
 import net.minecraft.client.Minecraft;
 
@@ -27,6 +30,9 @@ public class MixinDisplayType {
         final AdvancedDisplaysRegistry.DisplayTypeResourceKey SUBWAY_INFORMATION_MAP = AdvancedDisplaysRegistry.register(
                 EDisplayType.PASSENGER_INFORMATION, "subway_map",
                 PassengerInformationDetailedSettings::new, org.infpancakefactory.ccb.core.dyn.crn.displays.SubwayMap::new, new AdvancedDisplaysRegistry.DisplayProperties(false, null));
+        final AdvancedDisplaysRegistry.DisplayTypeResourceKey PLATFORM_MAP = AdvancedDisplaysRegistry.register(
+                    EDisplayType.PLATFORM, "platform_map",
+                PlatformDisplayFocusSettings::new, org.infpancakefactory.ccb.core.dyn.crn.displays.PlatformMap::new, new AdvancedDisplaysRegistry.DisplayProperties(false, be -> 3));
     }
 
 }

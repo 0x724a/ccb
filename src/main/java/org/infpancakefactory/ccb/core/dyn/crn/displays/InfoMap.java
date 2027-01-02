@@ -4,6 +4,7 @@ import de.mrjulsen.crn.CreateRailwaysNavigator;
 import de.mrjulsen.crn.api.core.snapshot.StopSnapshot;
 import de.mrjulsen.crn.block.blockentity.AdvancedDisplayBlockEntity;
 import de.mrjulsen.crn.block.display.properties.PassengerInformationDetailedSettings;
+import de.mrjulsen.crn.block.properties.ETimeDisplay;
 import de.mrjulsen.crn.client.ber.AdvancedDisplayRenderInstance;
 import de.mrjulsen.crn.client.ber.variants.AbstractAdvancedDisplayRenderer;
 import de.mrjulsen.crn.config.ModClientConfig;
@@ -19,7 +20,8 @@ import de.mrjulsen.mcdragonlib.util.math.Point;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -49,6 +51,8 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
     ArrayList<BERLabel> timeLabels = new ArrayList<>();
 
     float uv256 = 1f / 256f;
+
+    double global_arrive_progress = 0d;
 
     public static class BERLabelIn {
         BERLabel label;
@@ -121,7 +125,7 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
         l1.horizontalAlign.set(ETextAlignment.CENTER);
 
         var l2 = new BERLabel();
-        l2.text.set(TextUtils.text("Speed (km / s)"));
+        l2.text.set(TextUtils.text("Speed (km / h)"));
         l2.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 14f - 9f, 2.55f)));
         l2.verticalMaxScale.set(0.07f);
         l2.verticalMinScale.set(0.05f);
@@ -202,6 +206,18 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
         art.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
         art.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 4f, blockEntity.getYSizeScaled() * 5f)));
         waitingAtStationLabels.add(art);
+        var departure = new BERLabel();
+
+        departure.text.set(Component.literal(ModUtils.formatTime(blockEntity.getCurrentStop().get().scheduled().departure(), true)));
+        departure.horizontalMaxScale.set(0.12f);
+        departure.horizontalMinScale.set(0.08f);
+        departure.verticalMinScale.set(0.08f);
+        departure.verticalMaxScale.set(0.12f);
+        departure.horizontalAlign.set(ETextAlignment.CENTER);
+        departure.preferredWidth.set(blockEntity.getXSizeScaled() * 3 + 0.5f);
+        departure.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+        departure.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 8f, blockEntity.getYSizeScaled() * 5f)));
+        waitingAtStationLabels.add(departure);
 
         if (!stationTexts.isEmpty()) {
             var w1 = new BERLabel();
@@ -284,24 +300,51 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
         stations.forEach(station -> {
             ArrayList<String> stationTexts = station.getStationTexts();
             if (stationTexts.isEmpty() || blockEntity.getCurrentStop().isEmpty()) return;
-            float yPos;
+            float yPos, yP2;
             if (station.getRenderIndex() % 2 == 0) {
                 yPos = yPosBase + 0.4f;
+                yP2 = yPosBase - 1f;
             } else {
                 yPos = yPosBase - 1f;
+                yP2 = yPosBase + 0.4f;
             }
             String color = "gry";
             if (station.getStatus().equals("real_time_station"))
                 color = getColor(blockEntity.isWaitingAtStation(), blockEntity.getCurrentStop().get().stopIndex(), station.getRealIndex());
+            int doorOpenSide = blockEntity.relativeExitDirection.get().getAsByte();
+
+            var direction = doorOpenSide == 1 ? "右" : doorOpenSide == -1 ? "左" : "_";
+            var direction_en = doorOpenSide == 1 ? "4" : doorOpenSide == -1 ? "Left" : "";
 
             if (Objects.equals(color, "gld")) {
                 var s0 = new BERLabel();
-                s0.text.set(TextUtils.translate("map.org.rj.mcm.ecrn.next_station.next_zh", stationTexts.get(0)));
+                var s0t = TextUtils.translate(
+                        "map.org.rj.mcm.ecrn.next_station.next_zh",
+                        stationTexts.get(0)
+                ).getString();
+                var s0t2 = TextUtils.translate(
+                        "map.org.rj.mcm.ecrn.next_station.exit_zh", direction
+                ).getString();
+                var t0 = s0t+s0t2;
+                var s0t3 = "";
+                var s0t4 = "";
+                if(stationTexts.size() > 1) {
+                    s0t3 = TextUtils.translate(
+                            "map.org.rj.mcm.ecrn.next_station.next_en",
+                            stationTexts.get(1)
+                    ).getString();
+                    s0t4 = TextUtils.translate(
+                            "map.org.rj.mcm.ecrn.next_station.exit_en",
+                            direction_en
+                    ).getString();
+                    t0 = t0+s0t3+s0t4;
+                }
+                s0.text.set(Component.nullToEmpty(t0));
                 s0.horizontalMaxScale.set(0.1f);
-                s0.horizontalMinScale.set(0.04f);
-                s0.verticalMinScale.set(0.04f);
+                s0.horizontalMinScale.set(0.1f);
+                s0.verticalMinScale.set(0.1f);
                 s0.verticalMaxScale.set(0.1f);
-                s0.preferredWidth.set(blockEntity.getXSizeScaled() * 6f);
+                s0.preferredWidth.set(blockEntity.getXSizeScaled() * 10f);
                 s0.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
                 s0.position.set(Point.of(3f, 2.5f));
                 stationLabels.add(s0);
@@ -318,6 +361,18 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
             s1.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
             s1.position.set(Point.center(Point.of(objectStart + oneObject * station.getRenderIndex() - (blockEntity.getXSizeScaled()) / 2f, yPos)));
             stationLabels.add(s1);
+
+            var art = new BERLabel();
+            art.text.set(TextUtils.text(ModUtils.formatTime(blockEntity.getServiceStops().get(station.getRealIndex()).scheduled().arrival(), getDisplaySettings(blockEntity).getTimeDisplay() == ETimeDisplay.ETA)));
+            art.horizontalMaxScale.set(0.05f);
+            art.horizontalMinScale.set(0.02f);
+            art.verticalMinScale.set(0.02f);
+            art.verticalMaxScale.set(0.05f);
+            art.horizontalAlign.set(ETextAlignment.CENTER);
+            art.preferredWidth.set(blockEntity.getXSizeScaled() + 0.5f);
+            art.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+            art.position.set(Point.center(Point.of(objectStart + oneObject * station.getRenderIndex() - (blockEntity.getXSizeScaled()) / 2f, yP2)));
+            timeLabels.add(art);
 
             if (stationTexts.size() > 1) {
                 var s2 = new BERLabel();
@@ -389,6 +444,9 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
                 for (BERLabel x : exitSideLabels) {
                     x.render(graphics, light);
                 }
+                for (BERLabel x : timeLabels) {
+                    x.render(graphics, light);
+                }
             } else if (graphics.blockEntity().isWaitingAtStation() && getDisplaySettings(graphics.blockEntity()).showStats()) {
                 renderWaitingAtStationText(graphics, light);
                 for (BERLabel x : waitingAtStationLabels) {
@@ -435,12 +493,22 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
                 isFakeStation = true;
                 inlstation = Resources.COLOR_RED;
             }
+            RenderUtils.fillColor(
+                    graphics,
+                    new Vector3f(2F,
+                            be.getYSizeScaled()*13.75F,
+                            0.0f),
+                    (be.getXSizeScaled() * 16 - 4F) * (float)global_arrive_progress,
+                    0.2F,
+                    DLColor.fromABGR((0xFF << 24) | (getDisplaySettings(be).getFontColor().getAsABGR() & 0x00FFFFFF)),
+                    be.getBlockState().getValue(HorizontalDirectionalBlock.FACING)
+            );
             if (i != 0) {
                 RenderUtils.renderTexture(
                         !Objects.equals(color, "gry") ? Resources.LINE : !(isFakeStation && graphics.blockEntity().isWaitingAtStation() && !Objects.equals(color2, "gry")) ? Resources.LINEU : Resources.LINE,
                         graphics,
                         new Vector3f(0.25F + objectStart + (i - 1F) * oneObject,
-                                (graphics.blockEntity().getYSizeScaled() * 16) - 4f,
+                                (be.getYSizeScaled() * 16) - 4f,
                                 0.0f),
                         oneObject,
                         0.35F,
@@ -516,7 +584,7 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
         }
         return "grn";
     }
-
+    long pre = 0L;
     public void changeIcon(Level level, BlockPos pos, BlockState state, AdvancedDisplayBlockEntity be, AdvancedDisplayRenderInstance parent) {
         long cTime = Util.getMillis() / 50L;
         long cGameTime = cTime;//level.getGameTime();
@@ -529,31 +597,45 @@ public class InfoMap implements AbstractAdvancedDisplayRenderer<PassengerInforma
         }
         switch (stat) {
             case 0:
+                COLOR_ORGGRY = Resources.COLOR_GRY;break;
+            case 1:
+                COLOR_ORGGRY = Resources.COLOR_ORG;break;
+            default:
+                stat = 0;
+        }
+
+        if(be.getNextStop().isEmpty() || be.getCurrentStop().isEmpty()) return;
+
+        if(be.isWaitingAtStation()) {
+            pre = level.getGameTime();
+        }
+        var arr = be.getNextStop().get().scheduled().arrival();
+        var cur = level.getGameTime();
+        var st1 = arr - pre;
+        var st2 = cur - pre;
+        var st3 = 0d;
+        global_arrive_progress = Math.min(st2 / (double)st1, 1);
+        if(st2 > 0) {
+            st3 = (global_arrive_progress * 4d);
+        }
+
+
+        switch ((int)st3 ) {
+            case 0:
                 INLP = Resources.INL0;
-                COLOR_ORGGRY = Resources.COLOR_GRY;
                 break;
             case 1:
                 INLP = Resources.INL1;
-                COLOR_ORGGRY = Resources.COLOR_ORG;
                 break;
             case 2:
                 INLP = Resources.INL2;
-                COLOR_ORGGRY = Resources.COLOR_GRY;
                 break;
             case 3:
                 INLP = Resources.INL3;
-                COLOR_ORGGRY = Resources.COLOR_ORG;
                 break;
             case 4:
                 INLP = Resources.INL4;
-                COLOR_ORGGRY = Resources.COLOR_GRY;
                 break;
-            case 5:
-                INLP = Resources.INL0;
-                COLOR_ORGGRY = Resources.COLOR_ORG;
-                break;
-            default:
-                stat = 0;
         }
     }
 }

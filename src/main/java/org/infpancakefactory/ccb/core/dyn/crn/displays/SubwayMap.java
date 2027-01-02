@@ -26,6 +26,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import org.infpancakefactory.ccb.core.dyn.crn.apis.Apis;
 import org.infpancakefactory.ccb.core.dyn.crn.apis.Resources;
 import org.infpancakefactory.ccb.core.dyn.crn.apis.Station;
 import org.joml.Vector3f;
@@ -99,7 +100,18 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
 
         for (int renderIndex = 0, realIndex = 0, allStopsSize = allStops.size(); renderIndex < allStopsSize; renderIndex++, realIndex++) {
             var x = allStops.get(realIndex);
+            ArrayList<Station> fakeStations = Apis.getFakeStations(x.station().tagName());
             stations.add(new Station(x.station().displayName(), "real_time_station", realIndex, renderIndex));
+            for (int tempIndex = 1, getIndex = 0, fakeStationsSize = fakeStations.size(); tempIndex <= fakeStationsSize; tempIndex++, getIndex++) {
+                Station station = fakeStations.get(getIndex);
+                allStopsSize += 1;
+
+                renderIndex += 1;
+                station.setRenderIndex(renderIndex);
+                station.setRealIndex(realIndex);
+
+                stations.add(station);
+            }
         }
     }
 
@@ -138,7 +150,7 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
         l3.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 10F, 4.2f)));
 
         var l4 = new BERLabel();
-        l4.text.set(TextUtils.text(doorOpenSide == 1 ? "4" : doorOpenSide == -1 ? "Left" : ""));
+        l4.text.set(TextUtils.text(doorOpenSide == 1 ? "Right" : doorOpenSide == -1 ? "Left" : ""));
         l4.horizontalMaxScale.set(0.06f);
         l4.horizontalMinScale.set(0.04f);
         l4.verticalMinScale.set(0.04f);
@@ -176,6 +188,12 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
     public void renderWaitingAtStationText(AdvancedDisplayBlockEntity blockEntity) {
         if (stations.isEmpty() || blockEntity.getCurrentStop().isEmpty()) return;
         Station station = stations.get(0);
+        for (int i = stations.size() - 1; i >= 0; i--) {
+            station = stations.get(i);
+            if (station.getRealIndex() == blockEntity.getCurrentStop().get().stopIndex()) {
+                break;
+            }
+        }
         ArrayList<String> stationTexts = station.getStationTexts();
 
         var art = new BERLabel();
@@ -228,6 +246,48 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
             w2.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
             w2.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 4f, blockEntity.getYSizeScaled() * 8f - 0.5F)));
             waitingAtStationLabels.add(w2);
+        }
+
+        ArrayList<String> goTos = station.getGoTos();
+        for (int i = 0, goTosSize = goTos.size(); i < goTosSize; i++) {
+            String text = goTos.get(i);
+            var w3 = new BERLabel();
+            w3.text.set(TextUtils.text(text));
+            w3.horizontalMaxScale.set(0.2f);
+            w3.horizontalMinScale.set(0.04f);
+            w3.verticalMinScale.set(0.04f);
+            w3.verticalMaxScale.set(0.2f);
+            w3.horizontalAlign.set(ETextAlignment.CENTER);
+            w3.preferredWidth.set(blockEntity.getXSizeScaled() + 2f);
+            w3.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+            w3.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 16f - 8f, blockEntity.getYSizeScaled() * 16 - 3f - i * 2f)));
+            waitingAtStationLabels.add(w3);
+        }
+
+        if (!goTos.isEmpty()) {
+            var w4 = new BERLabel();
+            w4.text.set(TextUtils.translate("map.org.rj.mcm.ecrn.transfer_zh"));
+            w4.horizontalMaxScale.set(0.1f);
+            w4.horizontalMinScale.set(0.04f);
+            w4.verticalMinScale.set(0.04f);
+            w4.verticalMaxScale.set(0.1f);
+            w4.horizontalAlign.set(ETextAlignment.CENTER);
+            w4.preferredWidth.set(blockEntity.getXSizeScaled() + 2f);
+            w4.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+            w4.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 16f - 8f, blockEntity.getYSizeScaled() * 16 - 3.4f - goTos.size() * 1f)));
+            waitingAtStationLabels.add(w4);
+
+            var w5 = new BERLabel();
+            w5.text.set(TextUtils.translate("map.org.rj.mcm.ecrn.transfer_en"));
+            w5.horizontalMaxScale.set(0.04f);
+            w5.horizontalMinScale.set(0.04f);
+            w5.verticalMinScale.set(0.04f);
+            w5.verticalMaxScale.set(0.04f);
+            w5.horizontalAlign.set(ETextAlignment.CENTER);
+            w5.preferredWidth.set(blockEntity.getXSizeScaled() + 2f);
+            w5.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+            w5.position.set(Point.center(Point.of(blockEntity.getXSizeScaled() * 16f - 8f, blockEntity.getYSizeScaled() * 16 - 2.6f - goTos.size() * 1f)));
+            waitingAtStationLabels.add(w5);
         }
     }
 
@@ -343,6 +403,23 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
                     stationLabels.add(s3);
                 }
             }
+
+            ArrayList<String> goTos = station.getGoTos();
+            for (int i = 0, goTosSize = goTos.size(); i < goTosSize; i++) {
+                String text = goTos.get(i);
+                var s4 = new BERLabel();
+                s4.text.set(TextUtils.text(text));
+                s4.horizontalMaxScale.set(0.04f);
+                s4.horizontalMinScale.set(0.01f);
+                s4.verticalMinScale.set(0.01f);
+                s4.verticalMaxScale.set(0.04f);
+                s4.backgroundColor.set(DLColor.fromInt(0xFF666666));
+                s4.horizontalAlign.set(ETextAlignment.CENTER);
+                s4.preferredWidth.set((float) blockEntity.getXSizeScaled());
+                s4.horizontalScrollMode.set(BERLabel.EScrollMode.WHEN_NEEDED);
+                s4.position.set(Point.center(Point.of(objectStart + oneObject * station.getRenderIndex() - (blockEntity.getXSizeScaled()) / 2f, yPos - 1.2f - i * 0.5f)));
+                stationLabels.add(s4);
+            }
         });
     }
 
@@ -395,9 +472,12 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
 
         float objectStart = 4F;
         float oneObject =  (be.getXSizeScaled() * 16F - 8F) / (stations.size() - 1);
-        for (int i = 0, stationsSize = stations.size(); i < stationsSize; i++) {
-            Station station = stations.get(i);
-            String color = getColor(be.isWaitingAtStation(), current.stopIndex() ,station.getRealIndex());
+        var stationsSize = stations.size();
+        var stationss = stations;
+        for (int i = 0; i < stationsSize; i++) {
+            Station station = stationss.get(i);
+            boolean isFakeStation = false;
+            String color = getColor(be.isWaitingAtStation(), graphics.blockEntity().getCurrentStop().get().stopIndex() ,station.getRealIndex());
             String color2 = "gry";
             if (i + 1 < stationsSize) {
                 color2 = getColor(false, current.stopIndex() + 1, station.getRealIndex() + 1);
@@ -411,6 +491,10 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
             } else {
                 inlstation = Resources.COLOR_GRY;
             }
+            if (Objects.equals(station.getStatus(), "fake_station")) {
+                isFakeStation = true;
+                inlstation = Resources.COLOR_RED;
+            }
             RenderUtils.fillColor(
                     graphics,
                     new Vector3f(2F,
@@ -420,10 +504,10 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
                     0.2F,
                     DLColor.fromABGR((0xFF << 24) | (getDisplaySettings(be).getFontColor().getAsABGR() & 0x00FFFFFF)),
                     be.getBlockState().getValue(HorizontalDirectionalBlock.FACING)
-                    );
+            );
             if (i != 0) {
                 RenderUtils.renderTexture(
-                        !Objects.equals(color, "gry") ? Resources.LINE : Resources.LINEU,
+                        !Objects.equals(color, "gry") ? Resources.LINE : !(isFakeStation && graphics.blockEntity().isWaitingAtStation() && !Objects.equals(color2, "gry")) ? Resources.LINEU : Resources.LINE,
                         graphics,
                         new Vector3f(0.25F + objectStart + (i - 1F) * oneObject,
                                 (be.getYSizeScaled() * 16) - 4f,
@@ -439,7 +523,7 @@ public class SubwayMap implements AbstractAdvancedDisplayRenderer<PassengerInfor
                         light, false
                 );
                 RenderUtils.renderTexture(
-                        Objects.equals(color, "gld") ? INLP : Objects.equals(color, "grn") ? Resources.INLGRN : Resources.INL0,
+                        Objects.equals(color, "gld") ? !isFakeStation ? INLP : Resources.INLGRN : Objects.equals(color, "grn") ? Resources.INLGRN : Resources.INL0,
                         graphics,
                         new Vector3f(objectStart + oneObject / 2 + (i - 1F) * (oneObject),
                                 (graphics.blockEntity().getYSizeScaled() * 16) - 4f,
